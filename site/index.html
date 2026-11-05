@@ -186,6 +186,84 @@ section.block{padding:120px 24px;position:relative}
 .drawer .box p{margin-top:6px}
 .close{position:absolute;top:22px;right:22px;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:18px}
 
+/* menu button */
+.burger-btn{display:flex;gap:10px;align-items:center;padding:6px 8px 6px 0;border-radius:6px}
+.burger-btn:hover .burger i:first-child{transform:translateX(3px)}
+.burger i{transition:transform .3s var(--ease)}
+.burger-btn .mono{transition:color .3s}
+.burger-btn:hover .mono{color:var(--accent)}
+
+/* study plan panel */
+.plan{position:fixed;inset:0;z-index:70;background:var(--bg);transform:translateX(-102%);transition:transform .7s var(--ease);overflow:auto;overscroll-behavior:contain}
+.plan-open .plan{transform:none}
+.plan-open{overflow:hidden}
+.plan-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 24px;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.plan-bar .pclose{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:18px;flex:none}
+.plan-bar .pbar{flex:1;max-width:340px;display:flex;align-items:center;gap:10px}
+.plan-bar .pbar div{flex:1;height:4px;background:var(--card2);border-radius:2px;overflow:hidden}
+.plan-bar .pbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .6s var(--ease)}
+.plan-wrap{max-width:1180px;margin:0 auto;padding:56px 24px 100px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px}
+.plan-nav{position:sticky;top:90px;align-self:start;display:grid;gap:4px}
+.plan-nav a{text-decoration:none;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;display:flex;justify-content:space-between}
+.plan-nav a:hover{color:var(--accent)}
+.plan-nav .sep{margin-top:18px}
+.plan h2.ph{font-weight:800;font-size:clamp(44px,8vw,120px);letter-spacing:-.065em;line-height:.86;text-transform:uppercase}
+.plan h2.ph em{font-style:normal;color:var(--accent)}
+.plan .plead{max-width:560px;color:var(--muted);font-size:16px;margin:22px 0 0}
+.plan .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:36px 0 0}
+.plan .facts div{background:var(--bg);padding:16px}
+.plan .facts b{display:block;font-size:30px;font-weight:600;letter-spacing:-.05em;line-height:1;margin-top:8px}
+.plan section.ps{margin-top:88px;scroll-margin-top:80px}
+.plan h3.pt{font-weight:800;font-size:clamp(30px,4.4vw,56px);letter-spacing:-.055em;line-height:.9;text-transform:uppercase;margin-bottom:22px}
+.phase{display:grid;grid-template-columns:150px minmax(0,1fr);gap:28px;padding:26px 0;border-top:1px solid var(--line)}
+.phase:last-child{border-bottom:1px solid var(--line)}
+.phase .when b{display:block;font-size:34px;font-weight:600;letter-spacing:-.05em;line-height:1}
+.phase .when span{display:block;margin-top:6px}
+.phase h4{font-size:24px;font-weight:600;letter-spacing:-.035em;line-height:1.1}
+.phase .goal{color:var(--muted);margin:6px 0 14px;font-size:14px}
+.phase .goal b{color:var(--ink);font-weight:500}
+.phase.now .when b{color:var(--accent)}
+.phase .tag{display:inline-block;background:var(--accent);color:#fff;padding:2px 7px;border-radius:3px;margin-left:8px;vertical-align:4px}
+.tasks{list-style:none;display:grid;gap:6px}
+.task{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:5px;transition:background .3s,border-color .3s}
+.task input{appearance:none;-webkit-appearance:none;width:18px;height:18px;border:1.5px solid var(--todo);border-radius:4px;margin-top:2px;cursor:pointer;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.task input:checked{background:var(--ink);border-color:var(--ink)}
+.task input:checked::after{content:"";width:9px;height:5px;border:2px solid var(--bg);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.task input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.task label{cursor:pointer;font-size:14.5px;line-height:1.4}
+.task.done{background:transparent}
+.task.done label{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--todo)}
+.task .deliv{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--bg);padding:2px 6px;border-radius:3px;margin-right:6px}
+.task a.go{font-family:var(--mono);font-size:11px;white-space:nowrap;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 9px;align-self:center;transition:background .2s,color .2s}
+.task a.go:hover{background:var(--ink);color:var(--bg)}
+.blocks{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;min-height:150px;display:flex;flex-direction:column;gap:8px}
+.blk b{font-size:30px;font-weight:600;letter-spacing:-.05em;line-height:1}
+.blk p{font-size:13.5px;color:var(--muted)}
+.blk.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.blk.dark p{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px;display:flex;gap:14px}
+.rule .n{font-size:30px;font-weight:600;letter-spacing:-.05em;line-height:1;color:var(--accent);flex:none;width:34px}
+.rule h5{font-size:16px;font-weight:600;letter-spacing:-.02em;margin-bottom:4px}
+.rule p{font-size:13.5px;color:var(--muted)}
+.rule p a{color:var(--ink)}
+.callout{background:var(--ink);color:var(--bg);border-radius:6px;padding:22px;margin-top:10px}
+.callout b{color:#fff}
+.callout p{color:color-mix(in srgb,var(--bg) 78%,transparent);font-size:14px;margin-top:6px}
+@media (max-width:860px){
+  .plan-bar{padding:12px 16px}
+  .plan-bar .pbar .mono{display:none}
+  .plan-wrap{grid-template-columns:1fr;padding:36px 16px 80px;gap:0}
+  .plan-nav{position:static;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}
+  .plan-nav a{border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12px;justify-content:center}
+  .plan-nav .sep,.plan-nav .x{display:none}
+  .plan .facts{grid-template-columns:repeat(2,1fr)}
+  .phase{grid-template-columns:1fr;gap:10px}
+  .blocks{grid-template-columns:1fr 1fr}
+  .task{grid-template-columns:22px minmax(0,1fr)}
+  .task a.go{grid-column:2;justify-self:start}
+}
 footer{padding:100px 24px 40px;max-width:1100px;margin:0 auto}
 footer .big{font-weight:800;font-size:clamp(48px,12vw,180px);letter-spacing:-.07em;line-height:.82;text-transform:uppercase}
 footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
@@ -233,8 +311,10 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;m
 
 <header>
   <div class="left">
-    <div class="burger" aria-hidden="true"><i></i><i></i></div>
-    <span class="mono">Trilha cloud</span>
+    <button class="burger-btn" id="openPlan" aria-controls="plan" aria-expanded="false" title="Abrir o plano de estudo">
+      <span class="burger" aria-hidden="true"><i></i><i></i></span>
+      <span class="mono">Plano de estudo</span>
+    </button>
   </div>
   <div class="center logo">AZURE→CLOUD<sup>®</sup></div>
   <div class="switch" role="group" aria-label="Mercado">
@@ -310,6 +390,88 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;m
     <a href="#roadmap">Voltar ao mapa ↑</a>
   </div>
 </footer>
+
+<div class="plan" id="plan" role="dialog" aria-modal="true" aria-label="Plano de estudo" aria-hidden="true">
+  <div class="plan-bar">
+    <span class="mono">Plano de estudo · nov/26 → ago/27</span>
+    <div class="pbar"><span class="mono muted" id="pcount">0 de 0</span><div><i id="pfill"></i></div></div>
+    <button class="pclose" id="closePlan" aria-label="Fechar o plano">×</button>
+  </div>
+  <div class="plan-wrap">
+    <nav class="plan-nav" aria-label="Seções do plano">
+      <a href="#p-cal">Calendário <span class="mono muted x">01</span></a>
+      <a href="#p-dia">Dia típico <span class="mono muted x">02</span></a>
+      <a href="#p-metodo">Método <span class="mono muted x">03</span></a>
+      <a href="#p-trabalho">No trabalho <span class="mono muted x">04</span></a>
+      <a href="#p-custos">Custos <span class="mono muted x">05</span></a>
+      <span class="mono muted sep">Ir para o site</span>
+      <a href="#roadmap" data-close>Mapa</a>
+      <a href="#pesos" data-close>Pesos</a>
+      <a href="#portoes" data-close>Portões</a>
+    </nav>
+    <div>
+      <div class="kicker mono"><span class="dot"></span> 4 horas por dia útil · 20 horas por semana</div>
+      <h2 class="ph">Como<br>estudar <em>até ago/27</em></h2>
+      <p class="plead">O mapa diz o que pesa. Este plano diz em que ordem estudar, com que material e o que entregar no fim de cada fase. Marque as tarefas conforme termina: o progresso fica salvo neste navegador.</p>
+      <div class="facts">
+        <div><span class="mono muted">Ritmo</span><b>20 h/sem</b></div>
+        <div><span class="mono muted">Prova AZ-104</span><b>início dez</b></div>
+        <div><span class="mono muted">Portfólio</span><b>abril</b></div>
+        <div><span class="mono muted">Candidatar</span><b>agosto</b></div>
+      </div>
+
+      <section class="ps" id="p-cal">
+        <h3 class="pt">Calendário</h3>
+        <div id="phases"></div>
+      </section>
+
+      <section class="ps" id="p-dia">
+        <h3 class="pt">Dia típico</h3>
+        <p class="plead" style="margin:0 0 20px">Blocos de 50 minutos, porque no trabalho há interrupções: dá para parar e voltar sem perder o fio. Os 30 minutos de inglês entram em qualquer bloco.</p>
+        <div class="blocks">
+          <div class="blk"><span class="mono muted">Bloco 1 · 50 min</span><b>Revisar</b><p>O que errou ontem, anotações do lab-notes, conteúdo novo do dia.</p></div>
+          <div class="blk"><span class="mono muted">Bloco 2 · 50 min</span><b>Fazer</b><p>Laboratório guiado: módulo do Learn ou repositório oficial.</p></div>
+          <div class="blk dark"><span class="mono">Bloco 3 · 50 min</span><b>Refazer</b><p>O mesmo laboratório sem o guia, ou uma tarefa real do trabalho ligada ao tema.</p></div>
+          <div class="blk"><span class="mono muted">Bloco 4 · 50 min</span><b>Avançar</b><p>Conteúdo, laboratório ou simulado, conforme a fase do calendário.</p></div>
+          <div class="blk"><span class="mono muted">Fim · 10 min</span><b>Registrar</b><p>O que fez e o que deu errado no lab-notes. Commit no GitHub.</p></div>
+        </div>
+      </section>
+
+      <section class="ps" id="p-metodo">
+        <h3 class="pt">Método</h3>
+        <div class="rules">
+          <div class="rule"><span class="n">1</span><div><h5>Uma trilha por vez</h5><p>Não abra três cursos ao mesmo tempo. Termine a fase antes de pular.</p></div></div>
+          <div class="rule"><span class="n">2</span><div><h5>Ler, fazer, refazer sozinho</h5><p>É o "refazer sem o guia" que fixa. É também o que a entrevista testa.</p></div></div>
+          <div class="rule"><span class="n">3</span><div><h5>Anote no GitHub</h5><p>Um repositório lab-notes: o que fez, comandos, o que deu errado, como resolveu. Vira portfólio.</p></div></div>
+          <div class="rule"><span class="n">4</span><div><h5>Explique em voz alta</h5><p>"Como você criaria uma VNet com duas subnets isoladas?" Se travar, volte ao módulo.</p></div></div>
+          <div class="rule"><span class="n">5</span><div><h5>Custo sob controle</h5><p>Alerta de orçamento antes do primeiro laboratório. Apague o resource group ao terminar.</p></div></div>
+          <div class="rule"><span class="n">6</span><div><h5>Simulado decide a prova</h5><p>Agende só com 80% ou mais em dois <a href="https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/practice/assessment?assessment-type=practice&amp;assessmentId=21&amp;practice-assessment-type=certification" target="_blank" rel="noopener">simulados oficiais</a> seguidos.</p></div></div>
+        </div>
+      </section>
+
+      <section class="ps" id="p-trabalho">
+        <h3 class="pt">No trabalho</h3>
+        <div class="rules">
+          <div class="rule"><span class="n">→</span><div><h5>Estude em cima do trabalho real</h5><p>Um script de relatório do Entra, uma automação de tarefa repetitiva, alertas e tags no Azure da empresa. Isso entra no currículo como experiência, não como curso. Converse com o gestor: "estou estudando para a AZ-104, posso assumir isso?".</p></div></div>
+          <div class="rule"><span class="n">!</span><div><h5>Conta pessoal, sempre</h5><p>Laboratórios na sua assinatura Azure e no seu GitHub. Nada de tenant da empresa sem autorização, nem dado ou nome interno no lab-notes público.</p></div></div>
+          <div class="rule"><span class="n">⌂</span><div><h5>Se o PC bloquear instalação</h5><p>Use o <a href="https://learn.microsoft.com/azure/cloud-shell/overview" target="_blank" rel="noopener">Azure Cloud Shell</a> (CLI, PowerShell, Terraform e Git prontos) ou o <a href="https://docs.github.com/codespaces" target="_blank" rel="noopener">GitHub Codespaces</a> (VS Code no navegador).</p></div></div>
+          <div class="rule"><span class="n">✕</span><div><h5>A prova não é no trabalho</h5><p>A prova online exige sala fechada e câmera ligada. Faça em casa ou num centro de testes.</p></div></div>
+        </div>
+      </section>
+
+      <section class="ps" id="p-custos">
+        <h3 class="pt">Custos</h3>
+        <div class="rules">
+          <div class="rule"><span class="n">%</span><div><h5>Desconto de estudante</h5><p>A Microsoft tem <a href="https://learn.microsoft.com/credentials/certifications/student-discounts" target="_blank" rel="noopener">preço acadêmico</a> na maioria dos países. No perfil do Learn, marque Student e verifique com o tecnólogo. Pague só quando aparecer "Student · Verified": quem paga antes não tem reembolso. Vale 12 meses.</p></div></div>
+          <div class="rule"><span class="n">2×</span><div><h5>Exam Replay</h5><p>Pacote oficial com a prova e uma segunda tentativa, se não passar na primeira. Ver em <a href="https://learn.microsoft.com/credentials/certifications/deals" target="_blank" rel="noopener">ofertas da Microsoft</a>.</p></div></div>
+          <div class="rule"><span class="n">$</span><div><h5>Peça para a empresa</h5><p>Certificação ligada ao cargo costuma ter reembolso. Não custa perguntar antes de pagar.</p></div></div>
+          <div class="rule"><span class="n">0</span><div><h5>O resto é gratuito</h5><p>Microsoft Learn, Applied Skills, tutoriais da HashiCorp, GitHub e GitHub Actions no plano grátis. Azure: período de teste no começo, depois gasto baixo com alerta de orçamento.</p></div></div>
+        </div>
+        <div class="callout"><b>Duas provas no plano:</b><p>AZ-104 no começo de dezembro e SC-300 ou AZ-700 em junho. Use o desconto de estudante nas duas.</p></div>
+      </section>
+    </div>
+  </div>
+</div>
 
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-label="Detalhe da etapa">
@@ -405,12 +567,14 @@ const NODES=[
 ];
 NODES.forEach((x,i)=>x.n=String(i).padStart(2,'0'));
 const TL=[
- ['nov 26','Hoje','Analista de infra júnior há 3 meses. AZ-900, Entra, badges Cisco. Curso AZ-104 concluído.',1],
- ['dez 26','Prova AZ-104','Fecha o bloco de maior peso no Brasil no papel.',0],
- ['T1 27','Scripting e Git','PowerShell, Azure CLI, Python básico e GitHub todo dia. Medir o nível de inglês.',0],
- ['T2 27','IaC e pipeline','Bicep ou Terraform com GitHub Actions. Começar o projeto de portfólio.',0],
- ['jul 27','Portfólio pronto','Repositório público com ambiente Azure, pipeline, monitoramento e README.',0],
- ['ago 27','Aplicar · Brasil','Um ano com título em infra. Vagas pleno Microsoft híbridas que aceitam graduação em curso.',0],
+ ['nov 26','AZ-104 na prática','Curso já feito. Simulado de diagnóstico, laboratórios das áreas fracas e três Applied Skills.',1],
+ ['dez 26','Prova AZ-104','Primeira semana de dezembro. Depois: terminar a Cisco e Linux básico.',0],
+ ['jan 27','Scripting e Git','PowerShell, Azure CLI e Git. Entrega: 3 automações reais num repositório.',0],
+ ['fev 27','Terraform','Bicep para entender IaC, Terraform para o mercado (37% das vagas no Brasil).',0],
+ ['mar 27','Pipeline e containers','GitHub Actions aplicando Terraform. Docker e o básico de AKS.',0],
+ ['abr 27','Portfólio pronto','Ambiente Azure em Terraform, pipeline, monitoramento e README com custo.',0],
+ ['mai 27','SC-300 ou AZ-700','Segunda certificação e um segundo projeto com dev e prod.',0],
+ ['ago 27','Candidatar · Brasil','Um ano com título em infra. Vagas pleno Microsoft que aceitam graduação em curso.',0],
  ['2028','Tecnólogo concluído','Abre as vagas que pedem graduação concluída (38% pleno, 57% sênior no Brasil).',0],
  ['2028+','Remoto ou Alemanha','Exige inglês C1 e 3 anos de título para o remoto; alemão C1 para a maior parte da Alemanha.',0]
 ];
@@ -526,6 +690,106 @@ if(fine){
   const cur=document.getElementById('cursor');
   document.addEventListener('mouseover',e=>cur.classList.toggle('big',!!e.target.closest('button,a,.card')));
 }
+// ---------- plano de estudo ----------
+const L={
+ pa:'https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/practice/assessment?assessment-type=practice&assessmentId=21&practice-assessment-type=certification',
+ student:'https://learn.microsoft.com/credentials/certifications/student-discounts',
+ guide:'https://learn.microsoft.com/credentials/certifications/resources/study-guides/az-104',
+ labs:'https://github.com/MicrosoftLearning/AZ-104-MicrosoftAzureAdministrator',
+ budget:'https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets',
+ free:'https://azure.microsoft.com/free/',
+ asNet:'https://learn.microsoft.com/credentials/applied-skills/configure-secure-workloads-use-azure-virtual-networking/',
+ asSto:'https://learn.microsoft.com/credentials/applied-skills/secure-storage-azure-files-azure-blob-storage/',
+ asMon:'https://learn.microsoft.com/credentials/applied-skills/deploy-and-configure-azure-monitor/',
+ sandbox:'https://aka.ms/examdemo',
+ az104:'https://learn.microsoft.com/credentials/certifications/exams/az-104/',
+ bash:'https://learn.microsoft.com/training/modules/bash-introduction/',
+ efset:'https://www.efset.org/',
+ ps:'https://learn.microsoft.com/training/paths/powershell/',
+ cli:'https://learn.microsoft.com/cli/azure/get-started-with-azure-cli',
+ git:'https://learn.microsoft.com/training/modules/intro-to-git/',
+ bicep:'https://learn.microsoft.com/training/paths/fundamentals-bicep/',
+ tf:'https://developer.hashicorp.com/terraform/tutorials/azure-get-started',
+ bicepGh:'https://learn.microsoft.com/training/paths/bicep-github-actions/',
+ gha:'https://learn.microsoft.com/training/paths/github-actions/',
+ docker:'https://docs.docker.com/get-started/',
+ aks:'https://learn.microsoft.com/training/modules/intro-to-azure-kubernetes-service/',
+ sc300:'https://learn.microsoft.com/credentials/certifications/exams/sc-300/',
+ az700:'https://learn.microsoft.com/credentials/certifications/exams/az-700/'
+};
+// [quando, período, título, objetivo, [[tarefa, link, entrega?]], agora?]
+const PLAN=[
+ ['Nov','9 a 27 nov','AZ-104','<b>Meta:</b> prova na 1ª semana de dezembro. Você já fez o curso; agora é descobrir o que esqueceu e praticar só isso.',[
+   ['Simulado oficial sem estudar antes, para o diagnóstico por área',L.pa],
+   ['Verificar o status de estudante antes de pagar a prova',L.student],
+   ['Criar conta gratuita do Azure e alerta de orçamento',L.budget],
+   ['Laboratórios oficiais das duas áreas com nota mais baixa',L.labs],
+   ['Laboratórios das outras três áreas',L.labs],
+   ['Applied Skill: rede (secure access with Azure networking)',L.asNet],
+   ['Applied Skill: storage (Azure Files e Blob)',L.asSto],
+   ['Applied Skill: Azure Monitor',L.asMon],
+   ['Simulado a cada dois dias até 80% duas vezes seguidas',L.pa],
+   ['Conhecer o exam sandbox',L.sandbox],
+   ['Agendar e fazer a prova (em casa ou centro de testes)',L.az104,1]],1],
+ ['Dez','até as festas','Rede e Linux','<b>Meta:</b> fechar a Cisco e perder o medo do terminal Linux.',[
+   ['Terminar a Networking Technician (Cisco)',null],
+   ['Módulo Introduction to Bash',L.bash],
+   ['Linux básico numa VM pequena: permissões, serviços, logs, rede',null],
+   ['Medir o nível de inglês (teste gratuito)',L.efset]]],
+ ['Jan','4 semanas','Scripting e Git','<b>Meta:</b> o degrau júnior → pleno. 0% das vagas júnior e 69% das pleno no Brasil pedem scripting.',[
+   ['Trilha Automate administrative tasks by using PowerShell',L.ps],
+   ['Azure CLI: primeiros passos',L.cli],
+   ['Módulo Introduction to Git e commit todo dia no lab-notes',L.git],
+   ['Repositório com 3 automações reais (ex.: usuários do Entra sem MFA, VMs sem tag, limpeza de resource groups)',null,1]]],
+ ['Fev','4 semanas','Infra como código','<b>Meta:</b> Terraform no Azure. Aparece em 37% das vagas do Brasil; Bicep, em 8%.',[
+   ['Fundamentals of Bicep, para entender IaC no Azure (1 semana)',L.bicep],
+   ['Tutoriais oficiais de Terraform no Azure',L.tf],
+   ['Reescrever em Terraform o que fez em Bicep, com state remoto e módulos',null,1]]],
+ ['Mar','4 semanas','Pipeline e containers','<b>Meta:</b> deploy automático e o básico de containers, que aparecem em metade das vagas pleno.',[
+   ['Três primeiros módulos de Bicep e GitHub Actions (workflow, workload identity, testes)',L.bicepGh],
+   ['GitHub Actions, parte 1',L.gha],
+   ['Pipeline que roda terraform plan e apply',null,1],
+   ['Docker: primeiros passos',L.docker],
+   ['Introdução ao AKS',L.aks]]],
+ ['Abr','4 semanas','Portfólio','<b>Meta:</b> um projeto público que junta tudo. É o que você vai contar na entrevista.',[
+   ['Rede (VNet, subnets, NSG), VM ou App Service, storage e Key Vault em Terraform',null],
+   ['Pipeline no GitHub Actions validando e aplicando',null],
+   ['Azure Monitor com alertas',null],
+   ['README com desenho da arquitetura, custo por mês e o que faria diferente',null,1]]],
+ ['Mai–Jun','8 semanas','Reforço','<b>Meta:</b> uma segunda certificação e um segundo projeto. Escolha uma das duas provas.',[
+   ['SC-300 (identidade, seu ponto forte) ou...',L.sc300],
+   ['...AZ-700 (rede, se quiser puxar para o tecnólogo)',L.az700],
+   ['Kubernetes um pouco mais fundo',null],
+   ['Segundo projeto: a mesma infraestrutura com dev e prod',null,1]]],
+ ['Jul','4 semanas','Preparar a candidatura','<b>Meta:</b> chegar em agosto com currículo, LinkedIn e respostas prontas.',[
+   ['Currículo e LinkedIn com o que você fez: projetos, automações, laboratórios',null],
+   ['Treino de entrevista em voz alta com o "na prática" de cada etapa do mapa',null],
+   ['Lista de vagas-alvo e portões de cada uma (formação, cidade, idioma)',null]]],
+ ['Ago','2027','Candidatar','<b>Meta:</b> vagas pleno de infraestrutura Microsoft e cloud no Brasil que aceitam graduação em curso.',[
+   ['Primeiras candidaturas',null,1]]]
+];
+const PKEY='trilha-cloud-plan-v1';let pdone={};
+try{pdone=JSON.parse(localStorage.getItem(PKEY)||'{}')}catch(e){pdone={}}
+const pstore=()=>{try{localStorage.setItem(PKEY,JSON.stringify(pdone))}catch(e){}};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function renderPlan(){
+  document.getElementById('phases').innerHTML=PLAN.map((p,pi)=>`<div class="phase ${p[5]?'now':''}">
+    <div class="when"><b>${p[0]}</b><span class="mono muted">${p[1]}</span></div>
+    <div><h4>${p[2]}${p[5]?'<span class="tag mono">Agora</span>':''}</h4><p class="goal">${p[3]}</p>
+    <ul class="tasks">${p[4].map((t,ti)=>{const id=`t${pi}-${ti}`;const on=!!pdone[id];return `<li class="task ${on?'done':''}"><input type="checkbox" id="${id}" ${on?'checked':''}><label for="${id}">${t[2]?'<span class="deliv">Entrega</span>':''}${esc(t[0])}</label>${t[1]?`<a class="go" href="${t[1]}" target="_blank" rel="noopener">abrir ↗</a>`:''}</li>`}).join('')}</ul></div></div>`).join('');
+  updatePlanBar();
+}
+function updatePlanBar(){const all=PLAN.reduce((a,p)=>a+p[4].length,0);const d=Object.values(pdone).filter(Boolean).length;document.getElementById('pcount').textContent=`${d} de ${all}`;document.getElementById('pfill').style.width=(100*d/all)+'%'}
+document.getElementById('phases').addEventListener('change',e=>{const c=e.target;if(c.type!=='checkbox')return;pdone[c.id]=c.checked;if(!c.checked)delete pdone[c.id];pstore();c.closest('.task').classList.toggle('done',c.checked);updatePlanBar()});
+const planEl=document.getElementById('plan'),openBtn=document.getElementById('openPlan');
+function openPlan(push=true){document.body.classList.add('plan-open');planEl.setAttribute('aria-hidden','false');openBtn.setAttribute('aria-expanded','true');if(push&&location.hash!=='#plano')history.pushState(null,'','#plano');setTimeout(()=>document.getElementById('closePlan').focus(),300)}
+function closePlan(push=true){document.body.classList.remove('plan-open');planEl.setAttribute('aria-hidden','true');openBtn.setAttribute('aria-expanded','false');if(push&&location.hash==='#plano')history.pushState(null,'',location.pathname+location.search);openBtn.focus()}
+openBtn.onclick=()=>openPlan();document.getElementById('closePlan').onclick=()=>closePlan();
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('plan-open'))closePlan()});
+addEventListener('popstate',()=>{location.hash==='#plano'?openPlan(false):closePlan(false)});
+planEl.querySelector('.plan-nav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(a.hasAttribute('data-close')){closePlan();setTimeout(()=>scrollTo({top:t.getBoundingClientRect().top+scrollY-70,behavior:'smooth'}),350)}else{planEl.scrollTo({top:t.offsetTop-70,behavior:'smooth'})}});
+renderPlan();if(location.hash==='#plano')openPlan(false);
+
 renderRoad();onScroll();
 </script>
 </body>
