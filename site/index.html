@@ -415,7 +415,7 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;m
       <p class="plead">O mapa diz o que pesa. Este plano diz em que ordem estudar, com que material e o que entregar no fim de cada fase. Marque as tarefas conforme termina: o progresso fica salvo neste navegador.</p>
       <div class="facts">
         <div><span class="mono muted">Ritmo</span><b>20 h/sem</b></div>
-        <div><span class="mono muted">Prova AZ-104</span><b>início dez</b></div>
+        <div><span class="mono muted">Prova AZ-104</span><b>sáb 19 dez</b></div>
         <div><span class="mono muted">Portfólio</span><b>abril</b></div>
         <div><span class="mono muted">Candidatar</span><b>agosto</b></div>
       </div>
@@ -445,7 +445,7 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;m
           <div class="rule"><span class="n">3</span><div><h5>Anote no GitHub</h5><p>Um repositório lab-notes: o que fez, comandos, o que deu errado, como resolveu. Vira portfólio.</p></div></div>
           <div class="rule"><span class="n">4</span><div><h5>Explique em voz alta</h5><p>"Como você criaria uma VNet com duas subnets isoladas?" Se travar, volte ao módulo.</p></div></div>
           <div class="rule"><span class="n">5</span><div><h5>Custo sob controle</h5><p>Alerta de orçamento antes do primeiro laboratório. Apague o resource group ao terminar.</p></div></div>
-          <div class="rule"><span class="n">6</span><div><h5>Simulado decide a prova</h5><p>Agende só com 80% ou mais em dois <a href="https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/practice/assessment?assessment-type=practice&amp;assessmentId=21&amp;practice-assessment-type=certification" target="_blank" rel="noopener">simulados oficiais</a> seguidos.</p></div></div>
+          <div class="rule"><span class="n">6</span><div><h5>Simulado decide a prova</h5><p>Decida na quinta, 17 de dezembro. Prova só com 80% ou mais em dois <a href="https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/practice/assessment?assessment-type=practice&amp;assessmentId=21&amp;practice-assessment-type=certification" target="_blank" rel="noopener">simulados oficiais</a> seguidos. Se não chegar, remarque: sem custo até 24 horas antes.</p></div></div>
         </div>
       </section>
 
@@ -467,7 +467,7 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;m
           <div class="rule"><span class="n">$</span><div><h5>Peça para a empresa</h5><p>Certificação ligada ao cargo costuma ter reembolso. Não custa perguntar antes de pagar.</p></div></div>
           <div class="rule"><span class="n">0</span><div><h5>O resto é gratuito</h5><p>Microsoft Learn, Applied Skills, tutoriais da HashiCorp, GitHub e GitHub Actions no plano grátis. Azure: período de teste no começo, depois gasto baixo com alerta de orçamento.</p></div></div>
         </div>
-        <div class="callout"><b>Duas provas no plano:</b><p>AZ-104 no começo de dezembro e SC-300 ou AZ-700 em junho. Use o desconto de estudante nas duas.</p></div>
+        <div class="callout"><b>Duas provas no plano:</b><p>AZ-104 em 19 de dezembro e SC-300 ou AZ-700 em junho. Use o desconto de estudante nas duas.</p></div>
       </section>
     </div>
   </div>
@@ -568,7 +568,7 @@ const NODES=[
 NODES.forEach((x,i)=>x.n=String(i).padStart(2,'0'));
 const TL=[
  ['nov 26','AZ-104 na prática','Curso já feito. Simulado de diagnóstico, laboratórios das áreas fracas e três Applied Skills.',1],
- ['dez 26','Prova AZ-104','Primeira semana de dezembro. Depois: terminar a Cisco e Linux básico.',0],
+ ['19 dez','Prova AZ-104','Sábado. Depois, até 8 de janeiro: terminar a Cisco e Linux básico.',0],
  ['jan 27','Scripting e Git','PowerShell, Azure CLI e Git. Entrega: 3 automações reais num repositório.',0],
  ['fev 27','Terraform','Bicep para entender IaC, Terraform para o mercado (37% das vagas no Brasil).',0],
  ['mar 27','Pipeline e containers','GitHub Actions aplicando Terraform. Docker e o básico de AKS.',0],
@@ -621,7 +621,7 @@ function renderSummary(){
   document.getElementById('summary').innerHTML=`<div><span class="mono muted">Tópicos feitos</span><b>${d}<span class="muted" style="font-size:20px">/${t}</span></b></div>
   <div><span class="mono muted">Em andamento</span><b>${w}</b></div>
   <div><span class="mono muted">Cobertura ponderada · ${MK[market]}</span><b>${tot?Math.round(100*cov/tot):0}%</b></div>
-  <div><span class="mono muted">Próximo marco</span><b style="font-size:24px;margin-top:18px">AZ-104 · dez/26</b></div>`;
+  <div><span class="mono muted">Próximo marco</span><b style="font-size:24px;margin-top:18px">AZ-104 · 19/12</b></div>`;
 }
 
 // ---------- pesos ----------
@@ -703,6 +703,7 @@ const L={
  asMon:'https://learn.microsoft.com/credentials/applied-skills/deploy-and-configure-azure-monitor/',
  sandbox:'https://aka.ms/examdemo',
  az104:'https://learn.microsoft.com/credentials/certifications/exams/az-104/',
+ resched:'https://learn.microsoft.com/credentials/support/reschedule-and-cancellation-policy',
  bash:'https://learn.microsoft.com/training/modules/bash-introduction/',
  efset:'https://www.efset.org/',
  ps:'https://learn.microsoft.com/training/paths/powershell/',
@@ -719,39 +720,41 @@ const L={
 };
 // [quando, período, título, objetivo, [[tarefa, link, entrega?]], agora?]
 const PLAN=[
- ['Nov','9 a 27 nov','AZ-104','<b>Meta:</b> prova na 1ª semana de dezembro. Você já fez o curso; agora é descobrir o que esqueceu e praticar só isso.',[
-   ['Simulado oficial sem estudar antes, para o diagnóstico por área',L.pa],
-   ['Verificar o status de estudante antes de pagar a prova',L.student],
-   ['Criar conta gratuita do Azure e alerta de orçamento',L.budget],
-   ['Laboratórios oficiais das duas áreas com nota mais baixa',L.labs],
-   ['Laboratórios das outras três áreas',L.labs],
-   ['Applied Skill: rede (secure access with Azure networking)',L.asNet],
-   ['Applied Skill: storage (Azure Files e Blob)',L.asSto],
-   ['Applied Skill: Azure Monitor',L.asMon],
-   ['Simulado a cada dois dias até 80% duas vezes seguidas',L.pa],
-   ['Conhecer o exam sandbox',L.sandbox],
-   ['Agendar e fazer a prova (em casa ou centro de testes)',L.az104,1]],1],
- ['Dez','até as festas','Rede e Linux','<b>Meta:</b> fechar a Cisco e perder o medo do terminal Linux.',[
+ ['Nov–Dez','9 nov a 18 dez','AZ-104','<b>Meta:</b> prova no sábado, 19 de dezembro. Seis semanas. Você já fez o curso; agora é descobrir o que esqueceu e praticar só isso.',[
+   ['Sem 1 · Simulado oficial sem estudar antes, para o diagnóstico por área',L.pa],
+   ['Sem 1 · Verificar o status de estudante antes de pagar (se ainda não pagou)',L.student],
+   ['Sem 1 · Conta gratuita do Azure e alerta de orçamento',L.budget],
+   ['Sem 1 e 2 · Laboratórios oficiais das duas áreas com nota mais baixa',L.labs],
+   ['Sem 2 · Applied Skill: rede (secure access with Azure networking)',L.asNet],
+   ['Sem 3 · Laboratórios das outras três áreas',L.labs],
+   ['Sem 3 · Applied Skill: storage (Azure Files e Blob)',L.asSto],
+   ['Sem 3 · Applied Skill: Azure Monitor',L.asMon],
+   ['Sem 4 · Segundo simulado e laboratórios refeitos nas áreas abaixo de 80%',L.pa],
+   ['Sem 5 · Simulado a cada dois dias, revisão só do que errar',L.pa],
+   ['Sem 6 · Revisão leve, exam sandbox e teste do sistema da prova online',L.sandbox],
+   ['Qui 17 dez · Decidir: 80% em dois simulados seguidos? Se não, remarcar (até 24 h antes, sem custo)',L.resched],
+   ['Sáb 19 dez · Prova AZ-104',L.az104,1]],1],
+ ['Dez–Jan','21 dez a 8 jan','Rede e Linux','<b>Meta:</b> fechar a Cisco e perder o medo do terminal Linux.',[
    ['Terminar a Networking Technician (Cisco)',null],
    ['Módulo Introduction to Bash',L.bash],
    ['Linux básico numa VM pequena: permissões, serviços, logs, rede',null],
    ['Medir o nível de inglês (teste gratuito)',L.efset]]],
- ['Jan','4 semanas','Scripting e Git','<b>Meta:</b> o degrau júnior → pleno. 0% das vagas júnior e 69% das pleno no Brasil pedem scripting.',[
+ ['Jan–Fev','11 jan a 5 fev','Scripting e Git','<b>Meta:</b> o degrau júnior → pleno. 0% das vagas júnior e 69% das pleno no Brasil pedem scripting.',[
    ['Trilha Automate administrative tasks by using PowerShell',L.ps],
    ['Azure CLI: primeiros passos',L.cli],
    ['Módulo Introduction to Git e commit todo dia no lab-notes',L.git],
    ['Repositório com 3 automações reais (ex.: usuários do Entra sem MFA, VMs sem tag, limpeza de resource groups)',null,1]]],
- ['Fev','4 semanas','Infra como código','<b>Meta:</b> Terraform no Azure. Aparece em 37% das vagas do Brasil; Bicep, em 8%.',[
+ ['Fev–Mar','8 fev a 5 mar','Infra como código','<b>Meta:</b> Terraform no Azure. Aparece em 37% das vagas do Brasil; Bicep, em 8%.',[
    ['Fundamentals of Bicep, para entender IaC no Azure (1 semana)',L.bicep],
    ['Tutoriais oficiais de Terraform no Azure',L.tf],
    ['Reescrever em Terraform o que fez em Bicep, com state remoto e módulos',null,1]]],
- ['Mar','4 semanas','Pipeline e containers','<b>Meta:</b> deploy automático e o básico de containers, que aparecem em metade das vagas pleno.',[
+ ['Mar–Abr','8 mar a 2 abr','Pipeline e containers','<b>Meta:</b> deploy automático e o básico de containers, que aparecem em metade das vagas pleno.',[
    ['Três primeiros módulos de Bicep e GitHub Actions (workflow, workload identity, testes)',L.bicepGh],
    ['GitHub Actions, parte 1',L.gha],
    ['Pipeline que roda terraform plan e apply',null,1],
    ['Docker: primeiros passos',L.docker],
    ['Introdução ao AKS',L.aks]]],
- ['Abr','4 semanas','Portfólio','<b>Meta:</b> um projeto público que junta tudo. É o que você vai contar na entrevista.',[
+ ['Abr','5 a 30 abr','Portfólio','<b>Meta:</b> um projeto público que junta tudo. É o que você vai contar na entrevista.',[
    ['Rede (VNet, subnets, NSG), VM ou App Service, storage e Key Vault em Terraform',null],
    ['Pipeline no GitHub Actions validando e aplicando',null],
    ['Azure Monitor com alertas',null],
