@@ -135,14 +135,21 @@ section.block{padding:120px 24px;position:relative}
 
 /* weights */
 .weights{max-width:1100px;margin:0 auto;display:grid;gap:2px}
-.wrow{display:grid;grid-template-columns:220px 1fr 70px 90px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.wrow{display:grid;grid-template-columns:200px minmax(0,1fr) 50px minmax(0,1fr) 170px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.wrow.head{padding:0 0 10px;border-bottom:1px solid var(--ink)}
+.wrow.head span{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .wrow .name{font-weight:500}
-.wtrack{height:22px;background:var(--card2);border-radius:3px;overflow:hidden;position:relative}
-.wtrack i{position:absolute;inset:0 auto 0 0;width:0;background:var(--ink);transition:width .9s var(--ease)}
-.wtrack s{position:absolute;inset:0 auto 0 0;width:0;background:transparent;border-right:2px solid var(--accent);transition:width .9s var(--ease)}
+.wtrack{height:18px;background:var(--card2);border-radius:3px;overflow:hidden;position:relative}
+.wtrack i,.wtrack b{position:absolute;top:0;bottom:0;left:0;width:0;transition:width .9s var(--ease),left .9s var(--ease)}
+.wtrack.peso i{background:var(--ink)}
+.wtrack.vagas{height:10px}
+.wtrack.vagas i{background:var(--accent)}
+.wtrack.vagas b{background:color-mix(in srgb,var(--accent) 35%,transparent)}
 .wrow .w{font-size:26px;font-weight:600;letter-spacing:-.05em;text-align:right}
-.wrow .f{font-family:var(--mono);font-size:11px;color:var(--muted);text-align:right}
-.wlegend{max-width:1100px;margin:18px auto 0;display:flex;gap:20px;flex-wrap:wrap}
+.wrow .f{font-family:var(--mono);font-size:11px;color:var(--muted);text-align:right;line-height:1.4}
+.wrow .f b{color:var(--ink);font-weight:500}
+.wlegend{max-width:1100px;margin:18px auto 0;display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+.wlegend i{display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 
 /* gates */
 .gates{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
@@ -204,8 +211,10 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;m
   .node:nth-child(n of .node) .bar{margin-left:0}
   .summary{grid-template-columns:repeat(2,1fr)}
   .wrow{grid-template-columns:1fr 54px;row-gap:6px}
+  .wrow.head{display:none}
   .wrow .name{grid-column:1}.wrow .w{grid-column:2;grid-row:1}
   .wrow .wtrack{grid-column:1/-1}.wrow .f{grid-column:1/-1;text-align:left}
+  .wrow .wtrack.peso::before{content:"Peso";position:absolute;right:6px;top:1px;font:10px var(--mono);color:var(--muted);z-index:1}
   .stack{height:200px;transform:scale(.62);transform-origin:center top}
   header .left .mono{display:none}
   .switch button{padding:6px 9px;font-size:10px}
@@ -274,7 +283,7 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;m
     <p id="pesosLead">Peso de cada bloco na triagem (soma 100). A barra mostra o peso; a linha vermelha mostra o quanto das vagas pede o bloco como obrigatório.</p>
   </div>
   <div class="weights" id="weights"></div>
-  <div class="wlegend mono muted"><span>■ Peso do bloco</span><span style="color:var(--accent)">| % de vagas com o bloco obrigatório</span></div>
+  <div class="wlegend mono muted"><span><i style="background:var(--ink)"></i>Peso no modelo (barra cheia = maior peso do mercado)</span><span><i style="background:var(--accent)"></i>% das vagas que exigem</span><span><i style="background:color-mix(in srgb,var(--accent) 35%,transparent)"></i>% das vagas que citam como desejável</span></div>
 </section>
 
 <section class="block" id="portoes" data-count="03" data-label="Portões">
@@ -369,8 +378,10 @@ const NODES=[
   c:[['Curso AZ-104','done'],['Prova AZ-104 · dez/2026','doing'],['VNet, subnets, NSG','todo'],['VM, disco, backup','todo'],['Storage e acesso','todo'],['RBAC e Azure Policy','todo'],['Migração on-prem → Azure','todo']]},
  {id:'ident',n:'02',t:'Identidade',b:'ident',d:'O ponto mais forte do perfil. Pesa no Brasil e no Mittelstand alemão; no remoto vira IAM de nuvem.',
   c:[['Entra ID','done'],['Applied Skill de Entra','done'],['Conditional Access','todo'],['Intune','todo'],['Sincronização híbrida','todo'],['SC-300','opt']]},
- {id:'so',n:'03',t:'SO e rede',b:'rede',d:'Base exigida nas vagas júnior. Linux aparece em 42% das vagas do Brasil.',
-  c:[['Windows Server','done'],['Linux no terminal','todo'],['DNS, DHCP, VPN','done'],['Subnetting','done'],['Rede cloud: peering, private endpoint','todo'],['AZ-700','opt']]},
+ {id:'sys',n:'03',t:'Sistemas e virtualização',b:'so',d:'Base exigida nas vagas júnior (63% no Brasil). Linux aparece em 42% das vagas do Brasil e em 36% das remotas.',
+  c:[['Windows Server','done'],['Linux no terminal','todo'],['Hyper-V ou VMware','todo'],['Backup e restore','todo']]},
+ {id:'net',n:'04',t:'Rede',b:'rede',d:'Pedida em 66% das vagas do Brasil. Os badges Cisco e o tecnólogo em Redes contam aqui.',
+  c:[['DNS, DHCP, VPN','done'],['Subnetting','done'],['Rede cloud: peering, private endpoint','todo'],['AZ-700','opt']]},
  {id:'script',n:'04',t:'Scripting',b:'script',d:'O maior salto entre júnior e pleno: 0% das vagas júnior e 69% das pleno no Brasil.',
   c:[['PowerShell','todo'],['Az PowerShell e Azure CLI','todo'],['Python básico','todo'],['Bash','opt'],['Repositório com 3 automações reais','todo']]},
  {id:'cicd',n:'05',t:'Git e CI/CD',b:'cicd',d:'Ausente no júnior, presente em 56% do pleno no Brasil e 74% do remoto.',
@@ -383,13 +394,16 @@ const NODES=[
   c:[['Docker','todo'],['AKS','todo'],['Kubernetes básico','todo'],['Helm','opt'],['CKA','opt']]},
  {id:'seg',n:'09',t:'Segurança e custo',b:'seg',d:'Citado em quase todas as vagas, raramente decide a triagem.',
   c:[['Key Vault','todo'],['Defender for Cloud','todo'],['Menor privilégio','done'],['FinOps básico','todo'],['AZ-500','opt']]},
- {id:'lang',n:'10',t:'Idiomas',b:'en',d:'Inglês decide o remoto. Alemão decide a Alemanha. No Brasil é diferencial.',
-  c:[['Medir o nível de inglês atual','todo'],['Inglês B2 certificado','todo'],['Inglês C1','opt'],['Alemão A1 → B1','opt'],['Alemão C1','opt']]},
+ {id:'en',n:'10',t:'Inglês',b:'en',d:'Decide o remoto (93% das vagas). Na Alemanha aparece em 78%. No Brasil é diferencial (11%).',
+  c:[['Medir o nível de inglês atual','todo'],['Inglês B2 certificado','todo'],['Inglês C1','todo']]},
+ {id:'de',n:'11',t:'Alemão',b:'de',d:'Só pesa na Alemanha: 73% das vagas exigem, 56% em nível C1. No Brasil e no remoto o peso é zero.',
+  c:[['Alemão A1','todo'],['Alemão B1','todo'],['Alemão C1 certificado','todo']]},
  {id:'proj',n:'11',t:'Projeto de portfólio',b:'iac',d:'O que transforma tópicos soltos em prova no papel: um ambiente Azure de ponta a ponta num repositório público.',
   c:[['Landing zone pequena em Bicep ou Terraform','todo'],['Pipeline no GitHub Actions','todo'],['Monitoramento e alertas','todo'],['README com desenho e custos','todo']]},
  {id:'target',n:'12',t:'Primeiro cargo cloud',b:'exp',target:1,d:'Agosto de 2027. Alvo realista: pleno de infraestrutura Microsoft híbrida no Brasil (Azure, Entra, M365, Windows).',
   c:[['Analista de Infra Cloud','todo'],['Cloud Engineer Jr/Pl','todo'],['Azure Administrator','todo']]}
 ];
+NODES.forEach((x,i)=>x.n=String(i).padStart(2,'0'));
 const TL=[
  ['nov 26','Hoje','Analista de infra júnior há 3 meses. AZ-900, Entra, badges Cisco. Curso AZ-104 concluído.',1],
  ['dez 26','Prova AZ-104','Fecha o bloco de maior peso no Brasil no papel.',0],
@@ -451,10 +465,10 @@ function renderWeights(){
   const rows=Object.keys(W).filter(k=>W[k][market][0]>0).sort((a,b)=>W[b][market][0]-W[a][market][0]);
   const max=Math.max(...rows.map(k=>W[k][market][0]));
   const box=document.getElementById('weights');
-  box.innerHTML=rows.map(k=>{const [p,o,d]=W[k][market];return `<div class="wrow"><span class="name">${BLOCKNAME[k]}</span><div class="wtrack"><i data-w="${100*p/max}"></i><s data-w="${o}"></s></div><span class="w">${p}</span><span class="f">${o}% obrig · ${d}% desej</span></div>`}).join('');
-  requestAnimationFrame(()=>requestAnimationFrame(()=>box.querySelectorAll('[data-w]').forEach(x=>x.style.width=x.dataset.w+'%')));
+  box.innerHTML=`<div class="wrow head"><span>Bloco</span><span>Peso no modelo</span><span style="text-align:right">Pts</span><span>% das vagas (0 a 100)</span><span style="text-align:right">Exige · deseja</span></div>`+rows.map(k=>{const [p,o,d]=W[k][market];return `<div class="wrow"><span class="name">${BLOCKNAME[k]}</span><div class="wtrack peso"><i data-w="${100*p/max}"></i></div><span class="w">${p}</span><div class="wtrack vagas"><i data-w="${o}"></i><b data-l="${o}" data-w="${d}"></b></div><span class="f"><b>${o}%</b> exigem · ${d}% desejam</span></div>`}).join('');
+  setTimeout(()=>box.querySelectorAll('[data-w]').forEach(x=>{x.style.width=x.dataset.w+'%';if(x.dataset.l)x.style.left=x.dataset.l+'%'}),40);
   const n={BR:38,DE:41,RM:42}[market];
-  document.getElementById('pesosLead').textContent=`${MK[market]}: ${n} vagas. Peso de cada bloco na triagem (soma 100). A barra mostra o peso; a linha vermelha, quantas vagas pedem o bloco como obrigatório.`;
+  document.getElementById('pesosLead').textContent=`${MK[market]}: ${n} vagas. São duas medidas diferentes, cada uma na sua coluna. Preto: quanto o bloco vale na nota (os pesos somam 100). Vermelho: quantas vagas pedem o bloco, de 0 a 100%.`;
 }
 // ---------- portões ----------
 function renderGates(){
@@ -467,7 +481,8 @@ document.getElementById('tl').innerHTML=TL.map(s=>`<div class="step ${s[3]?'now'
 function updateMarket(anim=true){
   road.querySelectorAll('.node').forEach(el=>{const n=NODES.find(x=>x.id===el.dataset.id);const [p,o,d]=W[n.b][market];
     el.querySelector('.mk').textContent=MK[market];el.querySelector('.wv').textContent=n.target?'·':p;
-    el.querySelector('.bar i').style.width=(n.target?100:p*6)+'%';
+    const mx=Math.max(...Object.values(W).map(v=>v[market][0]));
+    el.querySelector('.bar i').style.width=(n.target?100:100*p/mx)+'%';
     el.querySelector('.freq').textContent=n.target?'Meta da trilha':(p===0?'Não pesa neste mercado':`${o}% das vagas pedem como obrigatório · ${d}% desejável`);});
   renderWeights();renderGates();renderSummary();
 }

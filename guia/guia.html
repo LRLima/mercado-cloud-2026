@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Como ler a Trilha Cloud</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+:root{--bg:#EFE8DC;--ink:#1B1915;--muted:#6f665a;--line:#D8CDBB;--card:#F8F4EC;--card2:#E3D9C8;--accent:#E8452C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Inter Tight",Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:10.5pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:16mm 16mm 14mm;position:relative;overflow:hidden;page-break-after:always;background:var(--bg);display:flex;flex-direction:column}
+.page>*{flex-shrink:0}
+.page:last-child{page-break-after:auto}
+.mono{font-family:"JetBrains Mono",monospace;font-size:7.5pt;letter-spacing:.08em;text-transform:uppercase}
+.muted{color:var(--muted)}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:6mm;margin-bottom:8mm}
+.foot{margin-top:auto;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:4mm}
+h1{font-weight:800;font-size:58pt;line-height:.86;letter-spacing:-.06em;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--accent)}
+h2{font-weight:800;font-size:30pt;line-height:.92;letter-spacing:-.055em;text-transform:uppercase;margin-bottom:5mm}
+h3{font-weight:600;font-size:13pt;letter-spacing:-.02em;margin:5mm 0 2mm}
+p{margin-bottom:3mm}
+.lead{font-size:12.5pt;line-height:1.45;color:var(--muted);max-width:150mm}
+.num{display:inline-grid;place-items:center;width:6.2mm;height:6.2mm;border-radius:50%;background:var(--accent);color:#fff;font-weight:600;font-size:8.5pt;flex:none}
+.shot{position:relative;border:1px solid var(--line);border-radius:3mm;overflow:hidden;background:var(--card);margin:2mm 0 5mm}
+.shot img{display:block;width:100%}
+.m{position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #fff}
+.notes{display:grid;gap:2.6mm}
+.note{display:flex;gap:3mm;align-items:flex-start}
+.note b{font-weight:600}
+.box{background:var(--card);border:1px solid var(--line);border-radius:3mm;padding:5mm;margin:3mm 0}
+.box.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.box.dark .muted{color:#b8ae9f}
+.box.red{background:var(--accent);color:#fff;border-color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:9.5pt}
+th{font-family:"JetBrains Mono",monospace;font-size:7pt;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:500;padding:2mm 2mm;border-bottom:1px solid var(--line)}
+td{padding:2.2mm 2mm;border-bottom:1px solid var(--line);vertical-align:top}
+td.r,th.r{text-align:right}
+.tag{display:inline-block;padding:.6mm 2mm;border-radius:1mm;font-family:"JetBrains Mono",monospace;font-size:7pt;letter-spacing:.06em;text-transform:uppercase}
+.tag.c{background:var(--ink);color:var(--bg)}
+.tag.j{background:var(--accent);color:#fff}
+.tag.u{border:1px solid var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.big{font-size:44pt;font-weight:600;letter-spacing:-.06em;line-height:1}
+.formula{font-family:"JetBrains Mono",monospace;font-size:10pt;background:var(--card2);border-radius:2mm;padding:4mm;margin:3mm 0}
+.cover{justify-content:space-between}
+.cover .stack{display:flex;gap:4mm;margin-top:12mm}
+.cover .tile{flex:1;border:1px solid var(--line);border-radius:3mm;padding:5mm;background:var(--card);height:38mm;display:flex;flex-direction:column;justify-content:space-between}
+.cover .tile b{font-size:34pt;font-weight:600;letter-spacing:-.05em;line-height:1}
+.cover .tile.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cover .tile.red{background:var(--accent);color:#fff;border-color:var(--accent)}
+.toc{display:grid;gap:2mm;margin-top:8mm}
+.toc div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:2mm 0}
+.toc span:first-child{font-weight:500}
+</style>
+</head>
+<body>
+
+<!-- CAPA -->
+<section class="page cover">
+  <div class="top"><span class="mono">Trilha Cloud · Guia de leitura</span><span class="mono muted">nov/2026</span></div>
+  <div>
+    <div class="mono" style="margin-bottom:8mm"><span style="color:var(--accent)">●</span> Como pensei os números</div>
+    <h1>Como ler<br>a trilha<br><em>cloud</em></h1>
+    <p class="lead" style="margin-top:10mm">Um passo a passo, com prints do site, explicando de onde vem cada número, o que é contagem e o que é decisão minha, e como usar isso para escolher o próximo estudo.</p>
+    <div class="stack">
+      <div class="tile"><span class="mono">Vagas lidas</span><b>121</b></div>
+      <div class="tile dark"><span class="mono">Mercados</span><b>3</b></div>
+      <div class="tile red"><span class="mono">Tipos de número</span><b>4</b></div>
+    </div>
+  </div>
+  <div>
+    <div class="toc">
+      <div><span>1. A ideia em uma página</span><span class="mono muted">p. 2</span></div>
+      <div><span>2. O resumo e a cobertura ponderada</span><span class="mono muted">p. 3</span></div>
+      <div><span>3. Uma etapa do mapa</span><span class="mono muted">p. 4</span></div>
+      <div><span>4. O mesmo assunto em outro mercado</span><span class="mono muted">p. 5</span></div>
+      <div><span>5. O que pesa: duas medidas, duas colunas</span><span class="mono muted">p. 6</span></div>
+      <div><span>6. Portões e teto</span><span class="mono muted">p. 7</span></div>
+      <div><span>7. Linha do tempo e limites do modelo</span><span class="mono muted">p. 8</span></div>
+    </div>
+    <div class="foot"><span class="mono muted">trilha-cloud.ehzra-hub.workers.dev</span><span class="mono muted">01</span></div>
+  </div>
+</section>
+
+<!-- 1 IDEIA -->
+<section class="page">
+  <div class="top"><span class="mono">1 · A ideia</span><span class="mono muted">Como ler a trilha cloud</span></div>
+  <h2>A ideia em<br>uma página</h2>
+  <p class="lead">A pergunta era: quanto eu me encaixo numa vaga de cloud? Para responder, montei uma nota de 0 a 100 em três passos.</p>
+  <div class="two" style="margin-top:6mm">
+    <div class="box"><span class="num">1</span><h3>Contar</h3><p>Li 121 vagas inteiras (38 do Brasil, 41 da Alemanha, 42 remotas). Em cada uma anotei o que estava em <b>requisitos</b> (obrigatório) e o que estava em <b>diferenciais</b> (desejável).</p></div>
+    <div class="box"><span class="num">2</span><h3>Dar peso</h3><p>Agrupei os assuntos em 12 blocos (Azure, Rede, Scripting...) e dei a cada um um peso. Os pesos somam 100 e viram a nota.</p></div>
+    <div class="box"><span class="num">3</span><h3>Marcar eliminatórios</h3><p>Alguns requisitos cortam a pessoa sozinhos, mesmo que o resto seja ótimo. Chamei de <b>portões</b>. Eles não somam pontos: eles limitam a nota.</p></div>
+    <div class="box dark"><span class="num">!</span><h3>A regra de ouro</h3><p>Só a contagem é medida. Peso e teto são <b>decisões minhas</b>, tomadas a partir da contagem e do que os recrutadores dizem.</p></div>
+  </div>
+  <h3 style="margin-top:6mm">Os quatro números que aparecem no site</h3>
+  <table>
+    <tr><th>Número</th><th>O que quer dizer</th><th>Exemplo</th><th>Origem</th></tr>
+    <tr><td><b>% obrigatório / desejável</b></td><td>Quantas vagas pedem aquilo</td><td>82% das vagas do Brasil pedem cloud pública</td><td><span class="tag c">Contagem</span></td></tr>
+    <tr><td><b>Peso</b> (soma 100)</td><td>Quanto aquilo vale na nota</td><td>Cloud vale 16 de 100 no Brasil</td><td><span class="tag j">Decisão</span></td></tr>
+    <tr><td><b>Teto do portão</b></td><td>Nota máxima se você não cumpre o requisito</td><td>Sem graduação concluída, no máximo 55</td><td><span class="tag j">Decisão</span></td></tr>
+    <tr><td><b>Cobertura ponderada</b></td><td>Quanto do que o mercado valoriza você já tem</td><td>24% no Brasil hoje</td><td><span class="tag u">Seus cliques</span></td></tr>
+  </table>
+  <div class="foot"><span class="mono muted">Contagem = fato · Decisão = julgamento · Seus cliques = progresso</span><span class="mono muted">02</span></div>
+</section>
+
+<!-- 2 RESUMO -->
+<section class="page">
+  <div class="top"><span class="mono">2 · O resumo</span><span class="mono muted">Como ler a trilha cloud</span></div>
+  <h2>O resumo e a<br>cobertura ponderada</h2>
+  <div class="shot"><img src="img/02-resumo.png">
+    <span class="num m" style="left:13%;top:60%">1</span>
+    <span class="num m" style="left:33%;top:60%">2</span>
+    <span class="num m" style="left:58%;top:60%">3</span>
+    <span class="num m" style="left:41%;top:86%">4</span>
+  </div>
+  <div class="notes">
+    <div class="note"><span class="num">1</span><div><b>Tópicos feitos: 11 de 59.</b> Conta só os tópicos que não são opcionais. É uma contagem simples, sem peso nenhum.</div></div>
+    <div class="note"><span class="num">2</span><div><b>Em andamento: 3.</b> Prova da AZ-104, o cargo atual de infra júnior e o tecnólogo.</div></div>
+    <div class="note"><span class="num">3</span><div><b>Cobertura ponderada: 24%.</b> Aqui entra o peso. Ter feito um tópico de um bloco que pesa 16 vale mais que ter feito um de um bloco que pesa 5. A conta está logo abaixo.</div></div>
+    <div class="note"><span class="num">4</span><div><b>As cores.</b> Preto = feito, vermelho = em andamento, borda cinza = a fazer, borda tracejada = opcional (não entra em nenhuma conta). Os status iniciais foram chutes meus; um clique no tópico muda o status.</div></div>
+  </div>
+  <h3>Como sai o 24% no Brasil</h3>
+  <div class="formula">bloco: (tópicos feitos ÷ tópicos do bloco) × peso → soma ÷ soma dos pesos</div>
+  <table>
+    <tr><th>Bloco</th><th class="r">Feitos</th><th class="r">Peso BR</th><th class="r">Pontos</th></tr>
+    <tr><td>Experiência com título (Fundamentos)</td><td class="r">4 de 6</td><td class="r">14</td><td class="r">9,3</td></tr>
+    <tr><td>Rede</td><td class="r">2 de 3</td><td class="r">9</td><td class="r">6,0</td></tr>
+    <tr><td>Identidade</td><td class="r">2 de 5</td><td class="r">8</td><td class="r">3,2</td></tr>
+    <tr><td>Cloud pública (Azure Administrator)</td><td class="r">1 de 7</td><td class="r">16</td><td class="r">2,3</td></tr>
+    <tr><td>Sistemas e virtualização</td><td class="r">1 de 4</td><td class="r">9</td><td class="r">2,3</td></tr>
+    <tr><td>Segurança e custo</td><td class="r">1 de 4</td><td class="r">5</td><td class="r">1,3</td></tr>
+    <tr><td>Scripting, CI/CD, IaC, Observabilidade, Containers, Inglês</td><td class="r">0</td><td class="r">39</td><td class="r">0</td></tr>
+    <tr><td><b>Total</b></td><td></td><td class="r"><b>100</b></td><td class="r"><b>24,3 ÷ 100 = 24%</b></td></tr>
+  </table>
+  <p class="muted" style="margin-top:3mm;font-size:9pt">Todo bloco tem etapa própria no mapa, então os pesos somam 100 em qualquer mercado. O Alemão tem peso 0 no Brasil e só entra na conta quando você escolhe Alemanha.</p>
+  <div class="foot"><span class="mono muted">Leitura: dos pontos que o Brasil valoriza, você já tem cerca de um quarto</span><span class="mono muted">03</span></div>
+</section>
+
+<!-- 3 ETAPA -->
+<section class="page">
+  <div class="top"><span class="mono">3 · Uma etapa</span><span class="mono muted">Como ler a trilha cloud</span></div>
+  <h2>Uma etapa<br>do mapa</h2>
+  <p class="lead">Cada etapa tem dois lados. À direita, o que estudar. À esquerda, quanto aquilo vale no mercado escolhido no topo.</p>
+  <div class="shot"><img src="img/03-etapa-br.png">
+    <span class="num m" style="left:36.5%;top:16%">1</span>
+    <span class="num m" style="left:48.5%;top:44%">2</span>
+    <span class="num m" style="left:17%;top:62%">3</span>
+    <span class="num m" style="left:54.2%;top:52%">4</span>
+    <span class="num m" style="left:36%;top:61%">5</span>
+  </div>
+  <div class="notes">
+    <div class="note"><span class="num">1</span><div><b>Peso 16 de 100.</b> No Brasil, cloud pública é o bloco que mais vale na nota. Esse é o número de <b>decisão</b>.</div></div>
+    <div class="note"><span class="num">2</span><div><b>A barra preta</b> só desenha o peso. Ela não é porcentagem de nada; serve para comparar uma etapa com outra de olho.</div></div>
+    <div class="note"><span class="num">3</span><div><b>82% obrigatório, 13% desejável.</b> Esse é o número de <b>contagem</b>: 31 das 38 vagas do Brasil pedem cloud pública como requisito, e outras 5 citam como diferencial.</div></div>
+    <div class="note"><span class="num">4</span><div><b>Os tópicos.</b> Curso AZ-104 feito (preto), prova em andamento (vermelho), o resto a fazer. Os tópicos foram tirados do que as vagas citam pelo nome (VNet, NSG, backup, RBAC).</div></div>
+    <div class="note"><span class="num">5</span><div><b>Papel e prática</b> abre o painel da página 5: o que a triagem enxerga no currículo e o que a entrevista testa.</div></div>
+  </div>
+  <h3>Por que o degrau está no scripting</h3>
+  <div class="shot"><img src="img/04-etapa-scripting-br.png"></div>
+  <p>No Brasil, <b>0 das 8 vagas júnior</b> pedem scripting e <b>11 das 16 vagas pleno</b> pedem (69%). Na média dá 63%, mas a média esconde o principal: é esse bloco que separa quem é lido como júnior de quem é lido como pleno. Por isso o peso dele (9) é maior do que a frequência sozinha sugeriria.</p>
+  <div class="foot"><span class="mono muted">Número grande = decisão · frase cinza = contagem</span><span class="mono muted">04</span></div>
+</section>
+
+<!-- 4 OUTRO MERCADO + PAINEL -->
+<section class="page">
+  <div class="top"><span class="mono">4 · Mercados</span><span class="mono muted">Como ler a trilha cloud</span></div>
+  <h2>O mesmo assunto<br>em outro mercado</h2>
+  <div class="two">
+    <div>
+      <p>O seletor <b>BR · DE · REMOTO</b> no topo muda todos os números. A mesma etapa "Azure Administrator", agora no remoto:</p>
+      <div class="shot"><img src="img/05-etapa-br-vs-rm.png"></div>
+      <table>
+        <tr><th>Cloud pública</th><th class="r">Peso</th><th class="r">Obrig.</th></tr>
+        <tr><td>Brasil</td><td class="r">16</td><td class="r">82%</td></tr>
+        <tr><td>Alemanha</td><td class="r">14</td><td class="r">56%</td></tr>
+        <tr><td>Remoto</td><td class="r">14</td><td class="r">81%</td></tr>
+      </table>
+      <p style="margin-top:4mm">O peso cai no remoto não porque cloud importa menos, e sim porque o inglês passa a valer 16 e precisa caber nos 100. <b>Os pesos de um mercado disputam espaço entre si.</b></p>
+      <div class="box red"><b>Detalhe importante:</b> no remoto, 67% das vagas pedem AWS e só 38% pedem Azure. O bloco "cloud" conta qualquer nuvem, então foco só em Azure cobre menos da metade do remoto.</div>
+    </div>
+    <div>
+      <p>O link <b>Papel e prática</b> abre este painel:</p>
+      <div class="shot" style="width:78%;margin-left:auto;margin-right:auto"><img src="img/11-painel.png">
+        <span class="num m" style="left:96%;top:24%">1</span>
+        <span class="num m" style="left:3%;top:40%">2</span>
+        <span class="num m" style="left:3%;top:53%">3</span>
+      </div>
+      <div class="notes">
+        <div class="note"><span class="num">1</span><div>Os três mercados lado a lado: peso e % obrigatório.</div></div>
+        <div class="note"><span class="num">2</span><div><b>No papel:</b> o que o recrutador e o ATS enxergam em segundos (certificação, nome de serviço, título de cargo).</div></div>
+        <div class="note"><span class="num">3</span><div><b>Na prática:</b> o que a entrevista técnica testa. Passar no papel e travar na prática é o erro mais comum de quem só tem certificação.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span class="mono muted">Troque o mercado antes de decidir o que estudar</span><span class="mono muted">05</span></div>
+</section>
+
+<!-- 5 PESOS -->
+<section class="page">
+  <div class="top"><span class="mono">5 · O que pesa</span><span class="mono muted">Como ler a trilha cloud</span></div>
+  <h2>O que pesa<br><span style="color:var(--accent)">duas medidas</span></h2>
+  <div class="shot" style="width:84%;margin-left:auto;margin-right:auto"><img src="img/06-pesos-br.png" style="width:100%">
+    <span class="num m" style="left:47%;top:17.5%">1</span>
+    <span class="num m" style="left:52.5%;top:19.5%">2</span>
+    <span class="num m" style="left:80%;top:17.5%">3</span>
+    <span class="num m" style="left:30%;top:80.5%">4</span>
+    <span class="num m" style="left:75%;top:80.5%">5</span>
+  </div>
+  <div class="notes">
+    <div class="note"><span class="num">1</span><div><b>Barra preta = peso no modelo.</b> Quanto o bloco vale na nota. A barra cheia é o maior peso do mercado (16, cloud pública).</div></div>
+    <div class="note"><span class="num">2</span><div><b>O número = pontos.</b> Os pesos de todos os blocos somam 100.</div></div>
+    <div class="note"><span class="num">3</span><div><b>Barra vermelha = % das vagas</b>, de 0 a 100%. O vermelho forte são as vagas que exigem (82%); o vermelho claro, as que só citam como desejável (13%).</div></div>
+    <div class="note"><span class="num">4</span><div><b>Segurança: preto curto...</b> peso só 5.</div></div>
+    <div class="note"><span class="num">5</span><div><b>...e vermelho longo:</b> 68% das vagas citam. Quase toda vaga escreve "boas práticas de segurança", mas isso raramente elimina alguém. <b>Muita vaga citar não é o mesmo que pesar muito.</b></div></div>
+  </div>
+  <div class="box" style="margin-top:4mm"><b>Como ler:</b> compare as duas colunas na mesma linha. Vermelho bem maior que o preto = assunto comum mas pouco decisivo (Segurança, Monitoramento). Preto grande com vermelho parecido = assunto que aparece muito e decide (Cloud, Experiência). Scripting fica no meio na média, mas pesa 9 porque é o degrau entre júnior e pleno (página 4).</div>
+  <div class="foot"><span class="mono muted">Preto = quanto vale · vermelho = quanto aparece</span><span class="mono muted">06</span></div>
+</section>
+
+<!-- 6 PORTOES -->
+<section class="page">
+  <div class="top"><span class="mono">6 · Portões</span><span class="mono muted">Como ler a trilha cloud</span></div>
+  <h2>Portões<br>e teto</h2>
+  <div class="shot"><img src="img/08-portoes-br.png">
+    <span class="num m" style="left:18%;top:16%">1</span>
+    <span class="num m" style="left:31%;top:22%">2</span>
+    <span class="num m" style="left:24%;top:43%">3</span>
+    <span class="num m" style="left:63%;top:5%">4</span>
+  </div>
+  <div class="notes">
+    <div class="note"><span class="num">1</span><div><b>% das vagas</b> (contagem): 68% das vagas do Brasil são presenciais ou híbridas numa cidade específica.</div></div>
+    <div class="note"><span class="num">2</span><div><b>O requisito</b> e, abaixo, o detalhe de onde ele aparece mais.</div></div>
+    <div class="note"><span class="num">3</span><div><b>Teto sem ele</b> (decisão): a nota máxima numa vaga que exige isso, se você não tem.</div></div>
+    <div class="note"><span class="num">4</span><div><b>Cartão vermelho</b> = os portões que mais cortam neste mercado.</div></div>
+  </div>
+  <div class="two" style="margin-top:4mm">
+    <div class="box dark">
+      <span class="mono muted">Exemplo</span>
+      <p style="margin-top:2mm">Você cobre blocos que somam <b>70</b> pontos. A vaga exige graduação concluída, e você ainda está cursando. O teto desse portão é <b>55</b>.</p>
+      <div class="big" style="margin-top:3mm">70 → <span style="color:var(--accent)">55</span></div>
+      <p class="muted" style="margin-top:2mm">nota final = menor valor entre a soma e o teto</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">As três faixas de teto</h3>
+      <table>
+        <tr><th>Teto</th><th>Quer dizer</th></tr>
+        <tr><td><b>0</b></td><td>Elimina com certeza: sem visto, ou vaga presencial numa cidade em que você não pode estar.</td></tr>
+        <tr><td><b>20 a 40</b></td><td>Quase sempre elimina: idioma abaixo do nível pedido.</td></tr>
+        <tr><td><b>50 a 60</b></td><td>Às vezes passa: graduação, anos declarados. Algumas empresas abrem exceção se o resto for forte.</td></tr>
+      </table>
+    </div>
+  </div>
+  <p class="muted" style="margin-top:4mm;font-size:9pt">Mudando o mercado no site, os portões mudam. Na Alemanha o maior corte é o visto (100%, teto 0) e o alemão (73% das vagas, 56% em nível C1). No Brasil o portão que mais corta é a cidade; na Alemanha é o idioma; no remoto, inglês e anos de experiência.</p>
+  <div class="foot"><span class="mono muted">Portão não soma: limita</span><span class="mono muted">07</span></div>
+</section>
+
+<!-- 7 TEMPO + LIMITES -->
+<section class="page">
+  <div class="top"><span class="mono">7 · Tempo e limites</span><span class="mono muted">Como ler a trilha cloud</span></div>
+  <h2>Linha do tempo<br>e limites</h2>
+  <div class="shot"><img src="img/10-tempo.png"></div><p class="muted" style="font-size:9pt;margin-top:-3mm">No site a faixa continua para o lado: jul/27 portfólio pronto, ago/27 candidatura no Brasil, 2028 tecnólogo concluído, 2028+ remoto ou Alemanha.</p>
+  <p>A linha do tempo usa os mesmos números: primeiro o bloco que mais pesa no Brasil (AZ-104, dez/26), depois o degrau júnior → pleno (scripting, Git, IaC, primeiro semestre de 2027), e a candidatura em ago/27, quando o título de infra completa um ano. Remoto e Alemanha ficam para 2028 ou depois, porque dependem de portões (inglês C1, alemão C1, 3 anos de título) que não se resolvem em um ano.</p>
+  <h3>O que é firme e o que é frágil</h3>
+  <table>
+    <tr><th>Item</th><th>Confiança</th><th>Por quê</th></tr>
+    <tr><td>% de vagas no pleno e no sênior</td><td><span class="tag c">Boa</span></td><td>Contagem direta de 16 a 23 vagas por grupo, conferida à mão nos pontos de idioma, anos e certificação.</td></tr>
+    <tr><td>% de vagas no júnior</td><td><span class="tag u">Fraca</span></td><td>Só 8 (BR), 7 (DE) e 4 (remoto) vagas. No Brasil, cada vaga vale 12,5 pontos percentuais.</td></tr>
+    <tr><td>Pesos</td><td><span class="tag j">Decisão</span></td><td>Partem da contagem e ajustam por quanto o bloco separa candidatos e pela visão de recrutadores. Outra pessoa poderia escolher números um pouco diferentes.</td></tr>
+    <tr><td>Tetos dos portões</td><td><span class="tag j">Decisão</span></td><td>Três faixas (0, 20 a 40, 50 a 60) definidas por quanto o requisito elimina na prática.</td></tr>
+    <tr><td>Status dos tópicos</td><td><span class="tag u">Seu</span></td><td>Chutes iniciais meus. Vale corrigir clicando, para a cobertura ficar fiel.</td></tr>
+    <tr><td>Salários</td><td><span class="tag u">Ordem de grandeza</span></td><td>Quase nenhuma vaga informa salário.</td></tr>
+  </table>
+  <div class="box red" style="margin-top:5mm"><b>Em uma frase:</b> a contagem diz o que o mercado pede; o peso diz o que eu acho que decide; o portão diz o que corta; a cobertura diz onde você está. O próximo estudo é o bloco com peso alto e cobertura baixa no mercado que você escolher.</div>
+  <div class="foot"><span class="mono muted">Detalhes completos: report.md, blocks.json e postings.csv no repositório</span><span class="mono muted">08</span></div>
+</section>
+
+</body>
+</html>
