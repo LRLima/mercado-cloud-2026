@@ -36,3 +36,20 @@ Vagas são registro primário do que cada empresa pede. Pelo critério acima ent
 | JobRise, certificações tech que valem a pena 2026 Brasil | https://jobrise.io/pt/blog/certificacoes-tech-que-valem-a-pena-2026-brasil/ | 2026-11-05 | D | AZ-900 vista como porta de entrada, AZ-104 com mais valor prático. |
 | JobRise, guia DevOps Brasil | https://jobrise.io/pt/blog/brazil-devops-engineer-application-guide-2026/ | 2026-11-05 | D | Certificação ajuda mas não é obrigatória na maioria; ATS filtra por palavra-chave. |
 | DIO, o que recrutadores esperam de um júnior | https://www.dio.me/en/articles/voce-nao-precisa-ser-senior-para-ser-contratado-o-que-recrutadores-esperam-de-um-junior-em-tech-23013da4b1a0 | 2026-11-05 | D | Projetos pessoais contam como prática para júnior. |
+
+## Alemanha
+
+| Fonte | URL | Acesso | Classe | Viés / nota |
+|---|---|---|---|---|
+| Bundesagentur für Arbeit, Jobsuche (API pública do portal oficial; lista v6, detalhe v4) | https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v6/jobs | 2026-11-05 | D (primária, portal oficial) | 10 buscas, 1.161 anúncios únicos, 304 relevantes, 30 baixados por inteiro, 28 usados (2 descartados por serem resumo de agregador). Página de cada vaga: https://www.arbeitsagentur.de/jobsuche/jobdetail/{referencia}. |
+| Arbeitnow (API pública) | https://www.arbeitnow.com/api/job-board-api | 2026-11-05 | D (primária) | 3.269 anúncios em 14 páginas (limite de requisições na 15a). 6 vagas alemãs usadas. |
+| Greenhouse, páginas de carreira (N26, SumUp, Flix, Solaris, commercetools, trivago e outras 34 testadas) | https://boards-api.greenhouse.io/v1/boards/{empresa}/jobs?content=true | 2026-11-05 | D (primária) | 7 vagas elite usadas. |
+| StepStone, Indeed DE, GermanTechJobs | https://www.stepstone.de, https://de.indeed.com, https://germantechjobs.de | 2026-11-05 | n/a | Bloquearam (403) ou exigiram cadastro. Não usados. |
+| AufenthG § 18g (Blue Card), texto oficial | https://www.gesetze-im-internet.de/aufenthg_2004/__18g.html | 2026-11-05 | A | Abs. 2: sem diploma, ISCO 133 ou 25, 3 anos de experiência nos últimos 7, salário >= 45,3% da BBG, aprovação da BA. |
+| BeschV § 6, texto oficial | https://www.gesetze-im-internet.de/beschv_2013/__6.html | 2026-11-05 | A | 2 anos de experiência nos últimos 5, salário >= 45% da BBG; em TIC dispensa qualificação formal. |
+| make-it-in-germany.com (portal oficial do governo) | https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card | 2026-11-05 | A | Não lido: CAPTCHA de verificação de robô. |
+| Make it in Germany, PDF opções de visto para TI | https://www.make-it-in-germany.com/fileadmin/1_Rebrush_2022/a_Fachkraefte/PDF-Dateien/3_Visum_u_Aufenthalt/Visagrafik_EN/Visaoptionen_IT_aus_Drittstaaten_EN.pdf | 2026-11-05 | A | Citado pela busca, não aberto (mesmo bloqueio). |
+| Aldag Legal, EU Blue Card Germany 2026 | https://aldaglegal.com/eu-blue-card-germany-2026/ | 2026-11-05 | D | Escritório de advocacia. Valores 2026: 50.700 EUR padrão, 45.934,20 EUR reduzido. |
+| Jobbatical, EU Blue Card salaries updated | https://www.jobbatical.com/blog/germany-latest-eu-blue-card-salaries-updated | 2026-11-05 | D | Empresa de mobilidade. Mesmos valores 2026. |
+| Bitkom, "Deutschland fehlen IT-Fachkräfte" (07/08/2025) | https://www.bitkom.org/Presse/Presseinformation/Deutschland-fehlen-IT-Fachkraefte | 2026-11-05 | B | Associação do setor; 855 empresas, telefone, representativa. 109 mil vagas abertas; 35% citam falta de alemão; 1 em 4 vagas de TI vai para Quereinsteiger. |
+| anabin (KMK/ZAB) | https://anabin.kmk.org | 2026-11-05 | A | Base interativa, não consultada. Classificação do Tecnólogo brasileiro: não encontrada. |

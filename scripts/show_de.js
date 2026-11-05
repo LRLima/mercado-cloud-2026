@@ -1,0 +1,4 @@
+const fs=require('fs');const a=JSON.parse(fs.readFileSync(process.argv[2]));const [from,to]=[+process.argv[3],+process.argv[4]];
+a.slice(from,to).forEach((x,i)=>{const d=(x.desc||x.text||'').replace(/\s+/g,' ');const k=d.search(/(dein|ihr|your) profil|das bringst du|was du mitbringst|was sie mitbringen|das bringen sie|anforderungen|qualifikation|what you bring|requirements|you have|about you|wir erwarten|dein skillset|was wir erwarten|das zeichnet dich aus|du bringst mit|sie bringen mit|your skills/i);
+const end=d.slice(k>0?k:0).search(/(wir bieten|was wir bieten|unser angebot|benefits|what we offer|das bieten wir|deine vorteile|ihre vorteile|warum wir|we offer)/i);const req=d.slice(k>0?k:0,(k>0?k:0)+(end>0?end:1700));
+console.log(`\n### ${from+i} | ${x.firma||x.company} | ${x.title} | ${x.date||x.first} | ${x.ort||x.loc} | sal:${x.sal||''} | ${x.sen}\n${k>0?'':'[sem marcador] '}${req.slice(0,1700)}`)})

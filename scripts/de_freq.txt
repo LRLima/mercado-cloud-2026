@@ -1,0 +1,51 @@
+n {"todas":41,"junior":7,"pleno":23,"senior":11}  formato ob%/de%
+Experiencia previa exigida       j:86/14  p:83/13  s:73/27  t:80/17
+Scripting/automacao (generico)   j:29/0  p:48/17  s:36/27  t:41/17
+Redes (TCP/IP, DNS, VPN)         j:43/0  p:26/17  s:55/27  t:37/17
+Azure                            j:14/14  p:48/13  s:18/36  t:34/20
+Seguranca cloud                  j:29/14  p:30/17  s:36/27  t:32/20
+M365/Exchange/Intune             j:14/0  p:39/17  s:27/18  t:32/15
+Terraform                        j:29/14  p:30/13  s:27/45  t:29/22
+IaC (generico)                   j:14/14  p:35/17  s:27/36  t:29/22
+CI/CD                            j:29/29  p:26/9  s:27/27  t:27/17
+PowerShell                       j:29/0  p:26/4  s:18/18  t:24/7
+Kubernetes                       j:43/29  p:17/13  s:18/36  t:22/22
+Docker/containers                j:43/29  p:22/17  s:9/36  t:22/24
+Monitoramento/observabilidade    j:14/14  p:22/4  s:27/27  t:22/12
+Python                           j:29/0  p:17/13  s:27/18  t:22/12
+IAM/RBAC                         j:0/0  p:17/9  s:36/18  t:20/10
+Entra ID                         j:14/0  p:22/0  s:9/0  t:17/0
+AWS                              j:14/0  p:13/17  s:27/27  t:17/17
+Git                              j:29/0  p:9/9  s:18/18  t:15/10
+Bash/Shell                       j:14/0  p:9/9  s:27/9  t:15/7
+Linux                            j:29/0  p:4/9  s:27/18  t:15/10
+ITIL/ITSM                        j:14/0  p:9/4  s:18/9  t:12/5
+Windows Server                   j:14/0  p:17/9  s:0/18  t:12/10
+Bicep/ARM                        j:0/0  p:13/0  s:18/0  t:12/0
+Ansible                          j:14/14  p:4/0  s:18/9  t:10/5
+GitLab/Jenkins                   j:29/0  p:4/9  s:9/18  t:10/10
+SRE (SLI/SLO)                    j:14/0  p:0/0  s:27/0  t:10/0
+Azure DevOps                     j:0/14  p:13/0  s:0/9  t:7/5
+SQL/bancos                       j:14/14  p:9/9  s:0/27  t:7/15
+Active Directory/GPO             j:0/0  p:13/0  s:0/0  t:7/0
+Backup/DR                        j:14/0  p:0/9  s:9/0  t:5/5
+GCP                              j:0/0  p:9/13  s:0/18  t:5/12
+C:QUALQUER                       j:0/0  p:9/30  s:0/45  t:5/29
+GitOps/ArgoCD/Helm               j:0/0  p:4/4  s:9/0  t:5/2
+C:certificacao (generica)        j:0/0  p:4/17  s:0/27  t:2/17
+FinOps/custos                    j:0/0  p:4/0  s:0/18  t:2/5
+C:AZ-104 ou qualificacao comparavel j:0/0  p:4/0  s:0/0  t:2/0
+Rede cloud (VNet/VPC)            j:0/0  p:0/0  s:9/0  t:2/0
+C:MS-102                         j:0/0  p:0/4  s:0/0  t:0/2
+C:MD-102                         j:0/0  p:0/4  s:0/0  t:0/2
+C:AZ-104                         j:0/0  p:0/4  s:0/9  t:0/5
+C:SC-300/SC-200                  j:0/0  p:0/4  s:0/0  t:0/2
+C:AZ-400                         j:0/0  p:0/0  s:0/9  t:0/2
+C:AZ-305                         j:0/0  p:0/0  s:0/9  t:0/2
+C:AWS (certificacoes relevantes) j:0/0  p:0/4  s:0/0  t:0/2
+C:Azure (generica)               j:0/0  p:0/0  s:0/9  t:0/2
+C:Google Cloud Professional (Collaboration Engineer ou Cloud Architect) j:0/0  p:0/4  s:0/0  t:0/2
+Virtualizacao (VMware/Hyper-V)   j:0/0  p:0/0  s:0/9  t:0/2
+anos: j j j j jprimeira experiencia j j pmehrjaehrig (varios anos) peinschlaegig (experiencia relevante) pmehrjaehrig (varios anos) p3 pmehrjaehrig (varios anos) p pmehrjaehrig (varios anos) pmehrjaehrig (varios anos) p pmehrjaehrig (varios anos) p3 pmehrjaehrig (varios anos) pmehrjaehrig (varios anos) pmehrjaehrig (varios anos) p3 pmehrjaehrig (varios anos) seinschlaegig (experiencia relevante) smehrjaehrig (varios anos) smehrjaehrig (varios anos) smehrjaehrig (varios anos) s p2 pmehrjaehrig (varios anos) smehrjaehrig (varios anos) s5 p p5 p s s8 p3 s6 s p
+idioma: j:vaga em alemao, nivel nao declarado || j:alemao muito bom (obrigatorio); ingles facilita (desejavel) || j:alemao bom; ingles bom (obrigatorios) || j:alemao bom; ingles bom (obrigatorios) || j:alemao C1 negociacao; ingles C1 (obrigatorios) || j:alemao muito bom; ingles bom (obrigatorios) || j:alemao C1; ingles B2 (obrigatorios) || p:vaga em alemao, nivel nao declarado || p:alemao nivel negociacao (C1+); ingles muito bom (obrigatorios) || p:alemao C (C1+); ingles bom (obrigatorios) || p:ingles excelente (obrigatorio); alemao nao exigido (vaga bilingue) || p:alemao muito bom; ingles bom (obrigatorios) || p:alemao muito bom; ingles bom (obrigatorios) || p:alemao fluente; ingles fluente (obrigatorios) || p:vaga em alemao, nivel nao declarado || p:vaga em alemao, nivel nao declarado || p:alemao fluente; ingles avancado (obrigatorios) || p:alemao e ingles seguros (obrigatorios) || p:vaga em alemao, nivel nao declarado || p:alemao C1 (obrigatorio); ingles B2 (desejavel) || p:alemao bom; ingles bom (obrigatorios) || p:alemao C1; ingles tecnico (obrigatorios) || p:alemao C2; ingles fluente (obrigatorios) || s:alemao nivel negociacao (C1+); ingles muito bom (obrigatorios) || s:alemao muito bom; ingles bom (obrigatorios) || s:alemao e ingles seguros (obrigatorios) || s:alemao fluente; ingles fluente (obrigatorios) || s:alemao C1; ingles B2 (obrigatorios) || p:vaga em ingles; CV em ingles; alemao nao exigido || p:alemao muito bom; ingles muito bom (obrigatorios) || s:alemao C1/C2 (obrigatorio); ingles (comunicacao forte) || s:vaga em ingles; alemao nao exigido || p:alemao C1 (obrigatorio) || p:alemao C1 (obrigatorio); ingles conversacao || p:vaga em ingles; alemao nao exigido || s:vaga em ingles; alemao nao exigido || s:vaga em ingles; alemao nao exigido || p:vaga em ingles; alemao nao exigido || s:ingles profissional (obrigatorio); alemao e um plus || s:ingles profissional pleno (obrigatorio); alemao B1 (obrigatorio) || p:vaga em ingles; alemao nao exigido
+formacao: j:Studium ou Ausbildung ou equivalente | j:Studium ou equivalente | j:Ausbildung de TI ou equivalente | j:Studium ou Ausbildung | j:superior completo | j:Studium ou Ausbildung | j:nao exigida (projetos proprios contam) | p:superior completo | p:Studium ou equivalente | p:Ausbildung ou Studium ou pratica equivalente | p:Studium ou Ausbildung com experiencia | p:Ausbildung ou Studium | p:desejavel, nao exigida (pratica decide) | p:nao informado | p:Ausbildung Fachinformatiker ou equivalente | p:Bachelor ou Ausbildung ou pratica equivalente | p:Studium ou equivalente | p:Studium ou Ausbildung | p:Ausbildung ou Studium | p:nao informado | p:Ausbildung de TI | p:nao informado | p:Studium ou equivalente com pratica | s:Studium ou equivalente | s:Studium ou equivalente | s:nao informado | s:nao informado | s:superior completo | p:nao informado | p:nao informado | s:Studium ou equivalente | s:nao informado | p:Ausbildung ou Studium | p:nao informado | p:nao informado | s:nao informado | s:nao informado | p:nao informado | s:superior completo | s:nao informado | p:nao informado

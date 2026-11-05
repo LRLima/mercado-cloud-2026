@@ -12,8 +12,8 @@
         "peso": 16,
         "papel": "Certificacao associate (AZ-104) ou fundamentals (AZ-900) na secao de certificacoes; cargo ou projeto com Azure citado pelo nome do servico (VM, VNet, Storage, Backup, Entra). AWS conta parcialmente.",
         "pratica": "Explicar e montar VNet com subnets e NSG, VM com backup, RBAC por escopo, troubleshooting de conectividade e custo. Perguntas tipo 'como voce migraria um servidor on-prem para Azure'.",
-        "frequencia_obrigatoria": 79,
-        "frequencia_desejavel": 16,
+        "frequencia_obrigatoria": 82,
+        "frequencia_desejavel": 13,
         "por_senioridade": {
           "junior": {
             "ob": 38,
@@ -24,19 +24,19 @@
             "de": 13
           },
           "senior": {
-            "ob": 93,
-            "de": 7
+            "ob": 100,
+            "de": 0
           }
         },
-        "justificativa_peso": "Bloco mais frequente das vagas (79% obrigatorio no total, 88% pleno, 93% senior). Azure aparece em 55% como obrigatorio; o resto e AWS ou GCP."
+        "justificativa_peso": "Bloco mais frequente das vagas (82% obrigatorio no total, 88% pleno, 100% senior). Azure aparece em 58% como obrigatorio; o resto e AWS ou GCP."
       },
       {
         "bloco": "Experiencia em infra com titulo",
         "peso": 14,
         "papel": "Titulo de cargo com 'Infraestrutura', 'Cloud', 'Sysadmin' ou 'DevOps' e tempo no cargo; nome da empresa; ITIL e GMUD no historico.",
         "pratica": "Casos reais de incidente e mudanca que voce conduziu, com causa raiz e resultado; postura em incidente critico.",
-        "frequencia_obrigatoria": 79,
-        "frequencia_desejavel": 8,
+        "frequencia_obrigatoria": 82,
+        "frequencia_desejavel": 5,
         "por_senioridade": {
           "junior": {
             "ob": 50,
@@ -47,19 +47,19 @@
             "de": 6
           },
           "senior": {
-            "ob": 93,
-            "de": 7
+            "ob": 100,
+            "de": 0
           }
         },
-        "justificativa_peso": "79% das vagas pedem experiencia previa (50% junior, 81% pleno, 93% senior). Recrutadores colocam experiencia acima de certificacao na decisao final (fontes D e B em sources.md). So 1 de 38 vagas declara anos minimos, entao o filtro e o titulo, nao o numero."
+        "justificativa_peso": "82% das vagas pedem experiencia previa (50% junior, 81% pleno, 100% senior). Recrutadores colocam experiencia acima de certificacao na decisao final (fontes D e B em sources.md). So 1 de 38 vagas declara anos minimos, entao o filtro e o titulo, nao o numero."
       },
       {
         "bloco": "Rede",
         "peso": 9,
         "papel": "Badges Cisco, CCNA (raro), tecnologo em Redes, AZ-104/AZ-700; experiencia citando DNS, VPN, firewall, VNet.",
         "pratica": "Subnetting, DNS, roteamento, VPN site-to-site, diagnostico de porta fechada, NSG versus firewall.",
-        "frequencia_obrigatoria": 63,
-        "frequencia_desejavel": 13,
+        "frequencia_obrigatoria": 66,
+        "frequencia_desejavel": 11,
         "por_senioridade": {
           "junior": {
             "ob": 50,
@@ -70,19 +70,19 @@
             "de": 13
           },
           "senior": {
-            "ob": 71,
-            "de": 7
+            "ob": 79,
+            "de": 0
           }
         },
-        "justificativa_peso": "63% obrigatorio; e o bloco mais citado nas vagas junior junto com SO e monitoramento."
+        "justificativa_peso": "66% obrigatorio; esta entre os mais citados nas vagas junior junto com SO e monitoramento."
       },
       {
         "bloco": "SO e virtualizacao",
         "peso": 9,
         "papel": "Windows Server, Linux, VMware ou Hyper-V, backup no cargo atual.",
         "pratica": "Comandos Linux basicos (permissao, servico, log, rede), administracao Windows Server, restore de backup.",
-        "frequencia_obrigatoria": 58,
-        "frequencia_desejavel": 11,
+        "frequencia_obrigatoria": 61,
+        "frequencia_desejavel": 8,
         "por_senioridade": {
           "junior": {
             "ob": 63,
@@ -93,19 +93,19 @@
             "de": 6
           },
           "senior": {
-            "ob": 64,
-            "de": 7
+            "ob": 71,
+            "de": 0
           }
         },
-        "justificativa_peso": "58% obrigatorio; Linux 42% e Windows 34%. Base exigida nas vagas junior (63%)."
+        "justificativa_peso": "61% obrigatorio; Linux 42% e Windows 34%. Base exigida nas vagas junior (63%)."
       },
       {
         "bloco": "Scripting e automacao",
         "peso": 9,
         "papel": "Repositorio com scripts PowerShell, Bash ou Python que resolvem tarefa real; mencao a automacao no cargo.",
         "pratica": "Ler e escrever um script simples ao vivo; explicar uma automacao que voce fez e o tempo que economizou.",
-        "frequencia_obrigatoria": 61,
-        "frequencia_desejavel": 24,
+        "frequencia_obrigatoria": 63,
+        "frequencia_desejavel": 21,
         "por_senioridade": {
           "junior": {
             "ob": 0,
@@ -116,19 +116,19 @@
             "de": 19
           },
           "senior": {
-            "ob": 86,
-            "de": 7
+            "ob": 93,
+            "de": 0
           }
         },
-        "justificativa_peso": "61% obrigatorio (0% junior, 69% pleno, 86% senior). Separa junior de pleno."
+        "justificativa_peso": "63% obrigatorio (0% junior, 69% pleno, 93% senior). Separa junior de pleno."
       },
       {
         "bloco": "Identidade (Entra, AD, M365, IAM)",
         "peso": 8,
         "papel": "Applied Skill de Entra, SC-300, historico de IAM/O365, Conditional Access, GPO.",
         "pratica": "Desenhar RBAC e acesso condicional, sincronizacao hibrida, ciclo de vida de identidade.",
-        "frequencia_obrigatoria": 50,
-        "frequencia_desejavel": 11,
+        "frequencia_obrigatoria": 53,
+        "frequencia_desejavel": 8,
         "por_senioridade": {
           "junior": {
             "ob": 50,
@@ -139,42 +139,42 @@
             "de": 13
           },
           "senior": {
-            "ob": 50,
-            "de": 7
+            "ob": 57,
+            "de": 0
           }
         },
-        "justificativa_peso": "50% obrigatorio de forma estavel em todas as senioridades. Vagas Microsoft (Dentsu AVD, Stefanini M365, Volkswagen IAM) usam isso como nucleo."
+        "justificativa_peso": "53% obrigatorio de forma estavel (50% junior e pleno, 57% senior). Vagas Microsoft (Dentsu AVD, Stefanini M365, Volkswagen IAM) usam isso como nucleo."
       },
       {
         "bloco": "IaC",
         "peso": 8,
         "papel": "Repositorio com Terraform ou Bicep que sobe um ambiente; Terraform Associate (rarissimo nas vagas).",
         "pratica": "Explicar state, modulos, plan/apply, drift; escrever um recurso simples.",
-        "frequencia_obrigatoria": 34,
-        "frequencia_desejavel": 26,
+        "frequencia_obrigatoria": 39,
+        "frequencia_desejavel": 21,
         "por_senioridade": {
           "junior": {
             "ob": 0,
             "de": 25
           },
           "pleno": {
-            "ob": 25,
-            "de": 38
+            "ob": 31,
+            "de": 31
           },
           "senior": {
-            "ob": 64,
-            "de": 14
+            "ob": 71,
+            "de": 7
           }
         },
-        "justificativa_peso": "34% obrigatorio e 26% desejavel; 0% obrigatorio no junior, 64% no senior. Diferencial forte para pular de junior para pleno."
+        "justificativa_peso": "39% obrigatorio e 21% desejavel; 0% obrigatorio no junior, 31% no pleno, 71% no senior. Diferencial forte para pular de junior para pleno."
       },
       {
         "bloco": "Monitoramento e SRE",
         "peso": 7,
         "papel": "Zabbix, Grafana, Azure Monitor, Datadog no curriculo.",
         "pratica": "Criar alerta util, ler metrica e log, explicar SLI e SLO.",
-        "frequencia_obrigatoria": 58,
-        "frequencia_desejavel": 5,
+        "frequencia_obrigatoria": 61,
+        "frequencia_desejavel": 3,
         "por_senioridade": {
           "junior": {
             "ob": 63,
@@ -185,11 +185,11 @@
             "de": 6
           },
           "senior": {
-            "ob": 64,
-            "de": 7
+            "ob": 71,
+            "de": 0
           }
         },
-        "justificativa_peso": "58% obrigatorio; 63% nas vagas junior (operacao e sustentacao)."
+        "justificativa_peso": "61% obrigatorio; 63% nas vagas junior (operacao e sustentacao)."
       },
       {
         "bloco": "CI/CD e Git",
@@ -242,8 +242,8 @@
         "peso": 5,
         "papel": "Mencao a hardening, Key Vault, Defender, Policy, otimizacao de custo.",
         "pratica": "Principio do menor privilegio, Azure Policy, como reduzir custo de um ambiente.",
-        "frequencia_obrigatoria": 66,
-        "frequencia_desejavel": 16,
+        "frequencia_obrigatoria": 68,
+        "frequencia_desejavel": 13,
         "por_senioridade": {
           "junior": {
             "ob": 38,
@@ -254,11 +254,11 @@
             "de": 13
           },
           "senior": {
-            "ob": 71,
-            "de": 21
+            "ob": 79,
+            "de": 14
           }
         },
-        "justificativa_peso": "66% citam seguranca ou custo, mas quase sempre como item generico. Peso baixo porque raramente decide triagem."
+        "justificativa_peso": "68% citam seguranca ou custo, mas quase sempre como item generico. Peso baixo porque raramente decide triagem."
       },
       {
         "bloco": "Ingles",
@@ -313,7 +313,7 @@
           "todas": 5
         },
         "teto_sem_ele": 50,
-        "nota": "2 de 38 vagas (Sicredi senior, Lanlink pleno em contrato publico). Outras 2 pedem 'certificacoes' sem nome."
+        "nota": "2 de 38 vagas (Sicredi senior, Lanlink pleno em contrato publico). Outras 2 pedem certificacoes sem nome (Motz, Mercur)."
       },
       {
         "requisito": "Ingles avancado ou fluente obrigatorio",
@@ -344,6 +344,366 @@
         "frequencia": 3,
         "teto_sem_ele": 40,
         "nota": "1 vaga (MSP com clientes LATAM)."
+      }
+    ]
+  },
+  "DE": {
+    "amostra": {
+      "junior": 7,
+      "todas": 41,
+      "pleno": 23,
+      "senior": 11
+    },
+    "blocos": [
+      {
+        "bloco": "Alemao (idioma local)",
+        "peso": 15,
+        "papel": "Certificado Goethe ou telc com nivel (B2, C1) no CV; CV e carta em alemao.",
+        "pratica": "Entrevista inteira em alemao; explicar um incidente tecnico em alemao para cliente ou area de negocio.",
+        "frequencia_obrigatoria": 73,
+        "frequencia_desejavel": 5,
+        "por_senioridade": {
+          "junior": {
+            "ob": 86,
+            "de": 0
+          },
+          "pleno": {
+            "ob": 74,
+            "de": 0
+          },
+          "senior": {
+            "ob": 64,
+            "de": 9
+          }
+        },
+        "justificativa_peso": "73% das vagas exigem alemao (56% em nivel C1 ou equivalente; 12% implicito porque a vaga e toda em alemao). E o filtro que mais corta para estrangeiro; tambem e portao."
+      },
+      {
+        "bloco": "Cloud publica (Azure prioritario)",
+        "peso": 14,
+        "papel": "AZ-104 no CV, cargo com Azure nomeado. Azure aparece em 34% como obrigatorio e 20% desejavel.",
+        "pratica": "Montar e explicar VNet, VM, Storage, Entra, RBAC; perguntas de migracao e operacao.",
+        "frequencia_obrigatoria": 56,
+        "frequencia_desejavel": 20,
+        "por_senioridade": {
+          "junior": {
+            "ob": 29,
+            "de": 14
+          },
+          "pleno": {
+            "ob": 70,
+            "de": 13
+          },
+          "senior": {
+            "ob": 45,
+            "de": 36
+          }
+        },
+        "justificativa_peso": "56% obrigatorio no total, 70% no pleno. Azure domina o Mittelstand da amostra (Bechtle, Kelvion, TROX, Trianel, Obungi, SoftwareOne)."
+      },
+      {
+        "bloco": "Experiencia em infra com titulo",
+        "peso": 13,
+        "papel": "Titulo de cargo e anos; \"mehrjaehrige Berufserfahrung\" e texto padrao. Arbeitszeugnis (carta de referencia do empregador) e esperado.",
+        "pratica": "Historico de operacao real, plantao, mudancas.",
+        "frequencia_obrigatoria": 80,
+        "frequencia_desejavel": 17,
+        "por_senioridade": {
+          "junior": {
+            "ob": 86,
+            "de": 14
+          },
+          "pleno": {
+            "ob": 83,
+            "de": 13
+          },
+          "senior": {
+            "ob": 73,
+            "de": 27
+          }
+        },
+        "justificativa_peso": "80% pedem experiencia; 66% declaram anos ou \"varios anos\"; 20% declaram 3 anos ou mais em numero. A regra de visto tambem conta experiencia (2 ou 3 anos), entao este bloco pesa duas vezes."
+      },
+      {
+        "bloco": "Identidade (Entra, M365, IAM)",
+        "peso": 9,
+        "papel": "Historico IAM/O365, Applied Skill de Entra, SC-300, MS-102.",
+        "pratica": "Conditional Access, ciclo de vida de identidade, Intune, licenciamento M365.",
+        "frequencia_obrigatoria": 51,
+        "frequencia_desejavel": 17,
+        "por_senioridade": {
+          "junior": {
+            "ob": 29,
+            "de": 0
+          },
+          "pleno": {
+            "ob": 61,
+            "de": 13
+          },
+          "senior": {
+            "ob": 45,
+            "de": 36
+          }
+        },
+        "justificativa_peso": "51% obrigatorio; 61% no pleno. Muitas vagas alemas sao \"Systemadministrator M365 & Azure\", o perfil do candidato."
+      },
+      {
+        "bloco": "Scripting e automacao",
+        "peso": 9,
+        "papel": "Repositorio com PowerShell ou Python.",
+        "pratica": "Escrever script simples; PowerShell aparece em 24% como obrigatorio.",
+        "frequencia_obrigatoria": 54,
+        "frequencia_desejavel": 20,
+        "por_senioridade": {
+          "junior": {
+            "ob": 57,
+            "de": 0
+          },
+          "pleno": {
+            "ob": 52,
+            "de": 22
+          },
+          "senior": {
+            "ob": 55,
+            "de": 27
+          }
+        },
+        "justificativa_peso": "54% obrigatorio; ja aparece no junior (57%)."
+      },
+      {
+        "bloco": "IaC",
+        "peso": 8,
+        "papel": "Repositorio Terraform ou Bicep.",
+        "pratica": "State, modulos, pipeline que aplica IaC.",
+        "frequencia_obrigatoria": 41,
+        "frequencia_desejavel": 22,
+        "por_senioridade": {
+          "junior": {
+            "ob": 29,
+            "de": 14
+          },
+          "pleno": {
+            "ob": 48,
+            "de": 17
+          },
+          "senior": {
+            "ob": 36,
+            "de": 36
+          }
+        },
+        "justificativa_peso": "41% obrigatorio e 22% desejavel; ja aparece em 29% das vagas junior."
+      },
+      {
+        "bloco": "Ingles",
+        "peso": 7,
+        "papel": "Nivel declarado; certificado recente.",
+        "pratica": "Documentacao e reunioes; nas empresas de Berlim com vaga em ingles a entrevista e toda em ingles.",
+        "frequencia_obrigatoria": 78,
+        "frequencia_desejavel": 2,
+        "por_senioridade": {
+          "junior": {
+            "ob": 71,
+            "de": 0
+          },
+          "pleno": {
+            "ob": 74,
+            "de": 4
+          },
+          "senior": {
+            "ob": 91,
+            "de": 0
+          }
+        },
+        "justificativa_peso": "78% exigem ingles, mas so 34% em nivel avancado ou fluente. Na maioria e \"gute Englischkenntnisse\" (cerca de B2) ao lado do alemao."
+      },
+      {
+        "bloco": "Containers",
+        "peso": 6,
+        "papel": "Docker e Kubernetes em projeto.",
+        "pratica": "Pods, deployments, troubleshooting.",
+        "frequencia_obrigatoria": 32,
+        "frequencia_desejavel": 32,
+        "por_senioridade": {
+          "junior": {
+            "ob": 57,
+            "de": 29
+          },
+          "pleno": {
+            "ob": 30,
+            "de": 26
+          },
+          "senior": {
+            "ob": 18,
+            "de": 45
+          }
+        },
+        "justificativa_peso": "32% obrigatorio e 32% desejavel; 57% das junior (perfis DevOps)."
+      },
+      {
+        "bloco": "Rede",
+        "peso": 6,
+        "papel": "Badges Cisco, tecnologo em Redes, AZ-700.",
+        "pratica": "DNS, VPN, firewall, VNet.",
+        "frequencia_obrigatoria": 37,
+        "frequencia_desejavel": 17,
+        "por_senioridade": {
+          "junior": {
+            "ob": 43,
+            "de": 0
+          },
+          "pleno": {
+            "ob": 26,
+            "de": 17
+          },
+          "senior": {
+            "ob": 55,
+            "de": 27
+          }
+        },
+        "justificativa_peso": "37% obrigatorio; mais forte no senior (55%)."
+      },
+      {
+        "bloco": "CI/CD e Git",
+        "peso": 5,
+        "papel": "GitHub com pipeline.",
+        "pratica": "Fluxo de PR e pipeline.",
+        "frequencia_obrigatoria": 32,
+        "frequencia_desejavel": 20,
+        "por_senioridade": {
+          "junior": {
+            "ob": 43,
+            "de": 14
+          },
+          "pleno": {
+            "ob": 30,
+            "de": 13
+          },
+          "senior": {
+            "ob": 27,
+            "de": 36
+          }
+        },
+        "justificativa_peso": "32% obrigatorio."
+      },
+      {
+        "bloco": "SO e virtualizacao",
+        "peso": 4,
+        "papel": "Windows Server, Linux, Hyper-V.",
+        "pratica": "Administracao basica.",
+        "frequencia_obrigatoria": 27,
+        "frequencia_desejavel": 17,
+        "por_senioridade": {
+          "junior": {
+            "ob": 29,
+            "de": 0
+          },
+          "pleno": {
+            "ob": 22,
+            "de": 17
+          },
+          "senior": {
+            "ob": 36,
+            "de": 27
+          }
+        },
+        "justificativa_peso": "27% obrigatorio; tratado como pressuposto."
+      },
+      {
+        "bloco": "Monitoramento e SRE",
+        "peso": 4,
+        "papel": "Azure Monitor, Grafana, Zabbix.",
+        "pratica": "Alertas e metricas.",
+        "frequencia_obrigatoria": 27,
+        "frequencia_desejavel": 10,
+        "por_senioridade": {
+          "junior": {
+            "ob": 14,
+            "de": 14
+          },
+          "pleno": {
+            "ob": 22,
+            "de": 4
+          },
+          "senior": {
+            "ob": 45,
+            "de": 18
+          }
+        },
+        "justificativa_peso": "27% obrigatorio; 45% no senior."
+      }
+    ],
+    "portoes": [
+      {
+        "requisito": "Autorizacao de trabalho (cidadao fora da UE precisa de visto com oferta)",
+        "frequencia": 100,
+        "teto_sem_ele": 0,
+        "nota": "Vale para toda vaga presencial ou hibrida na Alemanha. Rotas sem diploma reconhecido: par. 6 BeschV (2 anos de experiencia qualificante nos ultimos 5, salario >= 45% da BBG, sem exigencia de qualificacao formal em TIC) ou Blue Card par. 18g(2) AufenthG (3 anos nos ultimos 7 em ISCO 133 ou 25, salario >= 45,3% da BBG). Ver report.md."
+      },
+      {
+        "requisito": "Alemao C1 ou equivalente (fluente, muito bom, negociacao) obrigatorio",
+        "frequencia": 56,
+        "por_senioridade": {
+          "junior": 57,
+          "pleno": 57,
+          "senior": 55,
+          "todas": 56
+        },
+        "teto_sem_ele": 20,
+        "nota": "56% das vagas. Sem C1, o candidato fica restrito as 22% de vagas sem alemao (quase todas empresas de tecnologia com vaga em ingles)."
+      },
+      {
+        "requisito": "Alemao em qualquer nivel obrigatorio (inclui vaga toda em alemao)",
+        "frequencia": 73,
+        "por_senioridade": {
+          "junior": 86,
+          "pleno": 74,
+          "senior": 64,
+          "todas": 73
+        },
+        "teto_sem_ele": 35,
+        "nota": "73% das vagas. Teto para quem tem B1/B2 mas nao C1."
+      },
+      {
+        "requisito": "Experiencia plural declarada (anos ou mehrjaehrig)",
+        "frequencia": 66,
+        "por_senioridade": {
+          "junior": 14,
+          "pleno": 78,
+          "senior": 73,
+          "todas": 66
+        },
+        "teto_sem_ele": 50,
+        "nota": "66% (14% junior, 78% pleno, 73% senior). Numero explicito de 3 anos ou mais em 20%."
+      },
+      {
+        "requisito": "Ingles avancado ou fluente obrigatorio",
+        "frequencia": 34,
+        "por_senioridade": {
+          "junior": 29,
+          "pleno": 35,
+          "senior": 36,
+          "todas": 34
+        },
+        "teto_sem_ele": 50,
+        "nota": "34% das vagas."
+      },
+      {
+        "requisito": "Graduacao concluida sem alternativa (Ausbildung ou equivalente nao aceitos)",
+        "frequencia": 10,
+        "por_senioridade": {
+          "junior": 14,
+          "pleno": 4,
+          "senior": 18,
+          "todas": 10
+        },
+        "teto_sem_ele": 60,
+        "nota": "10%. A maioria aceita Ausbildung ou vergleichbare Qualifikation."
+      },
+      {
+        "requisito": "Salario da oferta abaixo do minimo do visto",
+        "frequencia": null,
+        "teto_sem_ele": 0,
+        "nota": "So 5 de 41 vagas informam salario; 2 tem piso abaixo de 45% da BBG 2026 (cerca de 45,6 mil EUR). Amostra insuficiente para percentual."
       }
     ]
   }

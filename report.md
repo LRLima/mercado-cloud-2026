@@ -2,7 +2,7 @@
 
 Data da coleta: novembro de 2026. Vagas publicadas entre maio e novembro de 2026. Arquivos de apoio: `postings.csv` (uma linha por vaga), `blocks.json` (blocos, pesos e portões), `sources.md` (fontes com classe A a D), `scripts/` (coleta e contagem).
 
-**Como as frequências foram contadas.** Para cada vaga, o texto de requisitos foi separado em obrigatório e desejável (marcadores como "diferenciais", "desejável", "nice to have", "von Vorteil"). Cada skill foi contada por expressão regular nesse texto. Responsabilidades não entram na contagem. Senioridade foi lida do título; onde o título não dizia, foi inferida do texto e anotada em `observacoes`. Certificações, idioma e anos foram conferidos à mão contra o texto lido. Salário é sempre ordem de grandeza.
+**Como as frequências foram contadas.** Cada vaga foi baixada por inteiro. O texto de requisitos foi separado do texto de tarefas e de benefícios; dentro dos requisitos, um item conta como desejável quando a linha tem marcador ("desejável", "diferencial", "von Vorteil", "nice to have") ou fica abaixo de um cabeçalho desses. Cada skill foi contada por expressão regular (lista em `scripts/analyze.js`). Tarefas não entram na contagem. Senioridade veio do título; onde o título não dizia, foi inferida do texto e anotada em `observacoes`. Idioma, formação, anos e certificação foram conferidos à mão contra o texto. Salário é sempre ordem de grandeza.
 
 ---
 
@@ -16,29 +16,29 @@ Data da coleta: novembro de 2026. Vagas publicadas entre maio e novembro de 2026
 
 | | Mínimo | Típico | Máximo |
 |---|---|---|---|
-| **Júnior** | Superior cursando, noção de cloud (qualquer), Linux ou Windows básico, rede básica (DNS, TCP/IP), ITIL noções | Somar monitoramento (Zabbix), AD e M365, troubleshooting, documentação | AWS na prática (EC2, VPC, IAM, CloudWatch), Terraform já no requisito (VIASOFT), espanhol obrigatório (Dedalus), turno noturno |
+| **Júnior** | Superior cursando, noção de cloud (qualquer), Linux ou Windows básico, rede básica (DNS, TCP/IP), noções de ITIL | Somar monitoramento (Zabbix), AD e M365, troubleshooting, documentação | AWS na prática (EC2, VPC, IAM, CloudWatch), Terraform já no requisito (VIASOFT), espanhol obrigatório (Dedalus), turno noturno |
 | **Pleno** | Experiência em infra, uma nuvem, rede e SO | Azure ou AWS em produção, scripting, CI/CD, containers; Terraform como desejável | Kubernetes avançado, Terraform, multicloud, 3 anos declarados (Motz), pós-graduação (Mercur), AWS SAA + M365 Admin + ITIL obrigatórias (Lanlink), inglês avançado (Dentsu) |
 | **Sênior** | "Experiência sólida" em cloud corporativa e IaC | Terraform obrigatório, Kubernetes, Python, rede cloud (VNet, VPC, ExpressRoute), FinOps, Landing Zones | AZ-104/305/500 obrigatória (Sicredi), inglês fluente (Itaú), platform engineering (Backstage, Crossplane), liderança técnica |
 
 ### Frequências que mais mudam entre níveis (obrigatório)
 
-Scripting 0% júnior, 69% pleno, 86% sênior. CI/CD 0%, 56%, 57%. IaC 0%, 25%, 64%. Containers 13%, 50%, 50%. Azure especificamente 13%, 75%, 57%. Estáveis: Identidade 50% em todos os níveis; Rede de 50% a 71%; Monitoramento de 50% a 64%. Certificação: qualquer certificação aparece como obrigatória em 11% das vagas e como desejável em 58%. Certificação com nome e obrigatória: 5% (2 de 38). AZ-104 aparece como desejável em 8%.
+Scripting 0% júnior, 69% pleno, 93% sênior. CI/CD e Git 0%, 56%, 57%. IaC 0%, 31%, 71%. Containers 13%, 50%, 50%. Azure especificamente 13%, 75%, 64%. Estáveis: Identidade de 50% a 57%; Rede de 50% a 79%; Monitoramento de 50% a 71%. Certificação: qualquer certificação é obrigatória em 11% das vagas e desejável em 58%. Certificação com nome e obrigatória: 5% (2 de 38). AZ-104 aparece como desejável em 8%.
 
 ### Blocos e pesos (soma 100)
 
 | Bloco | Peso | Obrig. | Desej. | Por que este peso |
 |---|---|---|---|---|
-| Cloud pública (Azure prioritário) | 16 | 79% | 16% | Bloco mais frequente; Azure sozinho 55% |
-| Experiência em infra com título | 14 | 79% | 8% | Recrutadores pesam experiência acima de certificação na decisão final |
-| Rede | 9 | 63% | 13% | Forte em todos os níveis |
-| SO e virtualização | 9 | 58% | 11% | Base do júnior (63%) |
-| Scripting e automação | 9 | 61% | 24% | Maior salto júnior para pleno |
-| Identidade (Entra, AD, M365, IAM) | 8 | 50% | 11% | Estável; núcleo das vagas Microsoft |
-| IaC | 8 | 34% | 26% | Diferencial para pleno, obrigatório no sênior |
-| Monitoramento e SRE | 7 | 58% | 5% | Operação e sustentação |
+| Cloud pública (Azure prioritário) | 16 | 82% | 13% | Bloco mais frequente; Azure sozinho 58% |
+| Experiência em infra com título | 14 | 82% | 5% | Recrutadores pesam experiência acima de certificação na decisão final |
+| Rede | 9 | 66% | 11% | Forte em todos os níveis |
+| SO e virtualização | 9 | 61% | 8% | Base do júnior (63%) |
+| Scripting e automação | 9 | 63% | 21% | Maior salto de júnior para pleno |
+| Identidade (Entra, AD, M365, IAM) | 8 | 53% | 8% | Estável; núcleo das vagas Microsoft |
+| IaC | 8 | 39% | 21% | Diferencial no pleno, obrigatório no sênior |
+| Monitoramento e SRE | 7 | 61% | 3% | Operação e sustentação |
 | CI/CD e Git | 6 | 45% | 8% | Pleno em diante |
 | Containers | 5 | 42% | 16% | Concentrado em DevOps e SRE |
-| Segurança, governança e FinOps | 5 | 66% | 16% | Citado como item genérico, raramente decide |
+| Segurança, governança e FinOps | 5 | 68% | 13% | Citado como item genérico, raramente decide |
 | Inglês | 4 | 11% | 11% | Diferencial, exceto em empresa global |
 
 O que conta "no papel" e "na prática" para cada bloco está em `blocks.json`.
@@ -54,12 +54,81 @@ O que conta "no papel" e "na prática" para cada bloco está em `blocks.json`.
 | Anos mínimos declarados | 3% (só uma vaga, 3 anos) | 60 |
 | Espanhol obrigatório | 3% | 40 |
 
-### O que recrutadores dizem (Brasil e geral)
+### O que recrutadores dizem
 
 As fontes brasileiras achadas são blogs (classe D): a triagem passa por ATS e palavra-chave, a certificação "ajuda mas não é obrigatória", AZ-900 é vista como entrada e AZ-104 como prova prática, e projeto pessoal conta como experiência para júnior. Nas pesquisas com amostra grande (classe B, com viés de quem vende certificação), certificação aparece como fator de contratação para 81% a 93% das empresas (CompTIA) e como crítica para júnior para 47% dos gestores, quase empatada com experiência (44%) e formação (43%) (ISC2, segurança). Não foi achada nenhuma pesquisa que meça o peso de badge Credly ou Applied Skills na triagem; a própria Microsoft descreve Applied Skills como prova de um cenário, não de um cargo. Salário de referência (Robert Half SP, mensal, mediana): Analista de Infra Júnior cerca de R$ 5,7 mil, Pleno R$ 8,4 mil, Sênior R$ 13 mil, Especialista Cloud R$ 15,6 mil.
 
 ### 3 conclusões frias para este candidato
 
 1. **Júnior cloud quase não existe como vaga.** Só 8 de 147 títulos triados eram júnior com cloud, e metade era AWS. O alvo realista em ago/2027 é a vaga pleno de "Analista de Infraestrutura" Microsoft híbrida (Azure, Entra, M365, Windows), onde o histórico de IAM e O365 cobre o bloco Identidade. Com um ano de título júnior em infra, ele compete nas vagas pleno que não pedem "experiência sólida".
-2. **Certificação não é o gargalo no Brasil, automação é.** Só 5% das vagas exigem certificação nomeada. O que separa júnior de pleno é scripting (0% para 69%), CI/CD (0% para 56%) e IaC (0% para 25% no pleno e 64% no sênior). A AZ-104 entra como prova do bloco Azure; sem um repositório com Terraform ou Bicep e uma pipeline, o perfil continua lido como júnior.
+2. **Certificação não é o gargalo no Brasil, automação é.** Só 5% das vagas exigem certificação nomeada. O que separa júnior de pleno é scripting (0% para 69%), CI/CD (0% para 56%) e IaC (0% para 31% no pleno e 71% no sênior). A AZ-104 entra como prova do bloco Azure; sem um repositório com Terraform ou Bicep e uma pipeline, o perfil continua lido como júnior.
 3. **O portão que mais corta é a formação, não a técnica.** 38% das vagas pleno e 57% das sênior pedem graduação concluída, e o tecnólogo só termina em 2028. Em ago/2027 ele perde mais de um terço do mercado pleno antes da análise técnica. Somado aos 68% de vagas presenciais ou híbridas, a lista real de vagas elegíveis é bem menor que a lista de vagas compatíveis.
+
+---
+
+## 2. Alemanha
+
+**Amostra: 41 vagas lidas por inteiro** (7 júnior, 23 pleno, 11 sênior), 15 de empresas marcadas como elite (AXA, SIGNAL IDUNA, Airbus, Deutsche Bahn, LBBW, Bechtle, CHECK24, N26, SumUp, Flix, Solaris, commercetools, trivago). Fontes: portal oficial de vagas da Bundesagentur für Arbeit (28 vagas, de um universo de 1.161 anúncios em 10 buscas), Arbeitnow (6) e páginas de carreira das empresas via Greenhouse (7). StepStone e Indeed DE bloquearam acesso automatizado (403); GermanTechJobs redireciona para cadastro. Duas vagas da Bundesagentur foram descartadas porque o texto era resumo de agregador.
+
+**Onde a amostra é fraca.** (1) Júnior é escasso de verdade: só 8 títulos júnior em 304 vagas relevantes da Bundesagentur, e 3 deles são de agências de pessoal (FERCHAU, KVM). Ficou em 7, abaixo da meta de 10. (2) Só 5 de 41 vagas informam salário. (3) Pleno está sobre-representado (23) porque o mercado alemão raramente escreve o nível no título; "Cloud Engineer" sem prefixo foi lido como pleno. (4) Para vagas da Bundesagentur, a modalidade (remoto, híbrido) foi inferida do texto. (5) A extração de requisitos em textos alemães sem cabeçalho exigiu cortes manuais em 9 vagas (listados em `scripts/fix_de.js`).
+
+### Mínimo, típico e máximo por senioridade
+
+| | Mínimo | Típico | Máximo |
+|---|---|---|---|
+| **Júnior** | Ausbildung ou Studium ou "qualificação comparável", primeiras experiências em cloud, alemão bom e inglês bom | Docker, Kubernetes, IaC e CI/CD em nível básico, scripting; alemão C1 e inglês B2 | Alemão e inglês C1 com "Studium muito bom" e Ansible/Terraform (CHECK24); presença vários dias por semana (ISR) |
+| **Pleno** | "Mehrjährige" experiência, Azure ou AWS, alemão bom | Azure + M365/Entra + PowerShell + IaC; alemão C1, inglês B2; 3 anos | Alemão C2 e inglês fluente (Deutsche Bahn); setor de defesa com verificação de segurança (Airbus); 5 anos (virtual7) |
+| **Sênior** | Vários anos, cloud e IaC | Terraform, Kubernetes, AWS ou Azure, alemão fluente | 8 anos (SumUp), 6 anos e graduação (Solaris), residência na Alemanha exigida (HyPlus) |
+
+### Frequências que contam
+
+Experiência prévia exigida em 80% (86% júnior). Alemão exigido em 73%: 56% em nível C1 ou equivalente ("fließend", "sehr gut", "verhandlungssicher") e 12% de forma implícita (vaga toda em alemão). Só 22% das vagas não exigem alemão, e quase todas são de empresas de tecnologia com vaga em inglês (N26, SumUp, Flix, trivago, Catapult). Inglês exigido em 78%, mas avançado ou fluente em só 34%. Certificação: obrigatória em 5%, desejável em 29%; AZ-104 nomeada em 7% (obrigatória ou desejável). Formação: só 10% exigem graduação sem alternativa; a maioria aceita Ausbildung ou "vergleichbare Qualifikation". Identidade (Entra, M365) aparece em 61% das vagas pleno: muitas são "Systemadministrator M365 & Azure".
+
+### Blocos e pesos (soma 100)
+
+| Bloco | Peso | Obrig. | Desej. | Por que este peso |
+|---|---|---|---|---|
+| Alemão (idioma local) | 15 | 73% | 5% | Filtro mais frequente para estrangeiro |
+| Cloud pública (Azure prioritário) | 14 | 56% | 20% | 70% no pleno; Azure 34% obrigatório |
+| Experiência em infra com título | 13 | 80% | 17% | Pesa na vaga e na regra de visto |
+| Identidade (Entra, M365, IAM) | 9 | 51% | 17% | Núcleo das vagas Microsoft |
+| Scripting e automação | 9 | 54% | 20% | Já no júnior (57%) |
+| IaC | 8 | 41% | 22% | Já em 29% das júnior |
+| Inglês | 7 | 78% | 2% | Frequente, mas nível médio (B2) |
+| Containers | 6 | 32% | 32% | Forte nas júnior DevOps |
+| Rede | 6 | 37% | 17% | Mais no sênior |
+| CI/CD e Git | 5 | 32% | 20% | |
+| SO e virtualização | 4 | 27% | 17% | Pressuposto |
+| Monitoramento e SRE | 4 | 27% | 10% | Mais no sênior |
+
+### Portões
+
+| Requisito | % das vagas | Teto sugerido sem ele |
+|---|---|---|
+| Autorização de trabalho (visto com oferta) | 100% para quem é de fora da UE | 0 |
+| Alemão C1 ou equivalente obrigatório | 56% | 20 |
+| Alemão em qualquer nível obrigatório | 73% | 35 (com B1/B2) |
+| Experiência plural declarada (anos ou "mehrjährig") | 66% (78% pleno) | 50 |
+| Inglês avançado ou fluente obrigatório | 34% | 50 |
+| Graduação sem alternativa | 10% | 60 |
+
+### Regra de visto para TI sem diploma reconhecido (fonte oficial, classe A)
+
+Há duas rotas na lei, ambas com oferta de emprego e aprovação da Bundesagentur für Arbeit:
+
+1. **§ 6 BeschV (autorização via § 19c AufenthG):** pelo menos **2 anos de experiência profissional nos últimos 5 anos** que habilitem para a vaga, e salário de pelo menos **45% do teto da previdência (BBG)**, ou empregador com acordo coletivo. Em profissões de TIC, a lei dispensa a exigência de qualificação formal reconhecida.
+2. **Blue Card, § 18g(2) AufenthG:** profissão nos grupos ISCO-08 133 ou 25 (gestão de TI ou profissionais de TIC), pelo menos **3 anos de experiência nos últimos 7 anos nesses grupos**, salário de pelo menos **45,3% da BBG**.
+
+Em valores de 2026, as fontes secundárias publicam 45.934,20 EUR por ano para a Blue Card reduzida (45,3%), o que corresponde a uma BBG de 101.400 EUR e a cerca de 45.630 EUR para a rota do § 6 BeschV. Os percentuais são da lei; os valores em euro vêm de fontes D e B e mudam todo janeiro. Nenhuma das duas rotas exige alemão por lei. O site make-it-in-germany.com pediu CAPTCHA e não foi lido; a regra foi tirada direto de gesetze-im-internet.de.
+
+**Tecnólogo brasileiro no anabin:** não foi achada fonte oficial que diga como o anabin classifica o grau de Tecnólogo; a base anabin é interativa e não foi consultável aqui. É lacuna aberta. Para as duas rotas acima o reconhecimento do diploma não é exigido, então a lacuna pesa só para rotas que pedem diploma (Blue Card padrão, Chancenkarte).
+
+### O que recrutadores dizem
+
+Bitkom (classe B, associação do setor, 855 empresas, 2025): faltam cerca de 109 mil profissionais de TI; entre as dificuldades para contratar, 35% citam falta de alemão e 28% falta de outra língua estrangeira; um em cada quatro empregos de TI vai para quem muda de área (Quereinsteiger). Nas vagas, a mensagem é a mesma: empresas alemãs tradicionais e o Mittelstand escrevem a vaga em alemão e pedem C1; empresas de tecnologia em Berlim escrevem em inglês e pedem anos de experiência maiores (3 a 8). Salários informados: júnior 48 a 60 mil EUR por ano (agência), pleno 38 a 55 mil, sênior 55 a 70 mil.
+
+### 3 conclusões frias para este candidato
+
+1. **O idioma decide antes de tudo.** 73% das vagas pedem alemão e 56% pedem C1 ou equivalente. Sem alemão, ele disputa só os 22% de vagas em inglês, que são as de empresas de tecnologia com exigência de 3 a 8 anos. A vaga em inglês mais próxima do perfil (Flix, Infrastructure Engineer) pede 3 anos de Entra ID e 3 de scripting.
+2. **A regra de visto é alcançável, a contagem de experiência é que é frágil.** A rota do § 6 BeschV pede só 2 anos de experiência qualificante e dispensa diploma em TIC. Em ago/2027 ele terá 1 ano com título de infraestrutura; os 5,5 anos de suporte com IAM/O365 podem ou não ser aceitos como experiência "que habilita" para a vaga cloud, e isso é decisão da Bundesagentur, não dele. Para a Blue Card sem diploma, suporte de TI (ISCO 351) provavelmente não conta como ISCO 25.
+3. **O perfil Microsoft dele bate com o Mittelstand, mas esse é o segmento que mais exige alemão.** As vagas "Systemadministrator M365 & Azure" e "Cloud Engineer Azure" das empresas médias são as mais parecidas com o histórico dele e quase todas pedem alemão C1. Salário também é risco: 2 das 5 vagas com salário têm piso abaixo do mínimo do visto. Para ago/2027 a Alemanha é mercado de segunda onda, não de primeira.

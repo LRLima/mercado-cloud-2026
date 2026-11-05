@@ -1,47 +1,47 @@
 n {"todas":38,"senior":14,"pleno":16,"junior":8}  formato ob%/de%
-Experiencia previa exigida       j:50/13  p:81/6  s:93/7  t:79/8
-Redes (TCP/IP, DNS, VPN)         j:50/25  p:63/13  s:64/7  t:61/13
-Scripting/automacao (generico)   j:0/50  p:63/13  s:86/7  t:58/18
-Monitoramento/observabilidade    j:63/0  p:50/6  s:64/7  t:58/5
-Azure                            j:13/38  p:75/6  s:57/7  t:55/13
-Seguranca cloud                  j:38/13  p:50/13  s:71/21  t:55/16
-AWS                              j:38/38  p:50/19  s:50/21  t:47/24
+Experiencia previa exigida       j:50/13  p:81/6  s:100/0  t:82/5
+Redes (TCP/IP, DNS, VPN)         j:50/25  p:63/13  s:71/0  t:63/11
+Scripting/automacao (generico)   j:0/50  p:63/13  s:93/0  t:61/16
+Monitoramento/observabilidade    j:63/0  p:50/6  s:71/0  t:61/3
+Azure                            j:13/38  p:75/6  s:64/0  t:58/11
+Seguranca cloud                  j:38/13  p:50/13  s:79/14  t:58/13
+AWS                              j:38/38  p:50/19  s:57/14  t:50/21
 Linux                            j:50/25  p:38/13  s:43/0  t:42/11
 CI/CD                            j:0/13  p:56/13  s:43/0  t:39/8
+Windows Server                   j:50/13  p:31/0  s:36/0  t:37/3
 IAM/RBAC                         j:25/13  p:38/13  s:43/0  t:37/8
+Terraform                        j:0/25  p:25/31  s:71/7  t:37/21
 Kubernetes                       j:13/25  p:44/13  s:43/7  t:37/13
 Docker/containers                j:0/25  p:44/19  s:43/7  t:34/16
 Python                           j:0/13  p:31/13  s:57/7  t:34/11
-Windows Server                   j:50/13  p:31/0  s:29/7  t:34/5
-Terraform                        j:0/25  p:25/31  s:64/14  t:34/24
+IaC (generico)                   j:0/25  p:19/25  s:64/7  t:32/18
 Git                              j:0/0  p:31/13  s:50/0  t:32/5
 Bash/Shell                       j:0/13  p:31/6  s:43/7  t:29/8
-IaC (generico)                   j:0/25  p:19/25  s:57/14  t:29/21
-ITIL/ITSM                        j:13/13  p:31/6  s:29/14  t:26/11
+ITIL/ITSM                        j:13/13  p:31/6  s:36/7  t:29/8
+Active Directory/GPO             j:25/0  p:25/0  s:21/0  t:24/0
 M365/Exchange/Intune             j:25/0  p:25/0  s:21/0  t:24/0
 FinOps/custos                    j:0/25  p:31/19  s:29/29  t:24/24
-Active Directory/GPO             j:25/0  p:25/0  s:14/7  t:21/3
+PowerShell                       j:0/13  p:19/0  s:36/0  t:21/3
 Backup/DR                        j:13/0  p:13/0  s:36/0  t:21/0
 Rede cloud (VNet/VPC)            j:25/0  p:6/6  s:36/0  t:21/3
 GCP                              j:13/25  p:38/6  s:7/36  t:21/21
-PowerShell                       j:0/13  p:19/0  s:29/7  t:18/5
+SRE (SLI/SLO)                    j:13/0  p:19/0  s:21/7  t:18/3
 Entra ID                         j:0/0  p:19/6  s:29/0  t:18/3
 GitOps/ArgoCD/Helm               j:0/0  p:19/13  s:29/7  t:18/8
+Virtualizacao (VMware/Hyper-V)   j:13/13  p:19/0  s:14/0  t:16/3
 GitHub Actions                   j:0/0  p:19/13  s:21/0  t:16/5
 Azure DevOps                     j:0/0  p:19/0  s:21/0  t:16/0
-SRE (SLI/SLO)                    j:13/0  p:13/6  s:14/14  t:13/8
-Virtualizacao (VMware/Hyper-V)   j:13/13  p:19/0  s:7/7  t:13/5
+OCI                              j:13/13  p:6/0  s:21/21  t:13/11
 C:QUALQUER                       j:0/63  p:19/50  s:7/64  t:11/58
-OCI                              j:13/13  p:6/0  s:14/29  t:11/13
 GitLab/Jenkins                   j:0/0  p:13/6  s:14/0  t:11/3
 Bicep/ARM                        j:0/0  p:6/6  s:14/7  t:8/5
 SQL/bancos                       j:0/0  p:13/13  s:7/0  t:8/5
+Ansible                          j:0/0  p:6/0  s:14/0  t:8/0
 C:certificacao (generica)        j:0/25  p:13/31  s:0/21  t:5/26
 C:ITIL                           j:0/13  p:6/6  s:0/29  t:3/16
 C:M365 Administrator             j:0/0  p:6/0  s:0/7  t:3/3
 C:AZ-104 ou AZ-305 ou AZ-500     j:0/0  p:0/0  s:7/0  t:3/0
 C:AWS SAA                        j:0/13  p:6/0  s:0/0  t:3/3
-Ansible                          j:0/0  p:0/6  s:7/7  t:3/5
 C:AZ-104                         j:0/0  p:0/6  s:0/14  t:0/8
 C:CKA/CKAD/CKS                   j:0/0  p:0/6  s:0/14  t:0/8
 C:AZ-305                         j:0/0  p:0/6  s:0/7  t:0/5
