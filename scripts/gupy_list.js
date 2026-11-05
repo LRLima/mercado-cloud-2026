@@ -1,0 +1,3 @@
+const terms=process.argv.slice(3); const out=process.argv[2]; const all={};
+(async()=>{for(const t of terms){for(let off=0;off<300;off+=100){const r=await fetch(`https://portal.gupy.io/api/job-search/jobs?jobName=${encodeURIComponent(t)}&limit=100&offset=${off}`);const j=await r.json();const d=j.data||[];for(const x of d)all[x.id]={id:x.id,name:x.name,company:x.careerPageName,date:x.publishedDate,url:x.jobUrl,city:x.city,state:x.state,type:x.type,workplace:x.workplaceType};if(d.length<100)break;}}
+require('fs').writeFileSync(out,JSON.stringify(Object.values(all),null,1));console.log(Object.keys(all).length);})();
