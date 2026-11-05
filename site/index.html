@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trilha Cloud Azure</title>
+<meta name="description" content="Roadmap de infraestrutura Microsoft para cloud engineer Azure, com pesos por mercado (Brasil, Alemanha, remoto) tirados de 121 vagas reais.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EFE8DC; --ink:#1B1915; --muted:#877D6E; --line:#D8CDBB; --card:#F8F4EC; --card2:#E3D9C8;
+  --accent:#E8452C; --done:#1B1915; --doing:#E8452C; --todo:#BDB2A0;
+  color-scheme:light;
+  --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--accent);color:#fff}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.muted{color:var(--muted)}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 24px;mix-blend-mode:normal}
+header .left{display:flex;gap:10px;align-items:center}
+header{background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.burger{width:22px;display:grid;gap:4px}.burger i{display:block;height:1.5px;background:var(--ink)}
+.logo{font-weight:800;font-size:15px;letter-spacing:-.02em}
+.logo sup{font-size:9px;font-weight:500;margin-left:1px}
+.switch{justify-self:end;display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.switch button{padding:6px 12px;border-radius:999px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;transition:background .3s var(--ease),color .3s}
+.switch button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+/* giant counter */
+.counter{position:fixed;left:24px;bottom:20px;z-index:30;transition:opacity .5s;font-weight:500;font-size:clamp(44px,7vw,92px);letter-spacing:-.05em;line-height:.9;display:flex;align-items:flex-start;gap:6px;pointer-events:none}
+.counter span{display:inline-block;transition:filter .5s var(--ease),opacity .5s,transform .5s var(--ease)}
+.counter.hide{opacity:0}
+.counter{z-index:0}
+main,footer{position:relative;z-index:1}
+@media (max-width:1199px){.counter{display:none}}
+.counter.blur span{filter:blur(14px);opacity:.15;transform:translateY(8px)}
+.counter sup{font-family:var(--mono);font-size:10px;margin-top:8px;letter-spacing:.06em}
+
+/* hero */
+.hero{min-height:100svh;display:grid;place-items:center;padding:120px 24px 60px;position:relative}
+.hero-inner{text-align:center;max-width:1100px}
+.kicker{display:inline-flex;gap:8px;align-items:center;margin-bottom:28px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+h1{font-weight:800;font-size:clamp(46px,10.5vw,168px);line-height:.86;letter-spacing:-.065em;text-transform:uppercase}
+h1 .line{display:block;overflow:hidden}
+h1 .line span{display:inline-block;transform:translateY(105%);animation:rise 1.1s var(--ease) forwards}
+h1 .line:nth-child(2) span{animation-delay:.12s}
+h1 em{font-style:normal;color:var(--accent)}
+@keyframes rise{to{transform:none}}
+.hero p.lead{max-width:520px;margin:28px auto 0;color:var(--muted);font-size:16px}
+.stack{position:relative;height:260px;margin:56px auto 0;width:min(560px,100%);perspective:1100px}
+.tile{position:absolute;left:50%;top:50%;width:200px;height:132px;margin:-66px 0 0 -100px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 60px -30px rgba(0,0,0,.35);transition:transform .9s var(--ease)}
+.tile b{font-size:44px;font-weight:600;letter-spacing:-.05em;line-height:1}
+.tile.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tile.red{background:var(--accent);color:#fff;border-color:var(--accent)}
+.scrollhint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px}
+.scrollhint i{width:1px;height:38px;background:linear-gradient(var(--ink),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* sections */
+section.block{padding:120px 24px;position:relative}
+.sec-head{max-width:1100px;margin:0 auto 64px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:end}
+.sec-head h2{font-weight:800;font-size:clamp(36px,6vw,84px);letter-spacing:-.06em;line-height:.9;text-transform:uppercase}
+.sec-head p{color:var(--muted);max-width:420px;justify-self:end}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* legend */
+.legend{max-width:1100px;margin:0 auto 40px;display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.lg{display:flex;gap:8px;align-items:center}
+.sw{width:12px;height:12px;border-radius:3px;border:1.5px solid var(--ink)}
+.sw.done{background:var(--done);border-color:var(--done)}
+.sw.doing{background:var(--doing);border-color:var(--doing)}
+.sw.todo{background:transparent;border-color:var(--todo)}
+.sw.opt{background:transparent;border-style:dashed;border-color:var(--muted)}
+
+/* roadmap */
+.road{max-width:1100px;margin:0 auto;position:relative}
+.spine{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--line)}
+.spine i{position:absolute;inset:0 0 auto 0;height:0;background:var(--accent);transition:height .2s linear}
+.node{position:relative;display:grid;grid-template-columns:1fr 64px 1fr;align-items:start;margin-bottom:72px}
+.node .card,.node .pin{grid-row:1}
+.node .pin{grid-column:2;justify-self:center;width:18px;height:18px;border-radius:50%;background:var(--bg);border:2px solid var(--ink);margin-top:22px;z-index:2;transition:background .4s,border-color .4s}
+.node.is-done .pin{background:var(--ink)}
+.node.is-doing .pin{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 22%,transparent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.card:hover{transform:translateY(-3px) rotate(-.3deg);box-shadow:0 30px 60px -40px rgba(0,0,0,.45)}
+.node:nth-child(odd of .node) .card{grid-column:1}
+.node:nth-child(even of .node) .card{grid-column:3}
+.node .side{grid-row:1;padding-top:18px}
+.node:nth-child(odd of .node) .side{grid-column:3}
+.node:nth-child(even of .node) .side{grid-column:1;text-align:right}
+.card-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
+.card h3{font-size:26px;font-weight:600;letter-spacing:-.04em;line-height:1.05}
+.card .num{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.card .desc{color:var(--muted);margin:8px 0 16px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:4px;border:1.5px solid var(--todo);font-size:13px;font-weight:500;background:transparent;transition:background .3s,border-color .3s,color .3s,transform .2s}
+.chip:hover{transform:translateY(-1px)}
+.chip:active{transform:scale(.97)}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--todo)}
+.chip[data-s="done"]{background:var(--done);border-color:var(--done);color:var(--bg)}
+.chip[data-s="done"] i{background:var(--bg)}
+.chip[data-s="doing"]{border-color:var(--doing)}
+.chip[data-s="doing"] i{background:var(--doing)}
+.chip[data-s="opt"]{border-style:dashed;border-color:var(--muted);color:var(--muted)}
+.chip[data-s="opt"] i{background:transparent;border:1px solid var(--muted)}
+.weight{display:flex;align-items:baseline;gap:10px}
+.node:nth-child(even of .node) .weight{justify-content:flex-end}
+.weight b{font-size:clamp(40px,5vw,64px);font-weight:600;letter-spacing:-.06em;line-height:1;transition:opacity .3s}
+.bar{height:4px;background:var(--card2);border-radius:2px;margin:10px 0 8px;overflow:hidden;max-width:260px}
+.node:nth-child(even of .node) .bar{margin-left:auto}
+.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .9s var(--ease)}
+.side .freq{font-size:13px;color:var(--muted)}
+.side .more{margin-top:12px;text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.node.target .card{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.node.target .card .desc,.node.target .card .num{color:color-mix(in srgb,var(--bg) 65%,transparent)}
+.node.target .pin{border-color:var(--accent);background:var(--accent)}
+
+/* progress ring summary */
+.summary{max-width:1100px;margin:0 auto 56px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.summary div{background:var(--bg);padding:20px}
+.summary b{display:block;font-size:40px;font-weight:600;letter-spacing:-.05em;line-height:1;margin-top:10px}
+
+/* weights */
+.weights{max-width:1100px;margin:0 auto;display:grid;gap:2px}
+.wrow{display:grid;grid-template-columns:220px 1fr 70px 90px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.wrow .name{font-weight:500}
+.wtrack{height:22px;background:var(--card2);border-radius:3px;overflow:hidden;position:relative}
+.wtrack i{position:absolute;inset:0 auto 0 0;width:0;background:var(--ink);transition:width .9s var(--ease)}
+.wtrack s{position:absolute;inset:0 auto 0 0;width:0;background:transparent;border-right:2px solid var(--accent);transition:width .9s var(--ease)}
+.wrow .w{font-size:26px;font-weight:600;letter-spacing:-.05em;text-align:right}
+.wrow .f{font-family:var(--mono);font-size:11px;color:var(--muted);text-align:right}
+.wlegend{max-width:1100px;margin:18px auto 0;display:flex;gap:20px;flex-wrap:wrap}
+
+/* gates */
+.gates{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.gate{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px;display:flex;flex-direction:column;gap:14px;min-height:220px;position:relative;overflow:hidden}
+.gate .pct{font-size:68px;font-weight:600;letter-spacing:-.06em;line-height:.9}
+.gate .pct small{font-size:22px}
+.gate h4{font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.gate p{font-size:13px;color:var(--muted)}
+.gate .cap{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.gate.hot{background:var(--accent);color:#fff;border-color:var(--accent)}
+.gate.hot p,.gate.hot .mono{color:rgba(255,255,255,.85)}
+.gate.hot .cap{border-color:rgba(255,255,255,.35)}
+
+/* timeline */
+.tl{display:flex;gap:12px;overflow-x:auto;padding:0 24px 18px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.tl::-webkit-scrollbar{height:4px}.tl::-webkit-scrollbar-thumb{background:var(--line)}
+.step{flex:0 0 280px;scroll-snap-align:start;border-top:2px solid var(--ink);padding-top:16px;position:relative}
+.step.now{border-color:var(--accent)}
+.step .when{font-size:34px;font-weight:600;letter-spacing:-.05em}
+.step h5{font-size:16px;margin:8px 0 6px;font-weight:600}
+.step p{font-size:13px;color:var(--muted)}
+.step .tag{position:absolute;top:-11px;right:0;background:var(--accent);color:#fff;padding:3px 7px;border-radius:3px}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .4s;z-index:60}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(480px,100%);background:var(--bg);border-left:1px solid var(--line);z-index:61;transform:translateX(102%);transition:transform .6s var(--ease);padding:28px;overflow:auto}
+.open .scrim{opacity:1;pointer-events:auto}
+.open .drawer{transform:none}
+.drawer h3{font-size:40px;font-weight:800;letter-spacing:-.06em;line-height:.95;text-transform:uppercase;margin:24px 0 18px}
+.drawer .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:18px 0}
+.drawer .grid div{background:var(--card);padding:12px}
+.drawer .grid b{display:block;font-size:28px;font-weight:600;letter-spacing:-.05em}
+.drawer .box{border-top:1px solid var(--line);padding:16px 0}
+.drawer .box p{margin-top:6px}
+.close{position:absolute;top:22px;right:22px;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:18px}
+
+footer{padding:100px 24px 40px;max-width:1100px;margin:0 auto}
+footer .big{font-weight:800;font-size:clamp(48px,12vw,180px);letter-spacing:-.07em;line-height:.82;text-transform:uppercase}
+footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+
+.cursor{position:fixed;left:0;top:0;width:10px;height:10px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:80;transform:translate(-50%,-50%);transition:width .25s var(--ease),height .25s var(--ease),opacity .3s;opacity:0;mix-blend-mode:multiply}
+.cursor.big{width:44px;height:44px;opacity:.35}
+@media (hover:none){.cursor{display:none}}
+
+@media (max-width:860px){
+  header{grid-template-columns:auto 1fr;padding:12px 16px}
+  header .center{display:none}
+  .counter{left:16px;bottom:14px;font-size:40px}
+  section.block{padding:90px 16px}
+  .hero{padding:120px 16px 80px}
+  .sec-head{grid-template-columns:1fr}
+  .sec-head p{justify-self:start}
+  .spine{left:9px}
+  .node{grid-template-columns:20px 1fr;column-gap:14px;margin-bottom:44px}
+  .node .pin{grid-column:1;grid-row:1;margin-top:20px}
+  .node:nth-child(n of .node) .card{grid-column:2;grid-row:1}
+  .node:nth-child(n of .node) .side{grid-column:2;grid-row:2;text-align:left;padding-top:12px}
+  .node:nth-child(n of .node) .weight{justify-content:flex-start}
+  .node:nth-child(n of .node) .bar{margin-left:0}
+  .summary{grid-template-columns:repeat(2,1fr)}
+  .wrow{grid-template-columns:1fr 54px;row-gap:6px}
+  .wrow .name{grid-column:1}.wrow .w{grid-column:2;grid-row:1}
+  .wrow .wtrack{grid-column:1/-1}.wrow .f{grid-column:1/-1;text-align:left}
+  .stack{height:200px;transform:scale(.62);transform-origin:center top}
+  header .left .mono{display:none}
+  .switch button{padding:6px 9px;font-size:10px}
+  h1{font-size:11.2vw}
+  .tl{padding:0 16px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  h1 .line span{transform:none}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+
+<header>
+  <div class="left">
+    <div class="burger" aria-hidden="true"><i></i><i></i></div>
+    <span class="mono">Trilha cloud</span>
+  </div>
+  <div class="center logo">AZURE→CLOUD<sup>®</sup></div>
+  <div class="switch" role="group" aria-label="Mercado">
+    <button data-m="BR" aria-pressed="true">BR</button>
+    <button data-m="DE" aria-pressed="false">DE</button>
+    <button data-m="RM" aria-pressed="false">REMOTO</button>
+  </div>
+</header>
+
+<div class="counter" id="counter" aria-hidden="true"><span id="cnum">00</span><sup id="clabel">INÍCIO</sup></div>
+
+<main>
+<section class="hero" data-count="00" data-label="Início">
+  <div class="hero-inner">
+    <div class="kicker mono"><span class="dot"></span> Roadmap · dados de nov/2026</div>
+    <h1><span class="line"><span>Infra Microsoft</span></span><span class="line"><span>→ Cloud <em>Azure</em></span></span></h1>
+    <p class="lead">O caminho do suporte e da infraestrutura on-premises até o primeiro cargo de cloud engineer. Os pesos de cada etapa vêm de 121 vagas reais lidas por inteiro em três mercados. Troque o mercado no topo da página.</p>
+    <div class="stack" id="stack">
+      <div class="tile" style="transform:translate3d(-150px,10px,-60px) rotateY(24deg) rotateZ(-6deg)"><span class="mono">Vagas lidas</span><b>121</b></div>
+      <div class="tile dark" style="transform:translate3d(0,-14px,0) rotateX(8deg)"><span class="mono">Mercados</span><b>3</b></div>
+      <div class="tile red" style="transform:translate3d(150px,16px,-60px) rotateY(-24deg) rotateZ(6deg)"><span class="mono">Blocos</span><b>12</b></div>
+    </div>
+  </div>
+  <div class="scrollhint mono muted"><span>Role</span><i></i></div>
+</section>
+
+<section class="block" id="roadmap" data-count="01" data-label="Roadmap">
+  <div class="sec-head reveal">
+    <h2>O mapa</h2>
+    <p>Cada etapa mostra o peso que ela tem no mercado selecionado e quantas vagas pedem aquilo como obrigatório. Clique num tópico para mudar o status. O progresso fica salvo neste navegador.</p>
+  </div>
+  <div class="summary reveal" id="summary"></div>
+  <div class="legend reveal">
+    <span class="lg mono"><span class="sw done"></span>Feito</span>
+    <span class="lg mono"><span class="sw doing"></span>Em andamento</span>
+    <span class="lg mono"><span class="sw todo"></span>A fazer</span>
+    <span class="lg mono"><span class="sw opt"></span>Opcional</span>
+    <button class="lg mono muted" id="reset" style="margin-left:auto;text-decoration:underline">Restaurar status</button>
+  </div>
+  <div class="road" id="road"><div class="spine"><i id="spinefill"></i></div></div>
+</section>
+
+<section class="block" id="pesos" data-count="02" data-label="Pesos">
+  <div class="sec-head reveal">
+    <h2>O que pesa</h2>
+    <p id="pesosLead">Peso de cada bloco na triagem (soma 100). A barra mostra o peso; a linha vermelha mostra o quanto das vagas pede o bloco como obrigatório.</p>
+  </div>
+  <div class="weights" id="weights"></div>
+  <div class="wlegend mono muted"><span>■ Peso do bloco</span><span style="color:var(--accent)">| % de vagas com o bloco obrigatório</span></div>
+</section>
+
+<section class="block" id="portoes" data-count="03" data-label="Portões">
+  <div class="sec-head reveal">
+    <h2>Portões</h2>
+    <p>Requisitos que eliminam na triagem, não importa o resto. O teto é a nota máxima sugerida quando o requisito falta.</p>
+  </div>
+  <div class="gates" id="gates"></div>
+</section>
+
+<section class="block" id="tempo" data-count="04" data-label="Tempo">
+  <div class="sec-head reveal">
+    <h2>Linha do tempo</h2>
+    <p>Do AZ-104 em dezembro até a primeira candidatura em agosto de 2027, e o que fica para depois.</p>
+  </div>
+  <div class="tl" id="tl"></div>
+</section>
+</main>
+
+<footer data-count="05" data-label="Fim">
+  <div class="big">Ago<br>2027</div>
+  <div class="row mono muted">
+    <span>Fonte: pesquisa de 121 vagas · Gupy, Bundesagentur für Arbeit, Arbeitnow, Greenhouse, Himalayas · nov/2026</span>
+    <a href="#roadmap">Voltar ao mapa ↑</a>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-label="Detalhe da etapa">
+  <button class="close" id="close" aria-label="Fechar">×</button>
+  <div id="dbody"></div>
+</aside>
+
+<script>
+// ---------- dados (de blocks.json, pesquisa nov/2026) ----------
+const MK={BR:'Brasil',DE:'Alemanha',RM:'Remoto'};
+// peso / % obrigatorio / % desejavel por bloco e mercado
+const W={
+ cloud:{BR:[16,82,13],DE:[14,56,20],RM:[14,81,7]},
+ exp:{BR:[14,82,5],DE:[13,80,17],RM:[14,98,2]},
+ rede:{BR:[9,66,11],DE:[6,37,17],RM:[5,57,5]},
+ so:{BR:[9,61,8],DE:[4,27,17],RM:[4,50,10]},
+ script:{BR:[9,63,21],DE:[9,54,20],RM:[8,79,5]},
+ ident:{BR:[8,53,8],DE:[9,51,17],RM:[5,69,12]},
+ iac:{BR:[8,39,21],DE:[8,41,22],RM:[10,74,2]},
+ mon:{BR:[7,61,3],DE:[4,27,10],RM:[6,60,12]},
+ cicd:{BR:[6,45,8],DE:[5,32,20],RM:[8,74,5]},
+ cont:{BR:[5,42,16],DE:[6,32,32],RM:[8,74,5]},
+ seg:{BR:[5,68,13],DE:[0,32,20],RM:[2,60,21]},
+ en:{BR:[4,11,11],DE:[7,78,2],RM:[16,93,0]},
+ de:{BR:[0,0,0],DE:[15,73,5],RM:[0,0,0]}
+};
+const BLOCKNAME={cloud:'Cloud pública (Azure)',exp:'Experiência com título',rede:'Rede',so:'SO e virtualização',script:'Scripting e automação',ident:'Identidade (Entra, M365, IAM)',iac:'IaC',mon:'Monitoramento e SRE',cicd:'CI/CD e Git',cont:'Containers',seg:'Segurança, governança, FinOps',en:'Inglês',de:'Alemão'};
+const PP={
+ cloud:['AZ-104 na seção de certificações; cargo ou projeto citando VNet, VM, Storage, Backup, Entra pelo nome.','Montar VNet com subnets e NSG, VM com backup, RBAC por escopo; troubleshooting de conectividade e custo.'],
+ exp:['Título de cargo com Infraestrutura, Cloud ou Sysadmin e tempo no cargo; nome da empresa; ITIL e GMUD no histórico.','Casos reais de incidente e mudança, com causa raiz e resultado.'],
+ rede:['Badges Cisco, tecnólogo em Redes, AZ-700; DNS, VPN e firewall no histórico.','Subnetting, DNS, VPN site-to-site, NSG versus firewall, porta fechada.'],
+ so:['Windows Server, Linux, Hyper-V ou VMware, backup no cargo atual.','Comandos Linux básicos, administração Windows Server, restore.'],
+ script:['Repositório com PowerShell, Bash ou Python resolvendo tarefa real.','Ler e escrever um script simples ao vivo; explicar uma automação e o tempo que economizou.'],
+ ident:['Histórico de IAM e O365, Applied Skill de Entra, SC-300, Conditional Access.','Desenhar RBAC e acesso condicional, sincronização híbrida, ciclo de vida de identidade.'],
+ iac:['Repositório com Terraform ou Bicep que sobe um ambiente.','Explicar state, módulos, plan e apply, drift; escrever um recurso.'],
+ mon:['Azure Monitor, Log Analytics, Grafana, Zabbix no currículo.','Criar alerta útil, ler métrica e log, explicar SLI e SLO.'],
+ cicd:['GitHub com histórico de commits e uma pipeline real.','Fluxo de branch e PR; pipeline que roda Terraform ou faz deploy.'],
+ cont:['Docker e AKS em projeto.','Imagem, container, pod, deployment, service; troubleshooting básico.'],
+ seg:['Key Vault, Defender, Azure Policy, otimização de custo citados.','Menor privilégio, Policy, como reduzir custo de um ambiente.'],
+ en:['Nível declarado no CV e certificado recente com CEFR; CV em inglês para vaga de fora.','Entrevista técnica inteira em inglês.'],
+ de:['Certificado Goethe ou telc com nível; CV e carta em alemão.','Entrevista em alemão, explicar incidente para área de negócio.']
+};
+const GATES={
+ BR:[['Presencial ou híbrido em cidade específica',68,'0','26% presencial e 42% híbrido. Filtre por cidade antes de pontuar.',1],
+     ['Graduação concluída exigida',37,'55','38% das vagas pleno e 57% das sênior não aceitam "cursando".',1],
+     ['Inglês avançado ou fluente',8,'40','Concentrado em empresas globais (Itaú, Dentsu).',0],
+     ['Certificação nomeada obrigatória',5,'50','2 de 38 vagas (AZ-104/305/500 no Sicredi; AWS SAA + M365 Admin na Lanlink).',0],
+     ['Anos mínimos declarados',3,'60','Só uma vaga dá número. O filtro real é o título do cargo.',0]],
+ DE:[['Autorização de trabalho (visto)',100,'0','§ 6 BeschV: 2 anos de experiência nos últimos 5 e salário ≥ 45% da BBG. Blue Card § 18g(2): 3 anos em ISCO 25.',1],
+     ['Alemão em qualquer nível',73,'35','Inclui 12% de vagas escritas só em alemão.',1],
+     ['Alemão C1 ou equivalente',56,'20','Sem C1, sobram as 22% de vagas em inglês, que pedem 3 a 8 anos.',1],
+     ['Experiência plural declarada',66,'50','"Mehrjährige Berufserfahrung" é o texto padrão no pleno (78%).',0],
+     ['Inglês avançado ou fluente',34,'50','Na maioria basta "gutes Englisch" (cerca de B2).',0],
+     ['Graduação sem alternativa',10,'60','A maioria aceita Ausbildung ou qualificação comparável.',0]],
+ RM:[['3 anos ou mais declarados',62,'40','47% das vagas pleno e 81% das sênior dão número.',1],
+     ['Inglês em nível alto (B2+, fluente)',52,'30','As demais vagas também triam em inglês. Uma diz para não aplicar com inglês intermediário.',1],
+     ['Inglês C1 ou fluente',31,'45','35% no pleno.',0],
+     ['Graduação sem alternativa',10,'60','A maioria não fala de formação.',0],
+     ['Certificação nomeada obrigatória',2,'70','Uma vaga (CKA). Desejável em 31%.',0]]
+};
+// etapas do roadmap: status d=feito, w=andamento, t=a fazer, o=opcional
+const NODES=[
+ {id:'base',n:'00',t:'Fundamentos',b:'exp',d:'O que já está no currículo: 5,5 anos de suporte com IAM e O365 e o título atual de analista de infraestrutura júnior.',
+  c:[['Suporte de TI · 5,5 anos','done'],['IAM e O365','done'],['Analista de Infra Jr · ago/2026','doing'],['AZ-900','done'],['Badges Cisco','done'],['Tecnólogo em Redes · 2028','doing']]},
+ {id:'cloud',n:'01',t:'Azure Administrator',b:'cloud',d:'O bloco mais frequente das vagas. A AZ-104 é a prova no papel; a entrevista testa rede, VM, storage e RBAC na prática.',
+  c:[['Curso AZ-104','done'],['Prova AZ-104 · dez/2026','doing'],['VNet, subnets, NSG','todo'],['VM, disco, backup','todo'],['Storage e acesso','todo'],['RBAC e Azure Policy','todo'],['Migração on-prem → Azure','todo']]},
+ {id:'ident',n:'02',t:'Identidade',b:'ident',d:'O ponto mais forte do perfil. Pesa no Brasil e no Mittelstand alemão; no remoto vira IAM de nuvem.',
+  c:[['Entra ID','done'],['Applied Skill de Entra','done'],['Conditional Access','todo'],['Intune','todo'],['Sincronização híbrida','todo'],['SC-300','opt']]},
+ {id:'so',n:'03',t:'SO e rede',b:'rede',d:'Base exigida nas vagas júnior. Linux aparece em 42% das vagas do Brasil.',
+  c:[['Windows Server','done'],['Linux no terminal','todo'],['DNS, DHCP, VPN','done'],['Subnetting','done'],['Rede cloud: peering, private endpoint','todo'],['AZ-700','opt']]},
+ {id:'script',n:'04',t:'Scripting',b:'script',d:'O maior salto entre júnior e pleno: 0% das vagas júnior e 69% das pleno no Brasil.',
+  c:[['PowerShell','todo'],['Az PowerShell e Azure CLI','todo'],['Python básico','todo'],['Bash','opt'],['Repositório com 3 automações reais','todo']]},
+ {id:'cicd',n:'05',t:'Git e CI/CD',b:'cicd',d:'Ausente no júnior, presente em 56% do pleno no Brasil e 74% do remoto.',
+  c:[['Git e GitHub','todo'],['Branch, PR, revisão','todo'],['GitHub Actions','todo'],['Azure DevOps Pipelines','opt']]},
+ {id:'iac',n:'06',t:'Infra como código',b:'iac',d:'Diferencial no pleno brasileiro, obrigatório no sênior e em 74% das vagas remotas.',
+  c:[['Bicep','todo'],['Terraform','todo'],['State remoto e módulos','todo'],['Pipeline que aplica IaC','todo'],['Terraform Associate','opt']]},
+ {id:'mon',n:'07',t:'Observabilidade',b:'mon',d:'Forte nas vagas de operação e sustentação, inclusive júnior.',
+  c:[['Azure Monitor','todo'],['Log Analytics e KQL','todo'],['Alertas úteis','todo'],['Grafana','opt'],['SLI e SLO','opt']]},
+ {id:'cont',n:'08',t:'Containers',b:'cont',d:'Concentrado em DevOps e SRE. No remoto aparece em 74% das vagas.',
+  c:[['Docker','todo'],['AKS','todo'],['Kubernetes básico','todo'],['Helm','opt'],['CKA','opt']]},
+ {id:'seg',n:'09',t:'Segurança e custo',b:'seg',d:'Citado em quase todas as vagas, raramente decide a triagem.',
+  c:[['Key Vault','todo'],['Defender for Cloud','todo'],['Menor privilégio','done'],['FinOps básico','todo'],['AZ-500','opt']]},
+ {id:'lang',n:'10',t:'Idiomas',b:'en',d:'Inglês decide o remoto. Alemão decide a Alemanha. No Brasil é diferencial.',
+  c:[['Medir o nível de inglês atual','todo'],['Inglês B2 certificado','todo'],['Inglês C1','opt'],['Alemão A1 → B1','opt'],['Alemão C1','opt']]},
+ {id:'proj',n:'11',t:'Projeto de portfólio',b:'iac',d:'O que transforma tópicos soltos em prova no papel: um ambiente Azure de ponta a ponta num repositório público.',
+  c:[['Landing zone pequena em Bicep ou Terraform','todo'],['Pipeline no GitHub Actions','todo'],['Monitoramento e alertas','todo'],['README com desenho e custos','todo']]},
+ {id:'target',n:'12',t:'Primeiro cargo cloud',b:'exp',target:1,d:'Agosto de 2027. Alvo realista: pleno de infraestrutura Microsoft híbrida no Brasil (Azure, Entra, M365, Windows).',
+  c:[['Analista de Infra Cloud','todo'],['Cloud Engineer Jr/Pl','todo'],['Azure Administrator','todo']]}
+];
+const TL=[
+ ['nov 26','Hoje','Analista de infra júnior há 3 meses. AZ-900, Entra, badges Cisco. Curso AZ-104 concluído.',1],
+ ['dez 26','Prova AZ-104','Fecha o bloco de maior peso no Brasil no papel.',0],
+ ['T1 27','Scripting e Git','PowerShell, Azure CLI, Python básico e GitHub todo dia. Medir o nível de inglês.',0],
+ ['T2 27','IaC e pipeline','Bicep ou Terraform com GitHub Actions. Começar o projeto de portfólio.',0],
+ ['jul 27','Portfólio pronto','Repositório público com ambiente Azure, pipeline, monitoramento e README.',0],
+ ['ago 27','Aplicar · Brasil','Um ano com título em infra. Vagas pleno Microsoft híbridas que aceitam graduação em curso.',0],
+ ['2028','Tecnólogo concluído','Abre as vagas que pedem graduação concluída (38% pleno, 57% sênior no Brasil).',0],
+ ['2028+','Remoto ou Alemanha','Exige inglês C1 e 3 anos de título para o remoto; alemão C1 para a maior parte da Alemanha.',0]
+];
+
+// ---------- estado ----------
+let market='BR';
+const KEY='trilha-cloud-status-v1';
+let saved={};
+try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){saved={}}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
+const ORDER=['todo','doing','done','opt'];
+const LABEL={todo:'A fazer',doing:'Em andamento',done:'Feito',opt:'Opcional'};
+const st=(nid,i,def)=>saved[nid+':'+i]||def;
+
+// ---------- render roadmap ----------
+const road=document.getElementById('road');
+function nodeState(n){const s=n.c.map((c,i)=>st(n.id,i,c[1])).filter(x=>x!=='opt');if(!s.length)return'';if(s.every(x=>x==='done'))return'is-done';if(s.some(x=>x==='done'||x==='doing'))return'is-doing';return''}
+function renderRoad(){
+  road.querySelectorAll('.node').forEach(e=>e.remove());
+  NODES.forEach(n=>{
+    const el=document.createElement('div');el.className='node reveal '+(n.target?'target ':'')+nodeState(n);el.dataset.id=n.id;
+    el.innerHTML=`<div class="pin"></div>
+    <div class="card"><div class="card-top"><h3>${n.t}</h3><span class="num">${n.n}</span></div><p class="desc">${n.d}</p>
+      <div class="chips">${n.c.map((c,i)=>`<button class="chip" data-i="${i}" data-s="${st(n.id,i,c[1])}" title="${LABEL[st(n.id,i,c[1])]}: clique para mudar"><i></i>${c[0]}</button>`).join('')}</div></div>
+    <div class="side"><div class="mono muted">Peso · <span class="mk">${MK[market]}</span></div><div class="weight"><b class="wv">0</b><span class="mono muted">/100</span></div>
+      <div class="bar"><i></i></div><div class="freq"></div><button class="more" data-open="${n.id}">Papel e prática →</button></div>`;
+    road.appendChild(el);
+  });
+  updateMarket(false);observeReveal();
+}
+road.addEventListener('click',e=>{
+  const chip=e.target.closest('.chip');
+  if(chip){const node=chip.closest('.node');const n=NODES.find(x=>x.id===node.dataset.id);const i=+chip.dataset.i;
+    const cur=st(n.id,i,n.c[i][1]);const nx=ORDER[(ORDER.indexOf(cur)+1)%ORDER.length];saved[n.id+':'+i]=nx;store();
+    chip.dataset.s=nx;chip.title=LABEL[nx]+': clique para mudar';node.classList.remove('is-done','is-doing');const s=nodeState(n);if(s)node.classList.add(s);renderSummary();return}
+  const more=e.target.closest('[data-open]');if(more)openDrawer(more.dataset.open);
+});
+document.getElementById('reset').onclick=()=>{saved={};store();renderRoad();renderSummary()};
+
+function renderSummary(){
+  let t=0,d=0,w=0;NODES.forEach(n=>n.c.forEach((c,i)=>{const s=st(n.id,i,c[1]);if(s==='opt')return;t++;if(s==='done')d++;if(s==='doing')w++}));
+  // cobertura ponderada pelo peso do mercado
+  let cov=0,tot=0;const seen={};NODES.forEach(n=>{if(n.target||seen[n.b])return;seen[n.b]=1;const items=NODES.filter(x=>x.b===n.b&&!x.target).flatMap(x=>x.c.map((c,i)=>st(x.id,i,c[1]))).filter(s=>s!=='opt');if(!items.length)return;const p=items.filter(s=>s==='done').length/items.length;const wt=W[n.b][market][0];cov+=p*wt;tot+=wt});
+  document.getElementById('summary').innerHTML=`<div><span class="mono muted">Tópicos feitos</span><b>${d}<span class="muted" style="font-size:20px">/${t}</span></b></div>
+  <div><span class="mono muted">Em andamento</span><b>${w}</b></div>
+  <div><span class="mono muted">Cobertura ponderada · ${MK[market]}</span><b>${tot?Math.round(100*cov/tot):0}%</b></div>
+  <div><span class="mono muted">Próximo marco</span><b style="font-size:24px;margin-top:18px">AZ-104 · dez/26</b></div>`;
+}
+
+// ---------- pesos ----------
+function renderWeights(){
+  const rows=Object.keys(W).filter(k=>W[k][market][0]>0).sort((a,b)=>W[b][market][0]-W[a][market][0]);
+  const max=Math.max(...rows.map(k=>W[k][market][0]));
+  const box=document.getElementById('weights');
+  box.innerHTML=rows.map(k=>{const [p,o,d]=W[k][market];return `<div class="wrow"><span class="name">${BLOCKNAME[k]}</span><div class="wtrack"><i data-w="${100*p/max}"></i><s data-w="${o}"></s></div><span class="w">${p}</span><span class="f">${o}% obrig · ${d}% desej</span></div>`}).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>box.querySelectorAll('[data-w]').forEach(x=>x.style.width=x.dataset.w+'%')));
+  const n={BR:38,DE:41,RM:42}[market];
+  document.getElementById('pesosLead').textContent=`${MK[market]}: ${n} vagas. Peso de cada bloco na triagem (soma 100). A barra mostra o peso; a linha vermelha, quantas vagas pedem o bloco como obrigatório.`;
+}
+// ---------- portões ----------
+function renderGates(){
+  document.getElementById('gates').innerHTML=GATES[market].map(g=>`<div class="gate reveal in ${g[4]?'hot':''}"><span class="mono">% das vagas</span><div class="pct">${g[1]}<small>%</small></div><h4>${g[0]}</h4><p>${g[3]}</p><div class="cap"><span class="mono">Teto sem ele</span><b style="font-size:22px;letter-spacing:-.04em">${g[2]}</b></div></div>`).join('');
+}
+// ---------- linha do tempo ----------
+document.getElementById('tl').innerHTML=TL.map(s=>`<div class="step ${s[3]?'now':''}">${s[3]?'<span class="tag mono">Hoje</span>':''}<div class="when">${s[0]}</div><h5>${s[1]}</h5><p>${s[2]}</p></div>`).join('');
+
+// ---------- troca de mercado ----------
+function updateMarket(anim=true){
+  road.querySelectorAll('.node').forEach(el=>{const n=NODES.find(x=>x.id===el.dataset.id);const [p,o,d]=W[n.b][market];
+    el.querySelector('.mk').textContent=MK[market];el.querySelector('.wv').textContent=n.target?'·':p;
+    el.querySelector('.bar i').style.width=(n.target?100:p*6)+'%';
+    el.querySelector('.freq').textContent=n.target?'Meta da trilha':(p===0?'Não pesa neste mercado':`${o}% das vagas pedem como obrigatório · ${d}% desejável`);});
+  renderWeights();renderGates();renderSummary();
+}
+document.querySelectorAll('.switch button').forEach(b=>b.onclick=()=>{market=b.dataset.m;document.querySelectorAll('.switch button').forEach(x=>x.setAttribute('aria-pressed',x===b));try{localStorage.setItem(KEY+'-m',market)}catch(e){}updateMarket()});
+try{const m=localStorage.getItem(KEY+'-m');if(m&&MK[m]){market=m;document.querySelectorAll('.switch button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===m))}}catch(e){}
+
+// ---------- drawer ----------
+const html=document.documentElement;
+function openDrawer(id){const n=NODES.find(x=>x.id===id);const b=n.b;const pp=PP[b];
+  document.getElementById('dbody').innerHTML=`<span class="mono muted">${n.n} · bloco: ${BLOCKNAME[b]}</span><h3>${n.t}</h3><p class="muted">${n.d}</p>
+  <div class="grid">${['BR','DE','RM'].map(m=>`<div><span class="mono muted">${MK[m]}</span><b>${W[b][m][0]}</b><span class="mono muted">${W[b][m][1]}% obrig</span></div>`).join('')}</div>
+  <div class="box"><span class="mono muted">No papel · o que a triagem enxerga</span><p>${pp[0]}</p></div>
+  <div class="box"><span class="mono muted">Na prática · o que a entrevista testa</span><p>${pp[1]}</p></div>`;
+  document.body.classList.add('open');document.getElementById('drawer').setAttribute('aria-hidden','false');document.getElementById('close').focus()}
+function closeDrawer(){document.body.classList.remove('open');document.getElementById('drawer').setAttribute('aria-hidden','true')}
+document.getElementById('close').onclick=closeDrawer;document.getElementById('scrim').onclick=closeDrawer;
+addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+
+// ---------- contador com desfoque ----------
+const counter=document.getElementById('counter'),cnum=document.getElementById('cnum'),clabel=document.getElementById('clabel');
+let curCount='00';counter.classList.add('hide');
+addEventListener('scroll',()=>counter.classList.toggle('hide',scrollY<innerHeight*.6),{passive:true});
+const secIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const c=e.target.dataset.count;if(c===curCount)return;curCount=c;counter.classList.add('blur');setTimeout(()=>{cnum.textContent=c;clabel.textContent=e.target.dataset.label.toUpperCase();counter.classList.remove('blur')},260)}}),{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('[data-count]').forEach(s=>secIO.observe(s));
+
+// ---------- revelar ao rolar ----------
+let revIO;
+function observeReveal(){revIO=revIO||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revIO.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal:not(.in)').forEach(el=>revIO.observe(el))}
+
+// ---------- linha vermelha do mapa ----------
+const fill=document.getElementById('spinefill');
+function onScroll(){const r=road.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.55-r.top)/r.height));fill.style.height=(p*100)+'%'}
+addEventListener('scroll',onScroll,{passive:true});
+
+// ---------- cartões 3D e cursor ----------
+const stack=document.getElementById('stack');const tiles=[...stack.children];const base=tiles.map(t=>t.style.transform);
+const fine=matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(fine){
+  addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;tiles.forEach((t,i)=>t.style.transform=base[i]+` rotateY(${x*10}deg) rotateX(${-y*10}deg) translateZ(${(i===1?40:0)}px)`);
+    cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';cur.style.opacity=1});
+  const cur=document.getElementById('cursor');
+  document.addEventListener('mouseover',e=>cur.classList.toggle('big',!!e.target.closest('button,a,.card')));
+}
+renderRoad();onScroll();
+</script>
+</body>
+</html>
