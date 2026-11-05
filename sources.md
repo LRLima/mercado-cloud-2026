@@ -53,3 +53,18 @@ Vagas são registro primário do que cada empresa pede. Pelo critério acima ent
 | Jobbatical, EU Blue Card salaries updated | https://www.jobbatical.com/blog/germany-latest-eu-blue-card-salaries-updated | 2026-11-05 | D | Empresa de mobilidade. Mesmos valores 2026. |
 | Bitkom, "Deutschland fehlen IT-Fachkräfte" (07/08/2025) | https://www.bitkom.org/Presse/Presseinformation/Deutschland-fehlen-IT-Fachkraefte | 2026-11-05 | B | Associação do setor; 855 empresas, telefone, representativa. 109 mil vagas abertas; 35% citam falta de alemão; 1 em 4 vagas de TI vai para Quereinsteiger. |
 | anabin (KMK/ZAB) | https://anabin.kmk.org | 2026-11-05 | A | Base interativa, não consultada. Classificação do Tecnólogo brasileiro: não encontrada. |
+
+## Remoto internacional
+
+| Fonte | URL | Acesso | Classe | Viés / nota |
+|---|---|---|---|---|
+| Himalayas, API de busca com filtro de país | https://himalayas.app/jobs/api/search?q=devops&country=BR | 2026-11-05 | D (primária) | 10 buscas, 676 anúncios únicos, 159 relevantes nos últimos 6 meses, 42 usados (empregadores de fora do Brasil). Texto completo vem no campo description. |
+| Himalayas, API de navegação | https://himalayas.app/jobs/api | 2026-11-05 | D (primária) | Usada no teste inicial; retornou só 60 itens relevantes. |
+| Remote OK, API | https://remoteok.com/api | 2026-11-05 | D (primária) | 5 vagas elegíveis para Brasil/LATAM; nenhuma usada (fora do perfil). |
+| We Work Remotely, RSS DevOps e Sysadmin | https://weworkremotely.com/categories/remote-devops-sysadmin-jobs.rss | 2026-11-05 | D (primária) | Nenhuma vaga elegível retornada. |
+| Greenhouse, Lever e Ashby de 120 empresas remote-first | https://boards-api.greenhouse.io/v1/boards/{empresa}/jobs ; https://api.lever.co/v0/postings/{empresa} ; https://api.ashbyhq.com/posting-api/job-board/{empresa} | 2026-11-05 | D (primária) | Canonical tem vagas "worldwide" publicadas entre 2019 e 2024 (fora da janela). Supabase e ClickHouse têm vagas globais ou LATAM, não incluídas. |
+| Jobgether (Lever) | https://api.lever.co/v0/postings/jobgether | 2026-11-05 | n/a | Agregador; excluído pela regra de não usar vaga de agregador. |
+| LinkedIn, busca pública de vagas | https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search | 2026-11-05 | D | Testado; para "LATAM remoto" retorna sobretudo empresas brasileiras e consultorias (BairesDev, NTT DATA, Globant). Não usado. |
+| VanHack, guia de testes para contratar talento LATAM | https://blog.vanhack.com/skills-testing/ | 2026-11-05 | D | Plataforma de contratação. Inglês avaliado cedo por vídeo. |
+| Near, solving tech recruitment hurdles | https://www.hirewithnear.com/blog/solving-tech-recruitment-hurdles | 2026-11-05 | D | Plataforma de nearshore. Cerca de 35 contatos para 2 boas opções. |
+| HireInSouth, English proficiency in LATAM | https://www.hireinsouth.com/post/english-proficiency-in-latam | 2026-11-05 | D | Plataforma de nearshore. |

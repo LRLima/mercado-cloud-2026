@@ -706,5 +706,347 @@
         "nota": "So 5 de 41 vagas informam salario; 2 tem piso abaixo de 45% da BBG 2026 (cerca de 45,6 mil EUR). Amostra insuficiente para percentual."
       }
     ]
+  },
+  "REMOTO": {
+    "amostra": {
+      "pleno": 17,
+      "todas": 42,
+      "senior": 21,
+      "junior": 4
+    },
+    "blocos": [
+      {
+        "bloco": "Ingles",
+        "peso": 16,
+        "papel": "CV em ingles (varias vagas so aceitam CV em ingles); certificado recente com nivel CEFR; LinkedIn em ingles.",
+        "pratica": "Entrevista inteira em ingles, inclusive tecnica; varias pedem video ou call de triagem em ingles antes do teste.",
+        "frequencia_obrigatoria": 93,
+        "frequencia_desejavel": 0,
+        "por_senioridade": {
+          "junior": {
+            "ob": 100,
+            "de": 0
+          },
+          "pleno": {
+            "ob": 88,
+            "de": 0
+          },
+          "senior": {
+            "ob": 95,
+            "de": 0
+          }
+        },
+        "justificativa_peso": "93% exigem ingles (quase todas sao escritas em ingles); 52% declaram nivel alto (B2+, fluente, forte) e 31% pedem C1 ou fluente. E o primeiro filtro, antes da tecnica."
+      },
+      {
+        "bloco": "Cloud publica (Azure prioritario)",
+        "peso": 14,
+        "papel": "AZ-104 conta, mas o mercado remoto e majoritariamente AWS (67% obrigatorio contra 38% Azure).",
+        "pratica": "Desenho e troubleshooting em producao; perguntas de arquitetura.",
+        "frequencia_obrigatoria": 81,
+        "frequencia_desejavel": 7,
+        "por_senioridade": {
+          "junior": {
+            "ob": 50,
+            "de": 0
+          },
+          "pleno": {
+            "ob": 82,
+            "de": 6
+          },
+          "senior": {
+            "ob": 86,
+            "de": 10
+          }
+        },
+        "justificativa_peso": "81% obrigatorio. Azure so em 38%: o foco Azure do candidato reduz o universo remoto pela metade."
+      },
+      {
+        "bloco": "Experiencia em infra com titulo",
+        "peso": 14,
+        "papel": "Titulo de cargo e anos explicitos; empresas remotas leem anos como numero.",
+        "pratica": "Historias de producao, plantao, incidentes.",
+        "frequencia_obrigatoria": 98,
+        "frequencia_desejavel": 2,
+        "por_senioridade": {
+          "junior": {
+            "ob": 100,
+            "de": 0
+          },
+          "pleno": {
+            "ob": 94,
+            "de": 6
+          },
+          "senior": {
+            "ob": 100,
+            "de": 0
+          }
+        },
+        "justificativa_peso": "98% exigem experiencia; 62% declaram 3 anos ou mais (81% no senior). Pleno tipico pede 3 a 4 anos; senior 5 a 7."
+      },
+      {
+        "bloco": "IaC",
+        "peso": 10,
+        "papel": "Repositorio Terraform com modulos.",
+        "pratica": "Terraform ao vivo, state remoto, modulos.",
+        "frequencia_obrigatoria": 74,
+        "frequencia_desejavel": 2,
+        "por_senioridade": {
+          "junior": {
+            "ob": 25,
+            "de": 0
+          },
+          "pleno": {
+            "ob": 71,
+            "de": 0
+          },
+          "senior": {
+            "ob": 86,
+            "de": 5
+          }
+        },
+        "justificativa_peso": "74% obrigatorio; Terraform sozinho 67%. Muito acima de Brasil (39%) e Alemanha (41%)."
+      },
+      {
+        "bloco": "Containers",
+        "peso": 8,
+        "papel": "Kubernetes em projeto; CKA aparece como requisito em 1 vaga.",
+        "pratica": "Kubernetes em producao (EKS, AKS).",
+        "frequencia_obrigatoria": 74,
+        "frequencia_desejavel": 5,
+        "por_senioridade": {
+          "junior": {
+            "ob": 25,
+            "de": 0
+          },
+          "pleno": {
+            "ob": 82,
+            "de": 6
+          },
+          "senior": {
+            "ob": 76,
+            "de": 5
+          }
+        },
+        "justificativa_peso": "74% obrigatorio; Kubernetes 62%."
+      },
+      {
+        "bloco": "CI/CD e Git",
+        "peso": 8,
+        "papel": "GitHub com pipelines reais.",
+        "pratica": "GitHub Actions, GitOps.",
+        "frequencia_obrigatoria": 74,
+        "frequencia_desejavel": 5,
+        "por_senioridade": {
+          "junior": {
+            "ob": 25,
+            "de": 25
+          },
+          "pleno": {
+            "ob": 76,
+            "de": 0
+          },
+          "senior": {
+            "ob": 81,
+            "de": 5
+          }
+        },
+        "justificativa_peso": "74% obrigatorio."
+      },
+      {
+        "bloco": "Scripting e automacao",
+        "peso": 8,
+        "papel": "Python ou Bash em repositorio.",
+        "pratica": "Escrever automacao; Python 52%.",
+        "frequencia_obrigatoria": 79,
+        "frequencia_desejavel": 5,
+        "por_senioridade": {
+          "junior": {
+            "ob": 75,
+            "de": 0
+          },
+          "pleno": {
+            "ob": 65,
+            "de": 12
+          },
+          "senior": {
+            "ob": 90,
+            "de": 0
+          }
+        },
+        "justificativa_peso": "79% obrigatorio."
+      },
+      {
+        "bloco": "Monitoramento e SRE",
+        "peso": 6,
+        "papel": "Datadog, Prometheus, Grafana.",
+        "pratica": "SLO, alertas, postmortem.",
+        "frequencia_obrigatoria": 60,
+        "frequencia_desejavel": 12,
+        "por_senioridade": {
+          "junior": {
+            "ob": 25,
+            "de": 25
+          },
+          "pleno": {
+            "ob": 53,
+            "de": 18
+          },
+          "senior": {
+            "ob": 71,
+            "de": 5
+          }
+        },
+        "justificativa_peso": "60% obrigatorio."
+      },
+      {
+        "bloco": "Rede",
+        "peso": 5,
+        "papel": "VPC/VNet, DNS, VPN.",
+        "pratica": "Rede cloud.",
+        "frequencia_obrigatoria": 57,
+        "frequencia_desejavel": 5,
+        "por_senioridade": {
+          "junior": {
+            "ob": 25,
+            "de": 0
+          },
+          "pleno": {
+            "ob": 47,
+            "de": 12
+          },
+          "senior": {
+            "ob": 71,
+            "de": 0
+          }
+        },
+        "justificativa_peso": "57% obrigatorio."
+      },
+      {
+        "bloco": "Identidade (Entra, M365, IAM)",
+        "peso": 5,
+        "papel": "IAM cloud (AWS IAM, Entra RBAC).",
+        "pratica": "Menor privilegio, roles.",
+        "frequencia_obrigatoria": 69,
+        "frequencia_desejavel": 12,
+        "por_senioridade": {
+          "junior": {
+            "ob": 100,
+            "de": 0
+          },
+          "pleno": {
+            "ob": 53,
+            "de": 12
+          },
+          "senior": {
+            "ob": 76,
+            "de": 14
+          }
+        },
+        "justificativa_peso": "69% obrigatorio, mas quase sempre IAM de nuvem (AWS IAM), nao Entra/M365. O historico O365 do candidato vale pouco aqui."
+      },
+      {
+        "bloco": "SO e virtualizacao",
+        "peso": 4,
+        "papel": "Linux.",
+        "pratica": "Linux em producao.",
+        "frequencia_obrigatoria": 50,
+        "frequencia_desejavel": 10,
+        "por_senioridade": {
+          "junior": {
+            "ob": 50,
+            "de": 0
+          },
+          "pleno": {
+            "ob": 29,
+            "de": 24
+          },
+          "senior": {
+            "ob": 67,
+            "de": 0
+          }
+        },
+        "justificativa_peso": "50% obrigatorio; Linux 36%."
+      },
+      {
+        "bloco": "Seguranca, governanca e FinOps",
+        "peso": 2,
+        "papel": "Seguranca e custo citados.",
+        "pratica": "Boas praticas.",
+        "frequencia_obrigatoria": 60,
+        "frequencia_desejavel": 21,
+        "por_senioridade": {
+          "junior": {
+            "ob": 75,
+            "de": 25
+          },
+          "pleno": {
+            "ob": 41,
+            "de": 24
+          },
+          "senior": {
+            "ob": 71,
+            "de": 19
+          }
+        },
+        "justificativa_peso": "60% citam, raramente decide."
+      }
+    ],
+    "portoes": [
+      {
+        "requisito": "Ingles em nivel alto declarado (B2+, fluente, forte, excelente)",
+        "frequencia": 52,
+        "teto_sem_ele": 30,
+        "nota": "52% declaram nivel; nas demais a vaga e toda em ingles e a triagem e em ingles. Uma vaga diz literalmente para nao aplicar com ingles intermediario. Teto para candidato B1."
+      },
+      {
+        "requisito": "Ingles C1 ou fluente obrigatorio",
+        "frequencia": 31,
+        "teto_sem_ele": 45,
+        "nota": "31% das vagas (35% pleno, 33% senior)."
+      },
+      {
+        "requisito": "3 anos ou mais de experiencia declarados",
+        "frequencia": 62,
+        "por_senioridade": {
+          "junior": 25,
+          "pleno": 47,
+          "senior": 81,
+          "todas": 62
+        },
+        "teto_sem_ele": 40,
+        "nota": "62% (47% pleno, 81% senior). Com 1 ano de titulo em infra, o candidato fica abaixo do minimo declarado em quase todas as vagas que dao numero."
+      },
+      {
+        "requisito": "Graduacao concluida sem alternativa",
+        "frequencia": 10,
+        "por_senioridade": {
+          "junior": 0,
+          "pleno": 18,
+          "senior": 5,
+          "todas": 10
+        },
+        "teto_sem_ele": 60,
+        "nota": "10%. A maioria nao fala de formacao."
+      },
+      {
+        "requisito": "Certificacao nomeada obrigatoria",
+        "frequencia": 2,
+        "por_senioridade": {
+          "junior": 0,
+          "pleno": 6,
+          "senior": 0,
+          "todas": 2
+        },
+        "teto_sem_ele": 70,
+        "nota": "1 vaga (CKA, Chainstack). Certificacao e desejavel em 31%."
+      },
+      {
+        "requisito": "Contratacao como contractor (risco, nao portao)",
+        "frequencia": 24,
+        "teto_sem_ele": null,
+        "nota": "24% contractor declarado, 5% EOR citado, 71% empregado sem dizer a entidade. Para quem esta no Brasil, contractor significa PJ sem CLT."
+      }
+    ]
   }
 }

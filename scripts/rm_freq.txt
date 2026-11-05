@@ -1,0 +1,57 @@
+n {"todas":42,"pleno":17,"senior":21,"junior":4}  formato ob%/de%
+Experiencia previa exigida       j:100/0  p:94/6  s:100/0  t:98/2
+Scripting/automacao (generico)   j:75/0  p:65/12  s:86/0  t:76/5
+AWS                              j:50/0  p:71/12  s:67/14  t:67/12
+Terraform                        j:25/0  p:65/6  s:76/5  t:67/5
+CI/CD                            j:25/0  p:65/0  s:76/5  t:67/2
+Kubernetes                       j:25/0  p:65/12  s:67/10  t:62/10
+Monitoramento/observabilidade    j:25/25  p:53/18  s:71/5  t:60/12
+Docker/containers                j:25/0  p:53/6  s:62/5  t:55/5
+Git                              j:25/25  p:53/0  s:57/0  t:52/2
+Python                           j:0/0  p:53/0  s:62/10  t:52/5
+IaC (generico)                   j:25/0  p:41/0  s:67/5  t:52/2
+Redes (TCP/IP, DNS, VPN)         j:25/0  p:41/12  s:62/0  t:50/5
+Bash/Shell                       j:50/0  p:53/0  s:43/5  t:48/2
+M365/Exchange/Intune             j:100/0  p:29/12  s:48/24  t:45/17
+Seguranca cloud                  j:0/0  p:29/12  s:62/14  t:43/12
+GitHub Actions                   j:25/0  p:29/0  s:57/0  t:43/0
+Azure                            j:0/0  p:47/6  s:38/10  t:38/7
+Linux                            j:50/0  p:29/6  s:38/0  t:36/2
+IAM/RBAC                         j:25/25  p:24/12  s:48/19  t:36/17
+FinOps/custos                    j:75/25  p:29/12  s:33/14  t:36/14
+GitLab/Jenkins                   j:0/0  p:35/0  s:33/0  t:31/0
+GitOps/ArgoCD/Helm               j:0/0  p:47/0  s:14/14  t:26/7
+SQL/bancos                       j:0/0  p:12/12  s:43/5  t:26/7
+GCP                              j:0/0  p:35/6  s:19/14  t:24/10
+SRE (SLI/SLO)                    j:0/0  p:12/0  s:38/10  t:24/5
+PowerShell                       j:25/0  p:24/0  s:19/0  t:21/0
+Ansible                          j:0/0  p:29/6  s:14/0  t:19/2
+Rede cloud (VNet/VPC)            j:0/0  p:24/6  s:19/5  t:19/5
+Azure DevOps                     j:0/0  p:12/0  s:14/5  t:12/2
+Windows Server                   j:25/0  p:0/0  s:10/0  t:7/0
+Virtualizacao (VMware/Hyper-V)   j:25/0  p:6/6  s:0/0  t:5/2
+Backup/DR                        j:0/0  p:6/6  s:5/0  t:5/2
+ITIL/ITSM                        j:0/0  p:0/0  s:10/10  t:5/5
+C:QUALQUER                       j:0/25  p:6/29  s:0/33  t:2/31
+Bicep/ARM                        j:0/0  p:6/0  s:0/0  t:2/0
+C:CKA                            j:0/0  p:6/0  s:0/0  t:2/0
+C:AWS                            j:0/0  p:0/6  s:0/0  t:0/2
+C:Azure                          j:0/0  p:0/6  s:0/0  t:0/2
+C:Kubernetes (generica)          j:0/0  p:0/6  s:0/0  t:0/2
+C:AWS Solutions Architect/DevOps j:0/0  p:0/6  s:0/0  t:0/2
+C:CKA/CKAD/CKS                   j:0/0  p:0/6  s:0/0  t:0/2
+C:certificacao (generica)        j:0/0  p:0/6  s:0/10  t:0/7
+C:AWS Solutions Architect        j:0/0  p:0/0  s:0/5  t:0/2
+C:AWS Professional/Specialty     j:0/25  p:0/0  s:0/0  t:0/2
+C:AWS SysOps                     j:0/0  p:0/6  s:0/0  t:0/2
+C:Azure (generica)               j:0/0  p:0/6  s:0/0  t:0/2
+C:Google Cloud Professional DevOps j:0/0  p:0/6  s:0/0  t:0/2
+C:AWS SAP/DevOps Professional    j:0/0  p:0/0  s:0/5  t:0/2
+C:AZ-104                         j:0/0  p:0/0  s:0/10  t:0/5
+C:AZ-400                         j:0/0  p:0/0  s:0/5  t:0/2
+C:AZ-500                         j:0/0  p:0/0  s:0/5  t:0/2
+C:Snowflake SnowPro ou equivalente cloud j:0/0  p:0/0  s:0/5  t:0/2
+C:AZ-305                         j:0/0  p:0/0  s:0/5  t:0/2
+anos: p p3 s5 p p p4 p3 p s5 s5 j2 p3 p p3 p p p4 j p3 p p p3 s5 s5 s5 s6 s7 s6 s5 s s5 s s7 s s5 s5 s s3 s5 s7 j j3
+idioma: p:fluente (obrigatorio); espanhol ou portugues e plus || p:B2 ou superior (obrigatorio) || s:ingles falado forte (obrigatorio) || p:vaga em ingles, nivel nao declarado || p:vaga em espanhol; ingles nao declarado || p:vaga em ingles, nivel nao declarado || p:avancado/fluente (obrigatorio) || p:vaga em espanhol; ingles nao declarado || s:C1-C2 (obrigatorio); so CV em ingles || s:fluente (obrigatorio) || j:vaga em ingles, nivel nao declarado || p:vaga em ingles, nivel nao declarado || p:vaga em ingles, nivel nao declarado || p:fluente para incidentes (obrigatorio) || p:excelente escrita e apresentacao (obrigatorio) || p:excepcional (obrigatorio) || p:excelente (obrigatorio) || j:escrita clara (obrigatorio) || p:vaga em ingles, nivel nao declarado || p:vaga em ingles, nivel nao declarado || p:vaga em ingles, nivel nao declarado || p:vaga em ingles, nivel nao declarado || s:avancado/fluente (obrigatorio) || s:ingles forte (obrigatorio); CV em ingles || s:B2/C1 (obrigatorio) || s:avancado (obrigatorio) || s:vaga em ingles, nivel nao declarado || s:forte escrita e fala (obrigatorio) || s:vaga em ingles, nivel nao declarado || s:vaga em ingles; espanhol ou portugues e plus || s:C1 ou superior (obrigatorio) || s:ingles avancado (obrigatorio); vaga em espanhol || s:vaga em ingles, nivel nao declarado || s:vaga em ingles, nivel nao declarado || s:comunicacao clara (obrigatorio) || s:vaga em ingles, nivel nao declarado || s:vaga em ingles, nivel nao declarado || s:avancado/fluente (obrigatorio) || s:B2+ fluente (obrigatorio); 'nao aplique com ingles intermediario' || s:B2 ou superior (obrigatorio) || j:forte escrita e fala (obrigatorio) || j:bilingue ingles e portugues (obrigatorio); triagem em ingles
+formacao: p:superior completo | p:nao informado | s:nao informado | p:nao informado | p:nao informado | p:nao informado | p:nao informado | p:nao informado | s:nao informado | s:nao informado | j:nao informado | p:nao informado | p:nao informado | p:superior completo ou equivalente/cursando | p:nao informado | p:superior completo | p:nao informado | j:nao informado | p:superior completo | p:nao informado | p:nao informado | p:nao informado | s:superior completo ou equivalente/cursando | s:nao informado | s:superior completo ou equivalente/cursando | s:nao informado | s:nao informado | s:superior completo ou equivalente/cursando | s:superior completo | s:nao informado | s:superior completo ou equivalente/cursando | s:nao informado | s:nao informado | s:nao informado | s:nao informado | s:nao informado | s:nao informado | s:nao informado | s:superior completo ou equivalente/cursando | s:nao informado | j:nao informado | j:nao informado

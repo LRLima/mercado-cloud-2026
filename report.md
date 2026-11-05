@@ -132,3 +132,75 @@ Bitkom (classe B, associação do setor, 855 empresas, 2025): faltam cerca de 10
 1. **O idioma decide antes de tudo.** 73% das vagas pedem alemão e 56% pedem C1 ou equivalente. Sem alemão, ele disputa só os 22% de vagas em inglês, que são as de empresas de tecnologia com exigência de 3 a 8 anos. A vaga em inglês mais próxima do perfil (Flix, Infrastructure Engineer) pede 3 anos de Entra ID e 3 de scripting.
 2. **A regra de visto é alcançável, a contagem de experiência é que é frágil.** A rota do § 6 BeschV pede só 2 anos de experiência qualificante e dispensa diploma em TIC. Em ago/2027 ele terá 1 ano com título de infraestrutura; os 5,5 anos de suporte com IAM/O365 podem ou não ser aceitos como experiência "que habilita" para a vaga cloud, e isso é decisão da Bundesagentur, não dele. Para a Blue Card sem diploma, suporte de TI (ISCO 351) provavelmente não conta como ISCO 25.
 3. **O perfil Microsoft dele bate com o Mittelstand, mas esse é o segmento que mais exige alemão.** As vagas "Systemadministrator M365 & Azure" e "Cloud Engineer Azure" das empresas médias são as mais parecidas com o histórico dele e quase todas pedem alemão C1. Salário também é risco: 2 das 5 vagas com salário têm piso abaixo do mínimo do visto. Para ago/2027 a Alemanha é mercado de segunda onda, não de primeira.
+
+---
+
+## 3. Remoto internacional (aceita candidato no Brasil)
+
+**Amostra: 42 vagas lidas por inteiro** (4 júnior, 17 pleno, 21 sênior), 12 de empresas marcadas como elite (Canonical, Fly.io, AlphaSights, Chainlink Labs, Valtech, phData, Jabil, Consensys, WEX, JumpCloud). Fonte principal: busca do Himalayas com filtro de país Brasil (676 anúncios únicos em 10 buscas, 159 relevantes nos últimos 6 meses). Entraram só empregadores de fora do Brasil; empresas brasileiras que publicam vaga remota no Himalayas (Stefanini, CI&T, Sicredi, Méliuz e outras) ficaram de fora por já estarem no mercado Brasil. Remote OK e We Work Remotely trouxeram 5 vagas elegíveis e nenhuma foi usada. Jobgether ficou de fora por ser agregador. A varredura de Greenhouse, Lever e Ashby de 120 empresas remote-first achou vagas da Canonical com data de publicação antiga (2019 a 2024, fora da janela) e poucas outras.
+
+**Onde a amostra é fraca.** (1) Júnior praticamente não existe: das 159 vagas, só 2 eram cloud de entrada (Avahi, 2 anos; Fly.io, "early career"). As outras 2 júnior são vagas de entrada adjacentes (suporte Linux na Canonical, suporte Tier 1 Windows na JumpCloud), marcadas como tal. Meta de 10 não atingida. (2) Fonte quase única (Himalayas), com forte presença de consultorias de nearshore (Bluelight, Darwoft, Azumo, Coderio). (3) Só 3 vagas informam salário. (4) A senioridade foi lida pelos anos pedidos no texto (até 2 anos júnior, 3 a 4 pleno, 5 ou mais sênior), não pelo rótulo do site.
+
+### Mínimo, típico e máximo por senioridade
+
+| | Mínimo | Típico | Máximo |
+|---|---|---|---|
+| **Júnior** | Inglês claro por escrito, Linux, vontade de aprender (Fly.io, Canonical) | 2 a 4 anos de AWS (Avahi) | 3 anos de suporte técnico e bilíngue inglês e português (JumpCloud) |
+| **Pleno** | 3 anos, AWS ou Azure, Terraform, CI/CD, inglês B2 | 3 a 4 anos, AWS, Terraform, Kubernetes, Python, observabilidade; inglês fluente | CKA obrigatória (Chainstack), inglês "excepcional" (Virtasant), trabalho em fim de semana (Sporty) |
+| **Sênior** | 5 anos, Kubernetes, Terraform, inglês avançado | 5 a 7 anos, AWS ou Azure, IaC, GitOps, inglês C1 | 7 anos com engenharia de software (Jabil, Miratech, Somnio); C1 a C2 com currículo só em inglês (Motum) |
+
+### Frequências que contam
+
+Experiência exigida em 98%; 3 anos ou mais declarados em 62% (47% pleno, 81% sênior). Inglês exigido em 93%; nível alto declarado (B2 ou mais, fluente, forte) em 52%; C1 ou fluente em 31%. AWS é obrigatório em 67% e Azure em 38%. Terraform 67%, CI/CD 67%, Kubernetes 62%, Python 52%. Certificação obrigatória em 2% (uma vaga, CKA) e desejável em 31%. Contrato: 24% contractor declarado, 5% citam EOR (Deel ou similar), 71% dizem "full time" sem dizer a entidade. 67% das vagas aceitam qualquer país da América Latina, então a concorrência é regional. Salários informados: pleno 52 a 61 mil USD por ano (Lumivero); Fly.io 90 a 200 mil; sênior 139 a 202 mil (Consensys).
+
+### Blocos e pesos (soma 100)
+
+| Bloco | Peso | Obrig. | Desej. | Por que este peso |
+|---|---|---|---|---|
+| Inglês | 16 | 93% | 0% | Primeiro filtro, antes da técnica |
+| Cloud pública (Azure prioritário) | 14 | 81% | 7% | AWS domina (67% contra 38% Azure) |
+| Experiência em infra com título | 14 | 98% | 2% | Anos lidos como número |
+| IaC | 10 | 74% | 2% | Quase o dobro de Brasil e Alemanha |
+| Containers | 8 | 74% | 5% | Kubernetes 62% |
+| CI/CD e Git | 8 | 74% | 5% | |
+| Scripting e automação | 8 | 79% | 5% | Python 52% |
+| Monitoramento e SRE | 6 | 60% | 12% | |
+| Rede | 5 | 57% | 5% | |
+| Identidade (Entra, M365, IAM) | 5 | 69% | 12% | Quase sempre IAM de nuvem, não M365 |
+| SO e virtualização | 4 | 50% | 10% | Linux |
+| Segurança, governança e FinOps | 2 | 60% | 21% | Raramente decide |
+
+### Portões
+
+| Requisito | % das vagas | Teto sugerido sem ele |
+|---|---|---|
+| Inglês em nível alto declarado (B2+, fluente) | 52% (e as demais triam em inglês) | 30 (candidato B1) |
+| Inglês C1 ou fluente obrigatório | 31% | 45 |
+| 3 anos ou mais de experiência declarados | 62% (81% sênior) | 40 |
+| Graduação concluída sem alternativa | 10% | 60 |
+| Certificação nomeada obrigatória | 2% | 70 |
+
+### O que se sabe da triagem de candidato LATAM
+
+Não foi achada pesquisa independente sobre como empresas estrangeiras triam candidatos da América Latina; o que existe são blogs de plataformas de contratação (classe D, com viés de quem vende o serviço). Eles dizem três coisas que batem com as vagas: o inglês é avaliado cedo, por vídeo ou call, porque o currículo não mostra o nível; a concorrência é regional, com um dos blogs sugerindo contatar cerca de 35 pessoas para achar 2 boas; e muitas vagas passam por consultorias de nearshore que contratam como contractor. Nas vagas, isso aparece como "CV só em inglês", "não aplique com inglês intermediário" e exigência de fuso das Américas.
+
+### 3 conclusões frias para este candidato
+
+1. **Remoto internacional não é mercado de primeiro cargo cloud.** Das 159 vagas abertas ao Brasil, só 2 eram cloud de entrada. O pleno típico pede 3 a 4 anos com título, inglês fluente e Terraform, Kubernetes e CI/CD juntos. Em ago/2027, com 1 ano de título em infra e inglês ainda a medir, ele fica abaixo do mínimo em quase todas.
+2. **O foco Azure reduz o mercado remoto pela metade.** AWS é obrigatório em 67% das vagas e Azure em 38%. O histórico de IAM/O365 também vale pouco aqui: identidade aparece como IAM de nuvem, não como Entra e M365. A vantagem que ele tem no Brasil e no Mittelstand alemão quase some no remoto.
+3. **O inglês é o portão que dá para atacar com prazo.** B1 de 2018 não passa na triagem de pelo menos metade das vagas. Se o objetivo remoto for para 2028 ou 2029, o caminho é medir o nível agora e chegar em C1 certificado junto com 3 anos de título; antes disso, o remoto entra só como vaga de entrada adjacente (suporte de SaaS de identidade, como JumpCloud, que pede inglês e português).
+
+---
+
+## Comparação rápida entre mercados
+
+| | Brasil | Alemanha | Remoto |
+|---|---|---|---|
+| Vagas lidas | 38 | 41 | 42 |
+| Júnior na amostra | 8 | 7 | 4 (2 adjacentes) |
+| Idioma como portão | Inglês 11% | Alemão 73% (C1 56%) | Inglês 93% (alto 52%) |
+| Anos declarados | 3% | 66% | 64% |
+| Azure obrigatório | 58% | 34% | 38% |
+| IaC obrigatório | 39% | 41% | 74% |
+| Certificação nomeada obrigatória | 5% | 2% | 2% |
+| Graduação sem alternativa | 37% | 10% | 10% |
