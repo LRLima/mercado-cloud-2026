@@ -116,6 +116,10 @@ section.block{padding:120px 24px;position:relative}
 .chip[data-s="doing"] i{background:var(--doing)}
 .chip[data-s="opt"]{border-style:dashed;border-color:var(--muted);color:var(--muted)}
 .chip[data-s="opt"] i{background:transparent;border:1px solid var(--muted)}
+.chip.proof{border-radius:999px}
+.chip em{font-style:normal;font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.bcov{margin-top:8px;font-size:11px;color:var(--muted)}
+.bcov b{color:var(--ink);font-weight:500}
 .weight{display:flex;align-items:baseline;gap:10px}
 .node:nth-child(even of .node) .weight{justify-content:flex-end}
 .weight b{font-size:clamp(40px,5vw,64px);font-weight:600;letter-spacing:-.06em;line-height:1;transition:opacity .3s}
@@ -352,6 +356,7 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;m
     <span class="lg mono"><span class="sw doing"></span>Em andamento</span>
     <span class="lg mono"><span class="sw todo"></span>A fazer</span>
     <span class="lg mono"><span class="sw opt"></span>Opcional</span>
+    <span class="lg mono"><span class="sw" style="border-radius:999px;width:22px"></span>Prova no papel</span>
     <button class="lg mono muted" id="reset" style="margin-left:auto;text-decoration:underline">Restaurar status</button>
   </div>
   <div class="road" id="road"><div class="spine"><i id="spinefill"></i></div></div>
@@ -535,33 +540,39 @@ const GATES={
 // etapas do roadmap: status d=feito, w=andamento, t=a fazer, o=opcional
 const NODES=[
  {id:'base',n:'00',t:'Fundamentos',b:'exp',d:'O que já está no currículo: 5,5 anos de suporte com IAM e O365 e o título atual de analista de infraestrutura júnior.',
-  c:[['Suporte de TI · 5,5 anos','done'],['IAM e O365','done'],['Analista de Infra Jr · ago/2026','doing'],['AZ-900','done'],['Badges Cisco','done'],['Tecnólogo em Redes · 2028','doing']]},
+  c:[['Suporte de TI · 5,5 anos','done',{exp:.4}],['IAM e O365 no histórico','done',{ident:.3}],['Analista de Infra Jr · desde ago/2026','done',{exp:.4}],['AZ-900','done',{cloud:.15}],['Badges Cisco','done',{rede:.2}],['Tecnólogo em Redes · 2028','doing',{rede:.2}],
+     ['Incidente, mudança e GMUD no dia a dia','done'],['Três histórias de incidente com causa raiz, prontas para entrevista','todo'],['1 ano no título de infra · ago/2027','todo',{exp:.2}]]},
  {id:'cloud',n:'01',t:'Azure Administrator',b:'cloud',d:'O bloco mais frequente das vagas. A AZ-104 é a prova no papel; a entrevista testa rede, VM, storage e RBAC na prática.',
-  c:[['Curso AZ-104','done'],['Prova AZ-104 · dez/2026','doing'],['VNet, subnets, NSG','todo'],['VM, disco, backup','todo'],['Storage e acesso','todo'],['RBAC e Azure Policy','todo'],['Migração on-prem → Azure','todo']]},
+  c:[['Curso AZ-104','done',{cloud:.1}],['Prova AZ-104 · 19/12','doing',{cloud:.7,ident:.3,so:.3,rede:.3,mon:.3,seg:.2}],['VNet, subnets, NSG','todo'],['VM, disco, backup','todo'],['Storage e acesso','todo'],['RBAC e Azure Policy','todo'],['Migração on-prem → Azure','todo'],
+     ['Applied Skill: storage (Files e Blob)','todo',{cloud:.1,seg:.1}]]},
  {id:'ident',n:'02',t:'Identidade',b:'ident',d:'O ponto mais forte do perfil. Pesa no Brasil e no Mittelstand alemão; no remoto vira IAM de nuvem.',
-  c:[['Entra ID','done'],['Applied Skill de Entra','done'],['Conditional Access','todo'],['Intune','todo'],['Sincronização híbrida','todo'],['SC-300','opt']]},
+  c:[['Entra ID','done'],['Applied Skill de Entra','done',{ident:.3}],['Conditional Access','todo'],['Intune','todo'],['Sincronização híbrida','todo'],['SC-300','opt',{ident:.4,seg:.2}]]},
  {id:'sys',n:'03',t:'Sistemas e virtualização',b:'so',d:'Base exigida nas vagas júnior (63% no Brasil). Linux aparece em 42% das vagas do Brasil e em 36% das remotas.',
   c:[['Windows Server','done'],['Linux no terminal','todo'],['Hyper-V ou VMware','todo'],['Backup e restore','todo']]},
  {id:'net',n:'04',t:'Rede',b:'rede',d:'Pedida em 66% das vagas do Brasil. Os badges Cisco e o tecnólogo em Redes contam aqui.',
-  c:[['DNS, DHCP, VPN','done'],['Subnetting','done'],['Rede cloud: peering, private endpoint','todo'],['AZ-700','opt']]},
+  c:[['DNS, DHCP, VPN','done'],['Subnetting','done'],['Rede cloud: peering, private endpoint','todo'],['AZ-700','opt',{rede:.4}],
+     ['Applied Skill: rede (secure access)','todo',{rede:.25,cloud:.05}],['Networking Technician (Cisco)','doing',{rede:.1}]]},
  {id:'script',n:'04',t:'Scripting',b:'script',d:'O maior salto entre júnior e pleno: 0% das vagas júnior e 69% das pleno no Brasil.',
-  c:[['PowerShell','todo'],['Az PowerShell e Azure CLI','todo'],['Python básico','todo'],['Bash','opt'],['Repositório com 3 automações reais','todo']]},
+  c:[['PowerShell','todo'],['Az PowerShell e Azure CLI','todo'],['Python básico','todo'],['Bash','opt'],['Repositório com 3 automações reais','todo',{script:.6,cicd:.2}]]},
  {id:'cicd',n:'05',t:'Git e CI/CD',b:'cicd',d:'Ausente no júnior, presente em 56% do pleno no Brasil e 74% do remoto.',
   c:[['Git e GitHub','todo'],['Branch, PR, revisão','todo'],['GitHub Actions','todo'],['Azure DevOps Pipelines','opt']]},
  {id:'iac',n:'06',t:'Infra como código',b:'iac',d:'Diferencial no pleno brasileiro, obrigatório no sênior e em 74% das vagas remotas.',
-  c:[['Bicep','todo'],['Terraform','todo'],['State remoto e módulos','todo'],['Pipeline que aplica IaC','todo'],['Terraform Associate','opt']]},
+  c:[['Bicep','todo'],['Terraform','todo'],['State remoto e módulos','todo'],['Pipeline que aplica IaC','todo'],['Terraform Associate','opt',{iac:.3}]]},
  {id:'mon',n:'07',t:'Observabilidade',b:'mon',d:'Forte nas vagas de operação e sustentação, inclusive júnior.',
-  c:[['Azure Monitor','todo'],['Log Analytics e KQL','todo'],['Alertas úteis','todo'],['Grafana','opt'],['SLI e SLO','opt']]},
+  c:[['Azure Monitor','todo'],['Log Analytics e KQL','todo'],['Alertas úteis','todo'],['Grafana','opt'],['SLI e SLO','opt'],
+     ['Applied Skill: Azure Monitor','todo',{mon:.3}]]},
  {id:'cont',n:'08',t:'Containers',b:'cont',d:'Concentrado em DevOps e SRE. No remoto aparece em 74% das vagas.',
-  c:[['Docker','todo'],['AKS','todo'],['Kubernetes básico','todo'],['Helm','opt'],['CKA','opt']]},
+  c:[['Docker','todo'],['AKS','todo'],['Kubernetes básico','todo'],['Helm','opt'],['CKA','opt',{cont:.4}],
+     ['Projeto com container no GitHub','todo',{cont:.6}]]},
  {id:'seg',n:'09',t:'Segurança e custo',b:'seg',d:'Citado em quase todas as vagas, raramente decide a triagem.',
-  c:[['Key Vault','todo'],['Defender for Cloud','todo'],['Menor privilégio','done'],['FinOps básico','todo'],['AZ-500','opt']]},
+  c:[['Key Vault','todo'],['Defender for Cloud','todo'],['Menor privilégio','done'],['FinOps básico','todo'],['AZ-500','opt',{seg:.5,cloud:.1}]]},
  {id:'en',n:'10',t:'Inglês',b:'en',d:'Decide o remoto (93% das vagas). Na Alemanha aparece em 78%. No Brasil é diferencial (11%).',
-  c:[['Medir o nível de inglês atual','todo'],['Inglês B2 certificado','todo'],['Inglês C1','todo']]},
+  c:[['Medir o nível de inglês atual','todo'],['Inglês B2 certificado','todo',{en:.6}],['Inglês C1 certificado','todo',{en:1}],
+     ['Ler documentação técnica em inglês todo dia','todo'],['Explicar um laboratório em inglês, em voz alta','todo']]},
  {id:'de',n:'11',t:'Alemão',b:'de',d:'Só pesa na Alemanha: 73% das vagas exigem, 56% em nível C1. No Brasil e no remoto o peso é zero.',
-  c:[['Alemão A1','todo'],['Alemão B1','todo'],['Alemão C1 certificado','todo']]},
+  c:[['Alemão A1','todo'],['Alemão B1','todo'],['Alemão C1 certificado','todo',{de:1}]]},
  {id:'proj',n:'11',t:'Projeto de portfólio',b:'iac',d:'O que transforma tópicos soltos em prova no papel: um ambiente Azure de ponta a ponta num repositório público.',
-  c:[['Landing zone pequena em Bicep ou Terraform','todo'],['Pipeline no GitHub Actions','todo'],['Monitoramento e alertas','todo'],['README com desenho e custos','todo']]},
+  c:[['Landing zone pequena em Bicep ou Terraform','todo',{iac:.5,cloud:.1}],['Pipeline no GitHub Actions','todo',{cicd:.6,iac:.1}],['Monitoramento e alertas','todo',{mon:.2}],['README com desenho e custos','todo',{iac:.1,cloud:.05}]]},
  {id:'target',n:'12',t:'Primeiro cargo cloud',b:'exp',target:1,d:'Agosto de 2027. Alvo realista: pleno de infraestrutura Microsoft híbrida no Brasil (Azure, Entra, M365, Windows).',
   c:[['Analista de Infra Cloud','todo'],['Cloud Engineer Jr/Pl','todo'],['Azure Administrator','todo']]}
 ];
@@ -598,9 +609,9 @@ function renderRoad(){
     const el=document.createElement('div');el.className='node reveal '+(n.target?'target ':'')+nodeState(n);el.dataset.id=n.id;
     el.innerHTML=`<div class="pin"></div>
     <div class="card"><div class="card-top"><h3>${n.t}</h3><span class="num">${n.n}</span></div><p class="desc">${n.d}</p>
-      <div class="chips">${n.c.map((c,i)=>`<button class="chip" data-i="${i}" data-s="${st(n.id,i,c[1])}" title="${LABEL[st(n.id,i,c[1])]}: clique para mudar"><i></i>${c[0]}</button>`).join('')}</div></div>
+      <div class="chips">${n.c.map((c,i)=>`<button class="chip${c[2]?' proof':''}" data-i="${i}" data-s="${st(n.id,i,c[1])}" title="${c[2]?'Prova no papel. ':''}${LABEL[st(n.id,i,c[1])]}: clique para mudar"><i></i>${c[2]?'<em>papel</em>':''}${c[0]}</button>`).join('')}</div></div>
     <div class="side"><div class="mono muted">Peso · <span class="mk">${MK[market]}</span></div><div class="weight"><b class="wv">0</b><span class="mono muted">/100</span></div>
-      <div class="bar"><i></i></div><div class="freq"></div><button class="more" data-open="${n.id}">Papel e prática →</button></div>`;
+      <div class="bar"><i></i></div><div class="freq"></div><div class="bcov mono"></div><button class="more" data-open="${n.id}">Papel e prática →</button></div>`;
     road.appendChild(el);
   });
   updateMarket(false);observeReveal();
@@ -609,19 +620,27 @@ road.addEventListener('click',e=>{
   const chip=e.target.closest('.chip');
   if(chip){const node=chip.closest('.node');const n=NODES.find(x=>x.id===node.dataset.id);const i=+chip.dataset.i;
     const cur=st(n.id,i,n.c[i][1]);const nx=ORDER[(ORDER.indexOf(cur)+1)%ORDER.length];saved[n.id+':'+i]=nx;store();
-    chip.dataset.s=nx;chip.title=LABEL[nx]+': clique para mudar';node.classList.remove('is-done','is-doing');const s=nodeState(n);if(s)node.classList.add(s);renderSummary();return}
+    chip.dataset.s=nx;chip.title=LABEL[nx]+': clique para mudar';node.classList.remove('is-done','is-doing');const s=nodeState(n);if(s)node.classList.add(s);renderSummary();updateCovLines();return}
   const more=e.target.closest('[data-open]');if(more)openDrawer(more.dataset.open);
 });
 document.getElementById('reset').onclick=()=>{saved={};store();renderRoad();renderSummary()};
 
+// cobertura = 60% prática (tópicos estudados) + 40% papel (provas que a triagem enxerga)
+const PRAT=.6,PAPEL=.4;
+function blockCov(b){let pt=0,pd=0,pa=0;const proofs=[];
+  NODES.forEach(n=>{if(n.target)return;n.c.forEach((c,i)=>{const s=st(n.id,i,c[1]);
+    if(c[2]){if(c[2][b]){proofs.push({t:c[0],v:c[2][b],s});if(s==='done')pa+=c[2][b]}}
+    else if(n.b===b&&s!=='opt'){pt++;if(s==='done')pd++}})});
+  const p=pt?pd/pt:0;pa=Math.min(1,pa);return {p,pd,pt,pa,proofs,cov:PRAT*p+PAPEL*pa}}
+function coverage(){let c=0,cp=0,cpa=0,tot=0;Object.keys(W).forEach(b=>{const wt=W[b][market][0];if(!wt)return;const r=blockCov(b);c+=wt*r.cov;cp+=wt*r.p;cpa+=wt*r.pa;tot+=wt});return {all:c/tot,p:cp/tot,pa:cpa/tot}}
+function updateCovLines(){road.querySelectorAll('.node').forEach(el=>{const n=NODES.find(x=>x.id===el.dataset.id);const box=el.querySelector('.bcov');if(n.target||!W[n.b][market][0]){box.textContent='';return}const r=blockCov(n.b);box.innerHTML='Seu bloco: <b>'+Math.round(100*r.cov)+'%</b> · prática '+r.pd+'/'+r.pt+' · papel '+Math.round(100*r.pa)+'%'})}
 function renderSummary(){
   let t=0,d=0,w=0;NODES.forEach(n=>n.c.forEach((c,i)=>{const s=st(n.id,i,c[1]);if(s==='opt')return;t++;if(s==='done')d++;if(s==='doing')w++}));
-  // cobertura ponderada pelo peso do mercado
-  let cov=0,tot=0;const seen={};NODES.forEach(n=>{if(n.target||seen[n.b])return;seen[n.b]=1;const items=NODES.filter(x=>x.b===n.b&&!x.target).flatMap(x=>x.c.map((c,i)=>st(x.id,i,c[1]))).filter(s=>s!=='opt');if(!items.length)return;const p=items.filter(s=>s==='done').length/items.length;const wt=W[n.b][market][0];cov+=p*wt;tot+=wt});
-  document.getElementById('summary').innerHTML=`<div><span class="mono muted">Tópicos feitos</span><b>${d}<span class="muted" style="font-size:20px">/${t}</span></b></div>
-  <div><span class="mono muted">Em andamento</span><b>${w}</b></div>
-  <div><span class="mono muted">Cobertura ponderada · ${MK[market]}</span><b>${tot?Math.round(100*cov/tot):0}%</b></div>
-  <div><span class="mono muted">Próximo marco</span><b style="font-size:24px;margin-top:18px">AZ-104 · 19/12</b></div>`;
+  const cv=coverage();
+  document.getElementById('summary').innerHTML='<div><span class="mono muted">Itens feitos</span><b>'+d+'<span class="muted" style="font-size:20px">/'+t+'</span></b></div>'
+  +'<div><span class="mono muted">Em andamento</span><b>'+w+'</b></div>'
+  +'<div><span class="mono muted">Cobertura ponderada · '+MK[market]+'</span><b>'+Math.round(100*cv.all)+'%</b><span class="mono muted" style="display:block;margin-top:8px">prática '+Math.round(100*cv.p)+'% · papel '+Math.round(100*cv.pa)+'%</span></div>'
+  +'<div><span class="mono muted">Próximo marco</span><b style="font-size:24px;margin-top:18px">AZ-104 · 19/12</b></div>';
 }
 
 // ---------- pesos ----------
@@ -648,7 +667,7 @@ function updateMarket(anim=true){
     const mx=Math.max(...Object.values(W).map(v=>v[market][0]));
     el.querySelector('.bar i').style.width=(n.target?100:100*p/mx)+'%';
     el.querySelector('.freq').textContent=n.target?'Meta da trilha':(p===0?'Não pesa neste mercado':`${o}% das vagas pedem como obrigatório · ${d}% desejável`);});
-  renderWeights();renderGates();renderSummary();
+  renderWeights();renderGates();renderSummary();updateCovLines();
 }
 document.querySelectorAll('.switch button').forEach(b=>b.onclick=()=>{market=b.dataset.m;document.querySelectorAll('.switch button').forEach(x=>x.setAttribute('aria-pressed',x===b));try{localStorage.setItem(KEY+'-m',market)}catch(e){}updateMarket()});
 try{const m=localStorage.getItem(KEY+'-m');if(m&&MK[m]){market=m;document.querySelectorAll('.switch button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===m))}}catch(e){}
@@ -659,8 +678,9 @@ function openDrawer(id){const n=NODES.find(x=>x.id===id);const b=n.b;const pp=PP
   document.getElementById('dbody').innerHTML=`<span class="mono muted">${n.n} · bloco: ${BLOCKNAME[b]}</span><h3>${n.t}</h3><p class="muted">${n.d}</p>
   <div class="grid">${['BR','DE','RM'].map(m=>`<div><span class="mono muted">${MK[m]}</span><b>${W[b][m][0]}</b><span class="mono muted">${W[b][m][1]}% obrig</span></div>`).join('')}</div>
   <div class="box"><span class="mono muted">No papel · o que a triagem enxerga</span><p>${pp[0]}</p></div>
-  <div class="box"><span class="mono muted">Na prática · o que a entrevista testa</span><p>${pp[1]}</p></div>`;
+  <div class="box"><span class="mono muted">Na prática · o que a entrevista testa</span><p>${pp[1]}</p></div>`+proofBox(b);
   document.body.classList.add('open');document.getElementById('drawer').setAttribute('aria-hidden','false');document.getElementById('close').focus()}
+function proofBox(b){const r=blockCov(b);return '<div class="box"><span class="mono muted">Papel deste bloco · o que já conta</span><p>Seu bloco: <b>'+Math.round(100*r.cov)+'%</b> = 60% × prática '+r.pd+'/'+r.pt+' + 40% × papel '+Math.round(100*r.pa)+'%</p>'+r.proofs.sort((x,y)=>y.v-x.v).map(p=>'<p style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:4px 0;font-size:13px"><span>'+p.t+'</span><span class="mono muted">'+Math.round(100*p.v)+'% · '+LABEL[p.s].toLowerCase()+'</span></p>').join('')+'<p class="muted" style="font-size:12px">O papel soma até 100%. Só conta o que está feito.</p></div>'}
 function closeDrawer(){document.body.classList.remove('open');document.getElementById('drawer').setAttribute('aria-hidden','true')}
 document.getElementById('close').onclick=closeDrawer;document.getElementById('scrim').onclick=closeDrawer;
 addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
