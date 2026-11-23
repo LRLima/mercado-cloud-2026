@@ -357,7 +357,8 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;m
     <span class="lg mono"><span class="sw todo"></span>A fazer</span>
     <span class="lg mono"><span class="sw opt"></span>Opcional</span>
     <span class="lg mono"><span class="sw" style="border-radius:999px;width:22px"></span>Prova no papel</span>
-    <button class="lg mono muted" id="reset" style="margin-left:auto;text-decoration:underline">Restaurar status</button>
+    <button class="lg mono muted syncbtn" style="margin-left:auto;text-decoration:underline">Backup na nuvem: desligado</button>
+    <button class="lg mono muted" id="reset" style="text-decoration:underline">Zerar marcações</button>
   </div>
   <div class="road" id="road"><div class="spine"><i id="spinefill"></i></div></div>
 </section>
@@ -399,7 +400,7 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;m
 <div class="plan" id="plan" role="dialog" aria-modal="true" aria-label="Plano de estudo" aria-hidden="true">
   <div class="plan-bar">
     <span class="mono">Plano de estudo · nov/26 → ago/27</span>
-    <div class="pbar"><span class="mono muted" id="pcount">0 de 0</span><div><i id="pfill"></i></div></div>
+    <div class="pbar"><span class="mono muted" id="pcount">0 de 0</span><button class="mono muted syncbtn" style="background:none;border:0;padding:0;font-size:11px;text-decoration:underline;cursor:pointer;white-space:nowrap">Backup na nuvem: desligado</button><div><i id="pfill"></i></div></div>
     <button class="pclose" id="closePlan" aria-label="Fechar o plano">×</button>
   </div>
   <div class="plan-wrap">
@@ -595,7 +596,7 @@ let market='BR';
 const KEY='trilha-cloud-status-v1';
 let saved={};
 try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){saved={}}
-const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}touch()};
 const ORDER=['todo','doing','done','opt'];
 const LABEL={todo:'A fazer',doing:'Em andamento',done:'Feito',opt:'Opcional'};
 const st=(nid,i,def)=>saved[nid+':'+i]||def;
@@ -623,7 +624,7 @@ road.addEventListener('click',e=>{
     chip.dataset.s=nx;chip.title=LABEL[nx]+': clique para mudar';node.classList.remove('is-done','is-doing');const s=nodeState(n);if(s)node.classList.add(s);renderSummary();updateCovLines();return}
   const more=e.target.closest('[data-open]');if(more)openDrawer(more.dataset.open);
 });
-document.getElementById('reset').onclick=()=>{saved={};store();renderRoad();renderSummary()};
+document.getElementById('reset').onclick=()=>{if(!confirm('Apagar todas as marcações do mapa? Isso não pode ser desfeito neste navegador.'))return;saved={};store();renderRoad();renderSummary()};
 
 // cobertura = 60% prática (tópicos estudados) + 40% papel (provas que a triagem enxerga)
 const PRAT=.6,PAPEL=.4;
@@ -669,7 +670,7 @@ function updateMarket(anim=true){
     el.querySelector('.freq').textContent=n.target?'Meta da trilha':(p===0?'Não pesa neste mercado':`${o}% das vagas pedem como obrigatório · ${d}% desejável`);});
   renderWeights();renderGates();renderSummary();updateCovLines();
 }
-document.querySelectorAll('.switch button').forEach(b=>b.onclick=()=>{market=b.dataset.m;document.querySelectorAll('.switch button').forEach(x=>x.setAttribute('aria-pressed',x===b));try{localStorage.setItem(KEY+'-m',market)}catch(e){}updateMarket()});
+document.querySelectorAll('.switch button').forEach(b=>b.onclick=()=>{market=b.dataset.m;document.querySelectorAll('.switch button').forEach(x=>x.setAttribute('aria-pressed',x===b));try{localStorage.setItem(KEY+'-m',market)}catch(e){}touch();updateMarket()});
 try{const m=localStorage.getItem(KEY+'-m');if(m&&MK[m]){market=m;document.querySelectorAll('.switch button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===m))}}catch(e){}
 
 // ---------- drawer ----------
@@ -803,7 +804,7 @@ const PLAN=[
 ];
 const PKEY='trilha-cloud-plan-v1';let pdone={};
 try{pdone=JSON.parse(localStorage.getItem(PKEY)||'{}')}catch(e){pdone={}}
-const pstore=()=>{try{localStorage.setItem(PKEY,JSON.stringify(pdone))}catch(e){}};
+const pstore=()=>{try{localStorage.setItem(PKEY,JSON.stringify(pdone))}catch(e){}touch()};
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 function renderPlan(){
   document.getElementById('phases').innerHTML=PLAN.map((p,pi)=>`<div class="phase ${p[5]?'now':''}">
@@ -824,6 +825,35 @@ planEl.querySelector('.plan-nav').addEventListener('click',e=>{const a=e.target.
 renderPlan();if(location.hash==='#plano')openPlan(false);
 
 renderRoad();onScroll();
+
+// ---------- backup na nuvem ----------
+// Marks live in this browser (localStorage) and, once a backup code is set, also in Cloudflare KV.
+// The same code in any browser brings the marks back. The newest copy wins.
+var SKEY='trilha-cloud-sync-code',TSKEY='trilha-cloud-ts',syncCode=null,syncTimer=null,syncReady=false;
+try{syncCode=localStorage.getItem(SKEY)}catch(e){}
+function localTs(){try{return +localStorage.getItem(TSKEY)||0}catch(e){return 0}}
+function touch(){try{localStorage.setItem(TSKEY,String(Date.now()))}catch(e){}
+  if(syncCode&&syncReady){clearTimeout(syncTimer);syncTimer=setTimeout(pushState,800);setSync('Salvando…')}}
+function setSync(t){document.querySelectorAll('.syncbtn').forEach(b=>b.textContent=t)}
+const hhmm=()=>new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+async function api(method,body){const r=await fetch('/api/state',{method,headers:{'x-sync-code':syncCode,'content-type':'application/json'},body:body?JSON.stringify(body):undefined});if(!r.ok)throw new Error(r.status);return r.json()}
+async function pushState(){try{await api('PUT',{status:saved,plan:pdone,market,ts:localTs()||Date.now()});setSync('Backup na nuvem: salvo '+hhmm())}catch(e){setSync('Backup na nuvem: erro, tente de novo')}}
+function applyState(d){saved=d.status||{};pdone=d.plan||{};
+  try{localStorage.setItem(KEY,JSON.stringify(saved));localStorage.setItem(PKEY,JSON.stringify(pdone));localStorage.setItem(TSKEY,String(d.ts))}catch(e){}
+  renderRoad();renderSummary();renderPlan();
+  if(d.market&&d.market!==market&&MK[d.market]){const b=document.querySelector('.switch button[data-m="'+d.market+'"]');if(b)b.click()}}
+async function pullState(){setSync('Backup na nuvem: conectando…');
+  try{const d=await api('GET');syncReady=true;const has=Object.keys(saved).length+Object.keys(pdone).length;
+    if(d&&d.ts>localTs()){applyState(d);setSync('Backup na nuvem: recuperado '+hhmm())}
+    else if(!d||localTs()>d.ts||(!d&&has)){await pushState()}
+    else setSync('Backup na nuvem: em dia')}
+  catch(e){setSync('Backup na nuvem: sem conexão')}}
+document.querySelectorAll('.syncbtn').forEach(b=>b.onclick=()=>{
+  if(syncCode){if(confirm('O backup está ligado neste navegador. Desligar aqui? As marcações continuam salvas na nuvem.')){try{localStorage.removeItem(SKEY)}catch(e){}syncCode=null;syncReady=false;setSync('Backup na nuvem: desligado')}return}
+  const c=(prompt('Crie ou digite o seu código de backup (mínimo 8 caracteres).\n\nUse o mesmo código em outro navegador ou celular para recuperar as marcações. Guarde-o: sem ele não há como recuperar.')||'').trim();
+  if(!c)return;if(c.length<8){alert('O código precisa ter pelo menos 8 caracteres.');return}
+  syncCode=c;try{localStorage.setItem(SKEY,c)}catch(e){}pullState()});
+if(syncCode)pullState();
 </script>
 </body>
 </html>

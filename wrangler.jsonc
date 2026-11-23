@@ -1,9 +1,15 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "trilha-cloud",
+  "main": "worker.js",
   "compatibility_date": "2026-11-05",
   "assets": {
     "directory": "./site",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "kv_namespaces": [
+    { "binding": "STATE", "id": "1f431cde339441c79ef25e8173062100" }
+  ]
 }
